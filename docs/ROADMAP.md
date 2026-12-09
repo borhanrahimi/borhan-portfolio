@@ -1,0 +1,75 @@
+# Roadmap
+
+The portfolio is being rebuilt from scratch in phases. Each phase ships through
+its own pull request into `main`.
+
+**Legend:** ✅ done · 🚧 in progress · ⏳ planned
+
+---
+
+## Phase 0: Foundation 🚧
+
+Goal: a clean, documented, CI-checked starting point.
+
+- [x] Create the `redesign` branch from `main`
+- [x] Remove the previous components and start from an empty page
+- [x] Write the README, roadmap, architecture doc, and first ADRs
+- [x] Add a CI workflow (lint, type-check, build) and a pull request template
+- [ ] Connect the repository to Vercel for preview deploys
+
+## Phase 1: Design direction ⏳
+
+Goal: decide how the site looks and is structured before building sections.
+
+- [ ] Define the audience and the main goal (for example: recruiters → contact or résumé)
+- [ ] Collect 2–3 reference sites and note what to borrow from each
+- [ ] Choose single-page or multi-page structure → record as an ADR
+- [ ] Set design tokens: fonts, color palette, spacing scale, radii
+- [ ] Decide whether to keep dark/light themes
+
+## Phase 2: About Me ⏳
+
+- [ ] Write the copy: one-line intro, short story, current focus, personal touch
+- [ ] Choose or retake the profile photo
+- [ ] Build the About section with typed content from `src/content/`
+- [ ] Make it responsive and accessible (alt text, contrast, heading order)
+
+## Phase 3: Experience ⏳
+
+- [ ] Costco IT: Observability Platform Engineering
+- [ ] H-E-B Digital: university partnership
+- [ ] Describe each role by outcomes and impact, not task lists
+
+## Phase 4: Projects ⏳
+
+- [ ] Choose 2–4 strong projects
+- [ ] For each: the problem, my role, the stack, the result, and links (code / demo)
+- [ ] Optional: a case-study page for the strongest project
+
+## Phase 5: Skills, Contact, and Footer ⏳
+
+- [ ] Show skills in context (tied to experience and projects) instead of a long list
+- [ ] Contact: email, LinkedIn, GitHub, résumé
+
+## Phase 6: Hero and Navigation ⏳
+
+Built last, once the content is final.
+
+- [ ] Hero: a clear headline and a call to action
+- [ ] Navigation: keyboard accessible, works on mobile
+
+## Phase 7: Polish and Launch ⏳
+
+- [ ] Motion pass, with `prefers-reduced-motion` respected
+- [ ] Accessibility audit (keyboard, screen reader, contrast)
+- [ ] SEO: metadata, Open Graph image, sitemap
+- [ ] Lighthouse ≥ 95 on Performance, Accessibility, Best Practices, and SEO
+- [ ] Merge to `main`, deploy, and add the live link and a screenshot to the README
+
+---
+
+## Future ideas
+
+- Blog or notes section (MDX)
+- Analytics that respect privacy
+- Case studies with architecture diagrams

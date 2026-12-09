@@ -1,41 +1,75 @@
 # Borhan Rahimi — Portfolio
 
-Personal portfolio for Borhan Rahimi, an Observability Platform Engineering
-intern at Costco IT with experience in platform reliability and full-stack
-software development.
+> Personal portfolio of Borhan Rahimi, a software engineer focused on
+> observability, platform reliability, and full-stack development.
 
-## Highlights
+**Live site:** _coming soon_ · **Status:** 🚧 Redesign in progress (see [Roadmap](docs/ROADMAP.md))
 
-- Current Costco IT and H-E-B Digital experience
-- Full-stack and Android project portfolio
-- Observability, platform, backend, frontend, and database skills
-- Responsive design with accessible light and dark themes
-- Downloadable one-page résumé
+<!-- Add a screenshot once the About section ships:
+![Portfolio screenshot](docs/assets/screenshot.png)
+-->
 
-## Built with
+## About this project
 
-- Next.js 16
-- React 19
-- TypeScript
-- Tailwind CSS 4
-- Framer Motion
+This repository is both my portfolio and an example of how I work. I'm
+rebuilding it from scratch and treating it like a production project:
 
-## Run locally
+- **Planned:** the work is split into phases with clear scope in the [roadmap](docs/ROADMAP.md).
+- **Documented:** the system design is in [ARCHITECTURE.md](docs/ARCHITECTURE.md), and each major
+  choice has an [architecture decision record](docs/decisions/).
+- **Checked:** every pull request runs lint, type-check, and a production build in CI.
+- **Reviewed:** changes go through feature branches and pull requests, not straight to `main`.
+
+## Tech stack
+
+| Layer      | Choice                                  | Why                                                        |
+| ---------- | --------------------------------------- | ---------------------------------------------------------- |
+| Framework  | Next.js 16 (App Router)                 | Static rendering, built-in SEO metadata, and image optimization |
+| UI         | React 19 + React Compiler               | Components, with memoization handled automatically          |
+| Language   | TypeScript (strict)                     | Content and components are type-checked                    |
+| Styling    | Tailwind CSS 4 + CSS custom properties  | One set of design tokens, with light and dark themes        |
+| Motion     | Framer Motion                           | Small animations that respect `prefers-reduced-motion`      |
+| Hosting    | Vercel                                  | A preview deploy for every pull request                     |
+
+## Getting started
+
+Requirements: Node.js 20+ and npm.
 
 ```bash
+git clone https://github.com/borhanrahimi/borhan-portfolio.git
+cd borhan-portfolio
 npm install
-npm run dev
+npm run dev          # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000).
+| Command         | What it does                     |
+| --------------- | -------------------------------- |
+| `npm run dev`   | Start the dev server             |
+| `npm run lint`  | Run ESLint                       |
+| `npm run build` | Make a production build          |
+| `npm start`     | Serve the production build       |
 
-## Validate
+## Project structure
 
-```bash
-npm run lint
-npm run build
+```
+src/
+  app/            # Routes, layout, and global styles (Next.js App Router)
+  components/     # Reusable UI components
+  content/        # Site copy and data (experience, projects) as typed objects
+docs/
+  ROADMAP.md      # Phases and progress
+  ARCHITECTURE.md # System design
+  decisions/      # Architecture decision records (ADRs)
+public/           # Static assets: images, résumé PDF, logos
 ```
 
-The editable résumé source is in
-`resume/Borhan_Rahimi_RESUME.html`, and the downloadable PDF is generated at
-`public/Borhan_Rahimi_RESUME.pdf`.
+## Documentation
+
+- [Roadmap](docs/ROADMAP.md): what's done, in progress, and next
+- [Architecture](docs/ARCHITECTURE.md): how the site is built and why
+- [Decision records](docs/decisions/): the reasoning behind major choices
+
+## Contact
+
+- GitHub: [@borhanrahimi](https://github.com/borhanrahimi)
+- Résumé: [PDF](public/Borhan_Rahimi_RESUME.pdf)
