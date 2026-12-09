@@ -1,8 +1,9 @@
 "use client";
 
 import { MotionConfig, motion } from "framer-motion";
-import { useEffect, useState, useSyncExternalStore } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { PLANE } from "@/components/plane";
+import ThemeToggle from "@/components/ThemeToggle";
 import { links } from "@/content/site";
 
 const SECTIONS = [
@@ -49,27 +50,46 @@ function useActiveSection() {
   return active;
 }
 
+/** Publishes the header's real height as --nav-h, so sticky elements sit flush below it. */
+function useNavHeight() {
+  const ref = useRef<HTMLElement>(null);
+  useEffect(() => {
+    const header = ref.current;
+    if (!header) return;
+    const observer = new ResizeObserver(([entry]) => {
+      document.documentElement.style.setProperty("--nav-h", `${entry.borderBoxSize[0].blockSize}px`);
+    });
+    observer.observe(header);
+    return () => observer.disconnect();
+  }, []);
+  return ref;
+}
+
 export default function Nav() {
   const active = useActiveSection();
   const time = useSyncExternalStore(subscribe, getTime, getServerTime);
+  const headerRef = useNavHeight();
 
   return (
     <MotionConfig reducedMotion="user">
-      <header className="sticky top-0 z-50 border-b border-ink bg-bg/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-stretch justify-between px-6 md:flex-nowrap md:justify-start md:gap-10 md:px-12">
-          <a href="#about" className="flex flex-col justify-center py-3">
+      <header ref={headerRef} className="sticky top-0 z-50 border-b border-line bg-bg/85 backdrop-blur-md">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-stretch justify-between px-6 md:flex-nowrap md:justify-start md:gap-6 md:px-12 xl:gap-10">
+          <a href="#about" className="flex flex-col justify-center py-3 whitespace-nowrap">
             <span className="font-mono text-xs font-bold tracking-wider uppercase">Borhan Rahimi</span>
             <span className="font-mono text-[10px] tracking-wider text-muted uppercase">Software Engineer</span>
           </a>
 
-          <a
-            href={links.resume}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="my-auto border border-ink px-3 py-1.5 font-mono text-[11px] tracking-wider uppercase transition-colors hover:bg-ink hover:text-bg md:order-last md:ml-auto lg:ml-0"
-          >
-            Résumé ↗
-          </a>
+          <div className="my-auto flex items-center gap-4 md:order-last md:ml-auto lg:ml-0">
+            <ThemeToggle />
+            <a
+              href={links.resume}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="border border-ink px-3 py-1.5 whitespace-nowrap font-mono text-[11px] tracking-wider uppercase transition-colors hover:bg-ink hover:text-bg"
+            >
+              Résumé ↗<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
 
           <nav
             aria-label="Sections"
@@ -90,7 +110,7 @@ export default function Nav() {
                         <svg
                           viewBox="-12 -12 24 24"
                           aria-hidden="true"
-                          className="absolute -bottom-2 left-1/2 h-4 w-4 -translate-x-1/2 text-orange"
+                          className="absolute -bottom-2 left-1/2 h-4 w-4 -translate-x-1/2 text-accent"
                         >
                           <path d={PLANE} fill="currentColor" stroke="var(--bg)" strokeWidth={1.5} />
                         </svg>
@@ -103,7 +123,7 @@ export default function Nav() {
                         isActive ? "text-bg" : "hover:bg-paper"
                       }`}
                     >
-                      <span className={`hidden sm:inline ${isActive ? "text-bg/60" : "text-persian-blue"}`}>
+                      <span className={`hidden sm:inline ${isActive ? "text-bg/60" : "text-accent-ink"}`}>
                         {String(i + 1).padStart(2, "0")}
                       </span>
                       {section.label}

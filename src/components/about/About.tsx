@@ -1,119 +1,49 @@
-import Image from "next/image";
-import { Fragment } from "react";
-import SplitFlap from "@/components/SplitFlap";
-import {
-  boardingPass,
-  education,
-  homes,
-  intro,
-  journeyIntro,
-  journeyTitle,
-  languages,
-  outsideWork,
-  travels,
-} from "@/content/about";
-import { links } from "@/content/site";
-import JourneyMap from "./JourneyMap";
+import SectionLabel from "@/components/ui/SectionLabel";
+import Reveal from "@/components/ui/Reveal";
+import { chapters, journey, places } from "@/content/about";
+import Beyond from "./Beyond";
+import Intro from "./Intro";
+import Journey from "./Journey";
+import NextChapter from "./NextChapter";
+import Today from "./Today";
 import { getJourneyMap } from "./worldMap";
 
-const map = getJourneyMap(homes, travels);
+// Projected at build time; only the finished SVG paths reach the browser.
+const map = getJourneyMap(places, chapters);
 
-/** Turns "I *build* things" into text with the starred words in Persian blue. */
-function highlight(text: string) {
-  return text.split("*").map((part, i) =>
-    i % 2 === 1 ? (
-      <span key={i} className="text-persian-blue">
-        {part}
-      </span>
-    ) : (
-      <Fragment key={i}>{part}</Fragment>
-    ),
-  );
-}
-
+/** Section 01 of the page: the About story, told in five parts. */
 export default function About() {
-  const facts = [
-    {
-      label: "Education",
-      value: `${education.degree} (${education.concentration}), UTSA · ${education.honors} · ${education.graduated}`,
-    },
-    { label: "Experience", value: "Costco IT · Observability Platform Engineering Intern" },
-    { label: "Languages", value: languages.join(" · ") },
-    { label: "Off the clock", value: outsideWork.join(" · ") },
-  ];
-
-  const profiles = [
-    { label: "GitHub", href: links.github },
-    { label: "LinkedIn", href: links.linkedin },
-  ].filter((profile) => profile.href);
-
   return (
-    <section id="about" className="mx-auto grid max-w-7xl gap-12 px-6 pt-12 pb-20 md:px-12 lg:grid-cols-[5fr_7fr] lg:pt-16">
-      {/* Story */}
-      <div>
-        <p className="font-mono text-[11px] tracking-wider uppercase">
-          <span className="text-persian-blue">01</span> — About
-        </p>
+    <div id="about">
+      <Intro />
 
-        <div className="mt-6 flex items-end gap-5">
-          <Image
-            src="/Profile.png"
-            alt="Portrait of Borhan Rahimi"
-            width={112}
-            height={140}
-            priority
-            className="h-35 w-28 object-cover object-[50%_25%]"
-          />
-          <div className="pb-1">
-            <p className="flex items-center gap-2 font-mono text-[11px] tracking-wider uppercase">
-              <span aria-hidden="true" className="h-2 w-2 animate-pulse bg-orange" />
-              {intro.status}
-            </p>
-            <p className="mt-1 text-sm text-muted">San Antonio, Texas</p>
+      <section id="journey" aria-labelledby="journey-title" className="border-t border-line">
+        <div className="mx-auto max-w-7xl px-6 pt-24 pb-16 md:px-12 lg:pt-36 lg:pb-24">
+          <SectionLabel index="1.2">The journey</SectionLabel>
+          <div className="mt-8 mb-12 grid items-end gap-x-12 gap-y-6 lg:mb-16 lg:grid-cols-12">
+            <Reveal className="lg:col-span-7">
+              <h2
+                id="journey-title"
+                className="font-serif text-[clamp(2.75rem,7vw,6.5rem)] leading-[0.92] tracking-[-0.025em]"
+              >
+                {journey.title.map((line, i) => (
+                  <span key={line} className={`block ${i === 1 ? "text-ocean italic" : ""}`}>
+                    {line}
+                  </span>
+                ))}
+              </h2>
+            </Reveal>
+            <Reveal className="lg:col-span-5" delay={0.1}>
+              <p className="max-w-[40ch] text-lg leading-relaxed text-muted">{journey.intro}</p>
+            </Reveal>
           </div>
+          <Journey map={map} chapters={chapters} />
         </div>
+      </section>
 
-        <h1 className="mt-8 text-6xl font-bold tracking-tight md:text-7xl">
-          <SplitFlap text={intro.greeting} />
-        </h1>
-        <p className="mt-4 text-2xl leading-snug font-medium tracking-tight md:text-3xl">
-          {highlight(intro.tagline)}
-        </p>
-
-        <p className="mt-6 leading-relaxed text-muted">{intro.summary}</p>
-        <p className="mt-3 leading-relaxed text-muted">{intro.lookingFor}</p>
-
-        <dl className="mt-8 border-t border-ink">
-          {facts.map((fact) => (
-            <div key={fact.label} className="grid grid-cols-[7.5rem_1fr] gap-3 border-b border-line py-2.5">
-              <dt className="pt-0.5 font-mono text-[11px] tracking-wider text-muted uppercase">{fact.label}</dt>
-              <dd className="text-sm">{fact.value}</dd>
-            </div>
-          ))}
-        </dl>
-
-        <div className="mt-8 flex flex-wrap gap-3 font-mono text-[11px] tracking-wider uppercase">
-          <a href="#contact" className="bg-persian-blue px-5 py-3 text-bg transition-colors hover:bg-ink">
-            Get in touch →
-          </a>
-          {profiles.map((profile) => (
-            <a
-              key={profile.label}
-              href={profile.href}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="border border-ink px-5 py-3 transition-colors hover:bg-ink hover:text-bg"
-            >
-              {profile.label} ↗
-            </a>
-          ))}
-        </div>
-      </div>
-
-      {/* Journey */}
-      <div className="lg:pt-10">
-        <JourneyMap {...map} title={journeyTitle} description={journeyIntro} pass={boardingPass} />
-      </div>
-    </section>
+      <Today />
+      <Beyond />
+      <NextChapter />
+    </div>
   );
 }

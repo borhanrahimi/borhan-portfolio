@@ -1,143 +1,225 @@
 // Content for the About section. Edit text here, not in components (ADR 0003).
+//
+// Facts here are only what Borhan has confirmed. Lines marked
+// TODO(borhan) are drafts or open questions to review before launch.
 
-/** [longitude, latitude] — the order react-simple-maps expects. */
+/** [longitude, latitude] */
 export type Coordinates = [number, number];
 
-export type JourneyStop = {
+/** A place I've lived, as it appears on the journey map. */
+export type Place = {
   id: string;
-  place: string;
-  country: string;
-  /** ISO 3166 two-letter code, shown on cards without a photo. */
-  countryCode: string;
-  /** IATA airport code, shown on the boarding pass. Homes only. */
-  airport?: string;
-  /** "home" = a place I lived (joined by the journey line); "visited" = a trip. */
-  kind: "home" | "visited";
-  years?: string;
-  caption: string;
-  coordinates: Coordinates;
-  /** Optional photo in /public/journey/. Without one, the card shows the country code. */
-  photo?: { src: string; alt: string };
+  /** Short name on the map, for example "Dubai" or "Iran". */
+  name: string;
+  /** Second line, for example "United Arab Emirates". */
+  region: string;
+  /** The country's name in the world-atlas data, used to shade it on the map. */
+  atlasCountry: string;
+  /**
+   * Exact coordinates, for a city. Leave out for a country-level place: the
+   * marker then sits at the country's center, drawn hollow, so the map never
+   * suggests a city I haven't named.
+   */
+  coordinates?: Coordinates;
+  /** Which side of the marker its label sits on. */
+  label: "left" | "right" | "top" | "bottom";
 };
 
-export type Education = {
-  school: string;
-  degree: string;
-  concentration: string;
-  graduated: string;
-  honors: string;
-  gpa: string;
+/** How far the map zooms for a chapter. */
+export type MapView = "world" | "asia" | "gulf";
+
+/** One entry on the journey timeline. */
+export type Chapter = {
+  id: string;
+  period: string;
+  title: string;
+  text: string;
+  /** Places highlighted on the map. */
+  places: string[];
+  /** A move with known dates, drawn as a route. Undated moves have no route. */
+  route?: { from: string; to: string; year: string };
+  view: MapView;
 };
+
+export type GalleryPhoto = {
+  /** Path in /public, for example "/gallery/seattle.jpg". */
+  src: string;
+  alt: string;
+  caption?: string;
+  /** Shape in the grid. */
+  shape: "wide" | "tall" | "square";
+  width: number;
+  height: number;
+};
+
+// ---------------------------------------------------------------- 1.1 Intro
 
 export const intro = {
-  greeting: "Hi, I'm Borhan.",
-  /** Words wrapped in *asterisks* are highlighted. */
-  tagline: "I *build* web apps and *automate* the boring stuff.",
+  name: "Borhan Rahimi",
+  role: "Software Engineer",
+  headline: ["Born in Kuwait.", "Rooted in Iran.", "Shaped by the world."],
   summary:
-    "Born in Kuwait, raised in Iran, and calling Texas home since 2020. I like turning slow, manual work into clean software and automation that people actually enjoy using.",
-  // TODO(borhan): confirm this sentence about what you're looking for.
-  lookingFor: "Now looking for my next role building reliable software and tools that save people time.",
+    "I'm Borhan Rahimi, a software engineer with a story that spans five countries, different cultures, and a lifelong curiosity about the world.",
   // TODO(borhan): confirm, or change to what fits (for example "Open to new grad roles").
   status: "Open to full-time roles",
+  home: "San Antonio, Texas",
+  homeCoordinates: [-98.49, 29.42] as Coordinates,
 };
 
-export const education: Education = {
-  school: "The University of Texas at San Antonio",
-  degree: "B.S. in Computer Science",
-  concentration: "Software Engineering",
-  graduated: "May 2026",
-  honors: "Cum Laude",
-  gpa: "3.59",
+// -------------------------------------------------------------- 1.2 Journey
+
+export const journey = {
+  title: ["Many places.", "One story."],
+  intro:
+    "From the Gulf to Texas: the places that shaped me, in the order they happened. Select a chapter to see it on the map.",
 };
 
-export const languages = ["Persian (native)", "English"];
-
-export const journeyTitle = "From Kuwait to Texas";
-
-/** Details printed on the boarding-pass map. */
-export const boardingPass = {
-  flight: "BR 2020",
-  passenger: "Rahimi / Borhan",
-  arrived: "2020",
-};
-
-export const journeyIntro =
-  "I was born in Kuwait, spent my early childhood moving between Kuwait, Dubai, and China, grew up in Iran, lived in Dubai again, and moved to the United States in 2020. English is my second language.";
-
-/** Places I've lived, in order. The journey line connects them. */
-export const homes: JourneyStop[] = [
+export const places: Place[] = [
+  { id: "kuwait", name: "Kuwait", region: "Kuwait", atlasCountry: "Kuwait", label: "left" },
+  { id: "iran", name: "Iran", region: "Iran", atlasCountry: "Iran", label: "top" },
   {
-    id: "kuwait",
-    place: "Kuwait City",
-    airport: "KWI",
-    country: "Kuwait",
-    countryCode: "KW",
-    kind: "home",
-    years: "Born here",
-    caption: "Where it all started.",
-    coordinates: [47.98, 29.37],
+    id: "dubai",
+    name: "Dubai",
+    region: "United Arab Emirates",
+    atlasCountry: "United Arab Emirates",
+    coordinates: [55.27, 25.2],
+    label: "right",
+  },
+  { id: "china", name: "China", region: "China", atlasCountry: "China", label: "right" },
+  {
+    id: "san-antonio",
+    name: "San Antonio",
+    region: "Texas, United States",
+    atlasCountry: "United States of America",
+    coordinates: [-98.49, 29.42],
+    label: "bottom",
+  },
+];
+
+export const chapters: Chapter[] = [
+  {
+    id: "born",
+    period: "The beginning",
+    title: "Born in Kuwait",
+    text: "I was born in Kuwait, but my roots are in Iran.",
+    places: ["kuwait"],
+    view: "gulf",
   },
   {
-    id: "early-childhood",
-    // TODO(borhan): which city in China? Coordinates and airport (PEK) are Beijing for now.
-    place: "China",
-    airport: "PEK",
-    country: "China",
-    countryCode: "CN",
-    kind: "home",
-    years: "Early childhood",
-    caption: "About a year and a half of moving between Kuwait, Dubai, and China as a kid.",
-    coordinates: [116.4, 39.9],
+    id: "childhood",
+    period: "Early childhood",
+    title: "Kuwait, Iran, Dubai, and China",
+    text: "My earliest years moved between four places. Those moves went back and forth, so the map shows them as places rather than a route.",
+    places: ["kuwait", "iran", "dubai", "china"],
+    view: "asia",
+  },
+  {
+    id: "dubai-2007",
+    period: "2007 – 2008",
+    title: "Dubai",
+    text: "A year in Dubai, in the United Arab Emirates.",
+    places: ["dubai"],
+    view: "gulf",
   },
   {
     id: "iran",
-    // TODO(borhan): which city? Coordinates and airport (IKA) are Tehran for now. Did you start in 2007 or 2008?
-    place: "Iran",
-    airport: "IKA",
-    country: "Iran",
-    countryCode: "IR",
-    kind: "home",
-    years: "2008 – 2018",
-    caption: "Where I grew up and went to school.",
-    coordinates: [51.39, 35.69],
+    period: "2008 – 2018",
+    title: "Iran",
+    text: "Ten years in Iran, where I grew up and went to school.",
+    places: ["iran"],
+    route: { from: "dubai", to: "iran", year: "2008" },
+    view: "gulf",
   },
   {
-    id: "dubai",
-    place: "Dubai",
-    airport: "DXB",
-    country: "United Arab Emirates",
-    countryCode: "AE",
-    kind: "home",
-    years: "2018 – 2020",
-    caption: "Back to Dubai before the big move.",
-    coordinates: [55.27, 25.2],
+    id: "dubai-2018",
+    period: "2018 – 2020",
+    title: "Dubai, again",
+    text: "Back to Dubai before the biggest move yet.",
+    places: ["dubai"],
+    route: { from: "iran", to: "dubai", year: "2018" },
+    view: "gulf",
   },
   {
-    id: "usa",
-    // TODO(borhan): did you arrive in San Antonio, or somewhere else first?
-    place: "San Antonio, Texas",
-    airport: "SAT",
-    country: "United States",
-    countryCode: "US",
-    kind: "home",
-    years: "2020 – today",
-    caption: "Studied Computer Science at UTSA, graduated Cum Laude, and started my career.",
-    coordinates: [-98.49, 29.42],
+    id: "san-antonio",
+    period: "2020 – Today",
+    title: "San Antonio, Texas",
+    text: "I moved to the United States, studied Computer Science at UTSA, and started my career in software. Texas is home now.",
+    places: ["san-antonio"],
+    route: { from: "dubai", to: "san-antonio", year: "2020" },
+    view: "world",
   },
 ];
 
-/** Places I've traveled to. Shown as smaller pins, without the journey line. */
-export const travels: JourneyStop[] = [
-  { id: "london", place: "London", country: "United Kingdom", countryCode: "GB", kind: "visited", caption: "", coordinates: [-0.13, 51.51] },
-  { id: "new-york", place: "New York City", country: "United States", countryCode: "US", kind: "visited", caption: "", coordinates: [-74.01, 40.71] },
-  { id: "miami", place: "Miami", country: "United States", countryCode: "US", kind: "visited", caption: "", coordinates: [-80.19, 25.76] },
-  { id: "minneapolis", place: "Minneapolis", country: "United States", countryCode: "US", kind: "visited", caption: "", coordinates: [-93.27, 44.98] },
-  { id: "buffalo", place: "Buffalo", country: "United States", countryCode: "US", kind: "visited", caption: "", coordinates: [-78.88, 42.89] },
-  // TODO(borhan): which city in Canada? Coordinates are Toronto for now.
-  { id: "canada", place: "Toronto", country: "Canada", countryCode: "CA", kind: "visited", caption: "", coordinates: [-79.38, 43.65] },
-  // TODO(borhan): which city in California? Coordinates are Los Angeles for now.
-  { id: "california", place: "Los Angeles", country: "United States", countryCode: "US", kind: "visited", caption: "", coordinates: [-118.24, 34.05] },
-  { id: "seattle", place: "Seattle", country: "United States", countryCode: "US", kind: "visited", caption: "", coordinates: [-122.33, 47.61] },
-];
+// ---------------------------------------------------------------- 1.3 Today
 
-export const outsideWork = ["Gym", "Friends", "Traveling to new cities"];
+export const today = {
+  title: ["An engineer.", "A curious mind.", "A lifelong learner."],
+  // TODO(borhan): this biography is a draft written from your notes. Read it and
+  // change anything that doesn't sound like you.
+  paragraphs: [
+    "Growing up between countries meant starting over more than once: new places, new people, and new ways of seeing the same thing. It taught me to adapt quickly, to listen before assuming, and to stay curious about how other people think.",
+    "That curiosity found a direction in computer science. I earned my B.S. in Computer Science at the University of Texas at San Antonio, with a concentration in Software Engineering.",
+    "As an Observability Platform Engineering intern at Costco IT, I worked on synthetic monitoring, automated alerting, and cloud tooling across Azure and GCP: the systems that help a team see problems early.",
+    "Outside of work, I keep building. Personal projects are where I try new tools, make mistakes cheaply, and learn by shipping.",
+  ],
+  facts: [
+    {
+      label: "Education",
+      value: "B.S. Computer Science, Software Engineering concentration",
+      detail: "University of Texas at San Antonio · Cum Laude · May 2026",
+    },
+    {
+      label: "Experience",
+      value: "Observability Platform Engineering Intern",
+      detail: "Costco IT",
+    },
+    {
+      label: "Focus",
+      value: "Synthetic monitoring · Automated alerting · Azure · GCP · Software development",
+    },
+    {
+      label: "Languages",
+      value: "Persian (native) · English",
+    },
+  ],
+};
+
+// --------------------------------------------------------------- 1.4 Beyond
+
+export const beyond = {
+  title: ["A life beyond", "engineering."],
+  intro:
+    "Away from the keyboard, I'm usually at the gym, with friends, or planning a trip to a city I haven't seen yet.",
+  interests: ["The gym", "Time with friends", "New cities"],
+  /** Places I've visited (not lived). */
+  visited: [
+    { place: "London", country: "United Kingdom" },
+    { place: "New York City", country: "United States" },
+    { place: "Miami", country: "United States" },
+    { place: "Minneapolis", country: "United States" },
+    { place: "Buffalo", country: "United States" },
+    { place: "Seattle", country: "United States" },
+    // TODO(borhan): which cities in California and Canada? Shown as the region for now.
+    { place: "California", country: "United States" },
+    { place: "Canada", country: "" },
+  ],
+};
+
+/**
+ * Personal photos for the gallery in 1.4. The gallery stays hidden until at
+ * least one photo is added. Put the image in /public/gallery/ and add, e.g.:
+ *
+ *   { src: "/gallery/seattle.jpg", alt: "The Seattle skyline at dusk",
+ *     caption: "Seattle, 2024", shape: "wide", width: 1600, height: 1000 },
+ *
+ * TODO(borhan): add your own photos (travel, photography, everyday life).
+ */
+export const gallery: GalleryPhoto[] = [];
+
+// ----------------------------------------------------------------- 1.5 Next
+
+export const nextChapter = {
+  title: ["The next chapter", "is still being written."],
+  // TODO(borhan): confirm this sentence about what you're looking for.
+  text: "I'm looking for my next role building reliable software and tools that save people time.",
+};

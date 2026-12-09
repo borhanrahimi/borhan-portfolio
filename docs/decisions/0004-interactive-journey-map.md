@@ -27,6 +27,8 @@ Add an **interactive SVG world map** to the About section:
   build time**; the browser receives finished SVG paths and only ships the
   small client component that handles clicks and the line animation.
 
+**Update 2:** the boarding pass was replaced by a sticky map with a scrolling timeline, zoom levels, and only dated routes ([ADR 0009](0009-warm-monochrome-about-story.md)).
+
 **Update:** the map is presented as a **boarding pass**: a "KWI → SAT" header with
 passenger details, the homes as numbered legs with airport codes, and a tear-off stub
 listing the places visited. The data and behavior above are unchanged.

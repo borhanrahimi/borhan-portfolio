@@ -24,26 +24,28 @@ Goal: decide how the site looks and is structured before building sections.
 - [ ] Define the audience and the main goal (for example: recruiters → contact or résumé)
 - [ ] Collect 2–3 reference sites and note what to borrow from each
 - [x] Structure: one scrolling page, with navigation that jumps to each section ([ADR 0008](decisions/0008-single-page-with-section-navigation.md))
-- [x] Set design tokens: editorial palette and fonts ([ADR 0006](decisions/0006-editorial-design-system.md))
-- [ ] Decide whether to add a dark theme
+- [x] Set design tokens: editorial palette and fonts ([ADR 0006](decisions/0006-editorial-design-system.md), revised in [ADR 0009](decisions/0009-warm-monochrome-about-story.md))
+- [x] Add light and dark themes ([ADR 0009](decisions/0009-warm-monochrome-about-story.md))
 
 ## Phase 2: About Me 🚧
 
 - [x] Write the first draft of the copy in `src/content/about.ts`
 - [x] Decide on the journey map ([ADR 0004](decisions/0004-interactive-journey-map.md))
-- [ ] Confirm the open details (cities, years, the "looking for" sentence)
+- [ ] Confirm the open details (status line, biography draft, "looking for" sentence, California and Canada cities)
 - [ ] Choose or retake the profile photo
+- [x] Redesign as a five-part story: intro, journey, today, beyond engineering, next chapter ([ADR 0009](decisions/0009-warm-monochrome-about-story.md))
+- [x] Sticky journey map with a scrolling timeline, zoom levels, and only dated routes
 - [x] Build the intro: greeting, tagline, summary, key facts
 - [x] Build the journey map: home pins, animated line, visited pins, place cards
 - [x] Place buttons under the map for keyboard, screen readers, and phones
 - [x] Fit the whole About section on one screen
 - [x] Airplane Easter egg that flies the whole journey
-- [x] Map styled as a dark boarding pass (KWI → SAT, airport codes, barcode stub), cropped to the journey
-- [x] Split-flap headline animation
+- [x] Map styled as a dark boarding pass (KWI → SAT, airport codes, barcode stub), cropped to the journey (replaced in ADR 0009)
+- [x] Split-flap headline animation (removed in ADR 0009)
 - [x] Call to action: Get in touch, GitHub
 - [ ] Add LinkedIn URL in `src/content/site.ts`
-- [ ] Add photos to the place cards (`public/journey/`); places without one show the country code
-- [ ] Make it responsive and accessible (alt text, contrast, heading order, keyboard)
+- [ ] Add personal photos to the gallery (`gallery` in `src/content/about.ts`); it stays hidden until then
+- [x] Make it responsive and accessible (alt text, contrast, heading order, keyboard)
 
 ## Phase 3: Experience ⏳
 

@@ -1,31 +1,77 @@
 /* =========================================================
-   Design tokens (ADR 0006): white, black, and grey, with
-   Persian blue as the primary color, Persian red and orange
-   as accents, and forest green as a supporting color.
-   "Text-safe" colors meet WCAG AA (4.5:1) on white.
+   Design tokens (ADR 0009): warm monochrome, with three
+   accents used sparingly (about 80% neutral, 20% accent).
+
+   - Burnt orange: section numbers, highlights, selected items
+   - Forest green: identity typography
+   - Ocean blue:   geography and the journey
+
+   "-ink" accents and --muted are text-safe: they meet WCAG AA
+   (4.5:1) on --bg in their theme. --accent and --stone are for
+   lines, markers, and large type only.
    ========================================================= */
-:root {
-    --bg: #ffffff;
-    --paper: #f5f5f3;        /* light grey panels */
-    --ink: #0b0b0c;          /* black, text-safe */
-    --muted: #5f6368;        /* grey, text-safe */
-    --line: #dcdcd8;         /* hairline rules */
 
-    --persian-blue: #1c39bb; /* text-safe */
-    --persian-red: #b8322a;  /* text-safe */
-    --orange: #e8590c;       /* decoration only */
-    --forest: #1f5132;       /* text-safe */
+:root,
+[data-theme="light"] {
+    color-scheme: light;
 
-    /* Night: the dark boarding pass */
-    --night: #0e1014;
-    --night-line: #2a2e36;
-    --night-muted: #9aa1ab;  /* text-safe on --night */
-    --sky: #8fa3ff;          /* Persian blue, lightened for dark backgrounds; text-safe on --night */
+    --bg: #f5f3ee;          /* warm ivory */
+    --paper: #ece9e2;       /* panels */
+    --ink: #141615;         /* charcoal; 17.0:1 on --bg */
+    --muted: #6b675f;       /* secondary text; 5.1:1 */
+    --stone: #a39e95;       /* warm stone; decoration only */
+    --line: #dad6cd;        /* hairline rules */
 
-    /* Journey map (drawn on --night) */
-    --map-land: #22262d;
-    --map-lived: #2b3a7a;
-    --map-route: var(--orange);
-    --map-home: #ffffff;
-    --map-visited: #6b717b;
+    --accent: #c76b39;      /* burnt orange; large type and marks (3.4:1) */
+    --accent-ink: #a4522a;  /* burnt orange for small text (5.0:1) */
+    --forest: #254e3d;      /* 8.5:1 */
+    --ocean: #356d8c;       /* 5.1:1 */
+
+    /* Journey map */
+    --map-land: #e3dfd6;
+    --map-lived: #cfdbe0;
+    --map-active: #a9c3d0;
+}
+
+[data-theme="dark"] {
+    color-scheme: dark;
+
+    --bg: #141615;
+    --paper: #1b1e1c;
+    --ink: #f1eee7;         /* 15.9:1 on --bg */
+    --muted: #a39e95;       /* 6.8:1 */
+    --stone: #6b675f;
+    --line: #2d302e;
+
+    --accent: #d98457;      /* 6.4:1 */
+    --accent-ink: #d98457;
+    --forest: #8cbba0;      /* lifted for dark backgrounds; 8.1:1 */
+    --ocean: #80b1cc;       /* 7.8:1 */
+
+    --map-land: #232725;
+    --map-lived: #1f3340;
+    --map-active: #2f5770;
+}
+
+/* Without JavaScript (no data-theme yet), follow the system setting. */
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme]) {
+        color-scheme: dark;
+
+        --bg: #141615;
+        --paper: #1b1e1c;
+        --ink: #f1eee7;
+        --muted: #a39e95;
+        --stone: #6b675f;
+        --line: #2d302e;
+
+        --accent: #d98457;
+        --accent-ink: #d98457;
+        --forest: #8cbba0;
+        --ocean: #80b1cc;
+
+        --map-land: #232725;
+        --map-lived: #1f3340;
+        --map-active: #2f5770;
+    }
 }

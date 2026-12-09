@@ -1,6 +1,6 @@
 # ADR 0006: An editorial design system: white, sharp, and precise
 
-- **Status:** Accepted
+- **Status:** Partly superseded by [ADR 0009](0009-warm-monochrome-about-story.md) (palette, fonts, boarding pass)
 - **Date:** 2026-12-09
 - **Supersedes:** [ADR 0005](0005-persian-design-language.md)
 

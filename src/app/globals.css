@@ -1,40 +1,55 @@
 @import "tailwindcss";
 @import "./styles/themes.css";
 
+/* Dark-mode variant driven by the data-theme attribute, not only the OS setting. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
 /* Map the design tokens into Tailwind, so components use utility classes
-   such as bg-paper or text-persian-blue (ADR 0002). */
+   such as bg-paper or text-ocean (ADR 0002). */
 @theme inline {
   --color-bg: var(--bg);
   --color-paper: var(--paper);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
+  --color-stone: var(--stone);
   --color-line: var(--line);
-  --color-persian-blue: var(--persian-blue);
-  --color-persian-red: var(--persian-red);
-  --color-orange: var(--orange);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
   --color-forest: var(--forest);
-  --color-night: var(--night);
-  --color-night-line: var(--night-line);
-  --color-night-muted: var(--night-muted);
-  --color-sky: var(--sky);
+  --color-ocean: var(--ocean);
 
-  --font-sans: var(--font-inter-tight), system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --font-sans: var(--font-geist), system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --ease-editorial: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+:root {
+  /* Height of the sticky navigation. Nav.tsx keeps this exact at runtime;
+     these are the fallbacks before JavaScript loads. */
+  --nav-h: 6.125rem;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --nav-h: 5.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --nav-h: 3.5rem;
+  }
 }
 
 html {
   scroll-behavior: smooth;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-}
-
-/* Keep section headings clear of the sticky navigation when jumping to them. */
-section[id] {
-  scroll-margin-top: 4rem;
+/* Keep headings clear of the sticky navigation when jumping to them. */
+[id] {
+  scroll-margin-top: calc(var(--nav-h) + 1rem);
 }
 
 body {
@@ -43,6 +58,94 @@ body {
 }
 
 ::selection {
-  background: var(--persian-blue);
+  background: var(--accent);
   color: var(--bg);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ---------------------------------------------------------
+   Motion. Every effect here is off for reduced motion.
+   --------------------------------------------------------- */
+
+/* Headline lines rise out of a mask, one after another. */
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+.rise {
+  display: block;
+  animation: rise 1.1s var(--ease-editorial) both;
+  animation-delay: calc(var(--i, 0) * 120ms + 100ms);
+}
+
+/* The portrait is uncovered from the bottom, like a print sliding out. */
+@keyframes uncover {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+}
+
+.uncover {
+  animation: uncover 1.4s var(--ease-editorial) 0.35s both;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.fade-up {
+  animation: fade-up 0.9s var(--ease-editorial) both;
+  animation-delay: calc(var(--i, 0) * 100ms + 500ms);
+}
+
+/* The ring around an active map marker. */
+@keyframes ping {
+  from {
+    transform: scale(1);
+    opacity: 0.7;
+  }
+  to {
+    transform: scale(2.6);
+    opacity: 0;
+  }
+}
+
+.marker-ping {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ping 1.8s ease-out infinite;
+}
+
+/* Light and dark switch with a short cross-fade (see ThemeToggle). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.45s;
+  animation-timing-function: ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .rise,
+  .uncover,
+  .fade-up,
+  .marker-ping {
+    animation: none;
+  }
+
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
 }
