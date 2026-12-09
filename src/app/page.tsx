@@ -1,14 +1,23 @@
 import About from "@/components/about/About";
+import ComingSoon from "@/components/ComingSoon";
 
 export default function Home() {
   return (
-    <main id="content" className="bg-bg text-ink">
+    <>
       <About />
-
-      {/* Placeholder for the next section (Experience or Projects). */}
-      <section id="next" className="flex border-t border-ink bg-paper min-h-svh items-center justify-center px-6">
-        <p className="text-lg text-muted">Next section coming soon.</p>
-      </section>
-    </main>
+      <ComingSoon
+        id="experience"
+        number="02"
+        title="Experience"
+        note="Costco IT, H-E-B Digital, and what I built there. This section is on its way."
+      />
+      <ComingSoon
+        id="projects"
+        number="03"
+        title="Projects"
+        note="Web apps, automation, and the problems they solve. This section is on its way."
+      />
+      <ComingSoon id="contact" number="04" title="Contact" note="The best ways to reach me. This section is on its way." />
+    </>
   );
 }

@@ -27,6 +27,10 @@ Add an **interactive SVG world map** to the About section:
   build time**; the browser receives finished SVG paths and only ships the
   small client component that handles clicks and the line animation.
 
+**Update:** the map is presented as a **boarding pass**: a "KWI → SAT" header with
+passenger details, the homes as numbered legs with airport codes, and a tear-off stub
+listing the places visited. The data and behavior above are unchanged.
+
 ## Accessibility and mobile
 
 - Pins close together (Kuwait, Iran, Dubai; New York, Buffalo, Toronto) are too small to

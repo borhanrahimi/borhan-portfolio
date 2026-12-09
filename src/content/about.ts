@@ -9,6 +9,8 @@ export type JourneyStop = {
   country: string;
   /** ISO 3166 two-letter code, shown on cards without a photo. */
   countryCode: string;
+  /** IATA airport code, shown on the boarding pass. Homes only. */
+  airport?: string;
   /** "home" = a place I lived (joined by the journey line); "visited" = a trip. */
   kind: "home" | "visited";
   years?: string;
@@ -32,9 +34,11 @@ export const intro = {
   /** Words wrapped in *asterisks* are highlighted. */
   tagline: "I *build* web apps and *automate* the boring stuff.",
   summary:
-    "Computer Science grad from UTSA (Cum Laude) and former Observability Platform Engineering intern at Costco IT. Born in Kuwait, raised in Iran, and calling Texas home since 2020.",
+    "Born in Kuwait, raised in Iran, and calling Texas home since 2020. I like turning slow, manual work into clean software and automation that people actually enjoy using.",
   // TODO(borhan): confirm this sentence about what you're looking for.
   lookingFor: "Now looking for my next role building reliable software and tools that save people time.",
+  // TODO(borhan): confirm, or change to what fits (for example "Open to new grad roles").
+  status: "Open to full-time roles",
 };
 
 export const education: Education = {
@@ -50,6 +54,13 @@ export const languages = ["Persian (native)", "English"];
 
 export const journeyTitle = "From Kuwait to Texas";
 
+/** Details printed on the boarding-pass map. */
+export const boardingPass = {
+  flight: "BR 2020",
+  passenger: "Rahimi / Borhan",
+  arrived: "2020",
+};
+
 export const journeyIntro =
   "I was born in Kuwait, spent my early childhood moving between Kuwait, Dubai, and China, grew up in Iran, lived in Dubai again, and moved to the United States in 2020. English is my second language.";
 
@@ -58,7 +69,9 @@ export const homes: JourneyStop[] = [
   {
     id: "kuwait",
     place: "Kuwait City",
-    country: "Kuwait", countryCode: "KW",
+    airport: "KWI",
+    country: "Kuwait",
+    countryCode: "KW",
     kind: "home",
     years: "Born here",
     caption: "Where it all started.",
@@ -66,9 +79,11 @@ export const homes: JourneyStop[] = [
   },
   {
     id: "early-childhood",
-    // TODO(borhan): which city in China? Coordinates are Beijing for now.
+    // TODO(borhan): which city in China? Coordinates and airport (PEK) are Beijing for now.
     place: "China",
-    country: "China", countryCode: "CN",
+    airport: "PEK",
+    country: "China",
+    countryCode: "CN",
     kind: "home",
     years: "Early childhood",
     caption: "About a year and a half of moving between Kuwait, Dubai, and China as a kid.",
@@ -76,9 +91,11 @@ export const homes: JourneyStop[] = [
   },
   {
     id: "iran",
-    // TODO(borhan): which city? Coordinates are Tehran for now. Did you start in 2007 or 2008?
+    // TODO(borhan): which city? Coordinates and airport (IKA) are Tehran for now. Did you start in 2007 or 2008?
     place: "Iran",
-    country: "Iran", countryCode: "IR",
+    airport: "IKA",
+    country: "Iran",
+    countryCode: "IR",
     kind: "home",
     years: "2008 – 2018",
     caption: "Where I grew up and went to school.",
@@ -87,7 +104,9 @@ export const homes: JourneyStop[] = [
   {
     id: "dubai",
     place: "Dubai",
-    country: "United Arab Emirates", countryCode: "AE",
+    airport: "DXB",
+    country: "United Arab Emirates",
+    countryCode: "AE",
     kind: "home",
     years: "2018 – 2020",
     caption: "Back to Dubai before the big move.",
@@ -97,7 +116,9 @@ export const homes: JourneyStop[] = [
     id: "usa",
     // TODO(borhan): did you arrive in San Antonio, or somewhere else first?
     place: "San Antonio, Texas",
-    country: "United States", countryCode: "US",
+    airport: "SAT",
+    country: "United States",
+    countryCode: "US",
     kind: "home",
     years: "2020 – today",
     caption: "Studied Computer Science at UTSA, graduated Cum Laude, and started my career.",

@@ -53,9 +53,9 @@ npm run dev          # http://localhost:3000
 
 ```
 src/
-  app/            # Routes, layout, and global styles (Next.js App Router)
-  components/     # Reusable UI components
-  content/        # Site copy and data (experience, projects) as typed objects
+  app/            # The page, root layout (with navigation), and global styles
+  components/     # Navigation, page sections, and shared UI
+  content/        # Site copy, links, and data as typed objects
 docs/
   ROADMAP.md      # Phases and progress
   ARCHITECTURE.md # System design

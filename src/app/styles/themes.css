@@ -16,10 +16,16 @@
     --orange: #e8590c;       /* decoration only */
     --forest: #1f5132;       /* text-safe */
 
-    /* Journey map */
-    --map-land: #e6e6e3;
-    --map-lived: #c9d1f2;
+    /* Night: the dark boarding pass */
+    --night: #0e1014;
+    --night-line: #2a2e36;
+    --night-muted: #9aa1ab;  /* text-safe on --night */
+    --sky: #8fa3ff;          /* Persian blue, lightened for dark backgrounds; text-safe on --night */
+
+    /* Journey map (drawn on --night) */
+    --map-land: #22262d;
+    --map-lived: #2b3a7a;
     --map-route: var(--orange);
-    --map-home: var(--persian-blue);
-    --map-visited: var(--forest);
+    --map-home: #ffffff;
+    --map-visited: #6b717b;
 }

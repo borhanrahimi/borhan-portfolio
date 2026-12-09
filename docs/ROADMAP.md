@@ -23,11 +23,11 @@ Goal: decide how the site looks and is structured before building sections.
 
 - [ ] Define the audience and the main goal (for example: recruiters → contact or résumé)
 - [ ] Collect 2–3 reference sites and note what to borrow from each
-- [x] Structure: one scrolling page, each section about one screen tall
+- [x] Structure: one scrolling page, with navigation that jumps to each section ([ADR 0008](decisions/0008-single-page-with-section-navigation.md))
 - [x] Set design tokens: editorial palette and fonts ([ADR 0006](decisions/0006-editorial-design-system.md))
 - [ ] Decide whether to add a dark theme
 
-## Phase 2: About Me ⏳
+## Phase 2: About Me 🚧
 
 - [x] Write the first draft of the copy in `src/content/about.ts`
 - [x] Decide on the journey map ([ADR 0004](decisions/0004-interactive-journey-map.md))
@@ -38,6 +38,10 @@ Goal: decide how the site looks and is structured before building sections.
 - [x] Place buttons under the map for keyboard, screen readers, and phones
 - [x] Fit the whole About section on one screen
 - [x] Airplane Easter egg that flies the whole journey
+- [x] Map styled as a dark boarding pass (KWI → SAT, airport codes, barcode stub), cropped to the journey
+- [x] Split-flap headline animation
+- [x] Call to action: Get in touch, GitHub
+- [ ] Add LinkedIn URL in `src/content/site.ts`
 - [ ] Add photos to the place cards (`public/journey/`); places without one show the country code
 - [ ] Make it responsive and accessible (alt text, contrast, heading order, keyboard)
 
@@ -58,12 +62,11 @@ Goal: decide how the site looks and is structured before building sections.
 - [ ] Show skills in context (tied to experience and projects) instead of a long list
 - [ ] Contact: email, LinkedIn, GitHub, résumé
 
-## Phase 6: Hero and Navigation ⏳
+## Phase 6: Navigation and Footer 🚧
 
-Built last, once the content is final.
-
-- [ ] Hero: a clear headline and a call to action
-- [ ] Navigation: keyboard accessible, works on mobile
+- [x] Navigation: departures-board style, follows the section in view, live local time, résumé button
+- [x] Placeholder sections for Experience, Projects, and Contact
+- [ ] Footer
 
 ## Phase 7: Polish and Launch ⏳
 

@@ -13,6 +13,10 @@
   --color-persian-red: var(--persian-red);
   --color-orange: var(--orange);
   --color-forest: var(--forest);
+  --color-night: var(--night);
+  --color-night-line: var(--night-line);
+  --color-night-muted: var(--night-muted);
+  --color-sky: var(--sky);
 
   --font-sans: var(--font-inter-tight), system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
@@ -26,6 +30,11 @@ html {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* Keep section headings clear of the sticky navigation when jumping to them. */
+section[id] {
+  scroll-margin-top: 4rem;
 }
 
 body {

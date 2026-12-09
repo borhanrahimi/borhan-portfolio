@@ -25,6 +25,12 @@ export type JourneyMapData = {
 };
 
 const WIDTH = 960;
+
+/**
+ * The part of the world the map shows: [west, south, east, north] in degrees.
+ * Cropped to where the journey happened, so the pins aren't lost in empty ocean.
+ */
+const FOCUS = { west: -130, south: -5, east: 128, north: 64 };
 const EARTH_RADIUS_KM = 6371;
 
 /** Country names as they appear in world-atlas. */
@@ -60,9 +66,22 @@ export function getJourneyMap(homeStops: JourneyStop[], travelStops: JourneyStop
   const countries: CountryFeature[] = all.features.filter((f) => f.properties.name !== "Antarctica");
   const visible: FeatureCollection<Geometry, { name: string }> = { type: "FeatureCollection", features: countries };
 
-  const projection = geoNaturalEarth1().fitWidth(WIDTH, visible);
+  // Fit the projection to the focus box (Natural Earth has straight parallels,
+  // so the corners and edge midpoints are enough). The SVG viewBox crops the rest.
+  const focus = {
+    type: "MultiPoint" as const,
+    coordinates: [
+      [FOCUS.west, FOCUS.south],
+      [0, FOCUS.south],
+      [FOCUS.east, FOCUS.south],
+      [FOCUS.west, FOCUS.north],
+      [0, FOCUS.north],
+      [FOCUS.east, FOCUS.north],
+    ],
+  };
+  const projection = geoNaturalEarth1().fitWidth(WIDTH, focus);
   const path = geoPath(projection).digits(1);
-  const [, [, bottom]] = path.bounds(visible);
+  const [, [, bottom]] = path.bounds(focus);
 
   const lived: FeatureCollection<Geometry, { name: string }> = {
     type: "FeatureCollection",
