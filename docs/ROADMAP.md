@@ -29,10 +29,16 @@ Goal: decide how the site looks and is structured before building sections.
 
 ## Phase 2: About Me ⏳
 
-- [ ] Write the copy: one-line intro, short story, current focus, personal touch
+- [x] Write the first draft of the copy in `src/content/about.ts`
+- [x] Decide on the journey map ([ADR 0004](decisions/0004-interactive-journey-map.md))
+- [ ] Confirm the open details (cities, years, the "looking for" sentence)
 - [ ] Choose or retake the profile photo
-- [ ] Build the About section with typed content from `src/content/`
-- [ ] Make it responsive and accessible (alt text, contrast, heading order)
+- [ ] Build the intro: greeting, tagline, education, languages
+- [ ] Build the journey map: home pins, animated line, visited pins, place cards
+- [ ] Build the mobile timeline version of the map
+- [ ] Build the "outside of work" section
+- [ ] Add photos to the place cards (`public/journey/`)
+- [ ] Make it responsive and accessible (alt text, contrast, heading order, keyboard)
 
 ## Phase 3: Experience ⏳
 
