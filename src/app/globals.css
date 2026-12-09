@@ -1,111 +1,39 @@
 @import "tailwindcss";
 @import "./styles/themes.css";
 
-/* =========================
-   Tailwind v4 tokens mapped to theme variables
-   ========================= */
+/* Map the design tokens into Tailwind, so components use utility classes
+   such as bg-paper or text-persian-blue (ADR 0002). */
 @theme inline {
-  --color-background: var(--bg);
-  --color-foreground: var(--text);
-  --font-sans: Arial, Helvetica, sans-serif;
+  --color-bg: var(--bg);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-persian-blue: var(--persian-blue);
+  --color-persian-red: var(--persian-red);
+  --color-orange: var(--orange);
+  --color-forest: var(--forest);
+
+  --font-sans: var(--font-inter-tight), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
-/* =========================
-   Global behavior
-   ========================= */
 html {
   scroll-behavior: smooth;
 }
 
-/* Text selection */
-::selection {
-  background: var(--text);
-  color: var(--bg);
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
-/* Apply theme globally */
 body {
   background: var(--bg);
-  color: var(--text);
-  font-family: Arial, Helvetica, sans-serif;
+  color: var(--ink);
 }
 
-/* =========================
-   Smooth theme transitions
-   ========================= */
-body,
-header,
-section,
-footer,
-div,
-a,
-button,
-span {
-  transition:
-    background-color 350ms ease,
-    color 350ms ease,
-    border-color 350ms ease,
-    box-shadow 350ms ease,
-    fill 350ms ease;
-}
-
-/* =========================
-   THEME UTILITY CLASSES
-   ========================= */
-
-/* Backgrounds */
-.theme-bg {
-  background: var(--bg);
-}
-
-.theme-surface {
-  background: var(--surface);
-}
-
-.theme-surface-2 {
-  background: var(--surface-2);
-}
-
-/* Text */
-.theme-text {
-  color: var(--text);
-}
-
-.theme-muted {
-  color: var(--muted);
-}
-
-/* Borders */
-.theme-border {
-  border-color: var(--border);
-}
-
-/* Cards */
-.theme-card {
-  background: var(--surface);
-  border-color: var(--border);
-  box-shadow: var(--shadow);
-}
-
-/* =========================
-   SKILL CHIPS (THEME-DRIVEN)
-   ========================= */
-.theme-chip {
-  background: var(--chip-bg);
-  color: var(--chip-text);
-  border-color: var(--chip-border);
-}
-
-/* =========================
-   HORIZONTAL SCROLL POLISH
-   ========================= */
-
-/* Hide scrollbar but keep scroll (clean UI style) */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+::selection {
+  background: var(--persian-blue);
+  color: var(--bg);
 }

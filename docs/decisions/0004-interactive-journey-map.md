@@ -18,19 +18,21 @@ Add an **interactive SVG world map** to the About section:
 - **Home pins** for places I've lived, joined by a line that **draws itself**
   on scroll (Framer Motion).
 - **Visited pins** (smaller) for places I've traveled to.
-- **Clicking or pressing Enter on a pin** opens a card with the place, years, a caption, and an
+- **Clicking a pin or its place button** opens a card with the place, years, a caption, and an
   optional photo.
 - The places are typed data in `src/content/about.ts` (per ADR 0003), so
   adding a place or photo means editing data, not the map code.
-- The map is drawn with **`react-simple-maps`** and a simplified world
-  TopoJSON file (`world-atlas` at 110m resolution).
+- The map is drawn with **`d3-geo`** from a simplified world TopoJSON file
+  (`world-atlas` at 110m resolution). The projection runs **on the server at
+  build time**; the browser receives finished SVG paths and only ships the
+  small client component that handles clicks and the line animation.
 
 ## Accessibility and mobile
 
-- Pins are focusable buttons with labels, so the map works with the keyboard.
-- Screen readers get the stops as a plain ordered list.
-- Below the `md` breakpoint, the map becomes a **vertical timeline** with the same cards,
-  because a world map is too small to tap on a phone.
+- Pins close together (Kuwait, Iran, Dubai; New York, Buffalo, Toronto) are too small to
+  tap reliably, so a row of **place buttons** under the map is the main control. These
+  work with the keyboard and screen readers, and on phones. The SVG itself is hidden from
+  screen readers; clicking a pin directly is a mouse shortcut.
 - The line animation is turned off when `prefers-reduced-motion` is set.
 
 ## Alternatives considered
@@ -38,6 +40,7 @@ Add an **interactive SVG world map** to the About section:
 | Option                    | Why not chosen                                                   |
 | ------------------------- | ---------------------------------------------------------------- |
 | Text-only timeline        | Clear, but forgettable, and doesn't show the distances involved |
+| `react-simple-maps`       | Doesn't officially support React 19, and renders the map in the browser |
 | Mapbox / Leaflet          | Map tiles, API keys, and far more JavaScript than this needs   |
 | 3D globe (three.js)       | Impressive, but heavy, harder to make accessible, and distracts from the content |
 | Hand-drawn custom SVG     | Full control, but slow to make and hard to update              |
@@ -46,6 +49,5 @@ Add an **interactive SVG world map** to the About section:
 
 - ✅ A memorable, personal section that also shows front-end skill
 - ✅ Adding places and photos later is a data change
-- ⚠️ Adds `react-simple-maps` and the map data (~100 KB); the map loads only on the client,
-  and only when the section scrolls into view
-- ⚠️ The mobile timeline is a second layout to maintain
+- ⚠️ The country outlines add about 85 KB (gzipped) to the page. If Lighthouse
+  flags this, switch to the land-only outline or simplify the shapes further.

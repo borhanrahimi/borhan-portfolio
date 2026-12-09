@@ -23,9 +23,9 @@ Goal: decide how the site looks and is structured before building sections.
 
 - [ ] Define the audience and the main goal (for example: recruiters → contact or résumé)
 - [ ] Collect 2–3 reference sites and note what to borrow from each
-- [ ] Choose single-page or multi-page structure → record as an ADR
-- [ ] Set design tokens: fonts, color palette, spacing scale, radii
-- [ ] Decide whether to keep dark/light themes
+- [x] Structure: one scrolling page, each section about one screen tall
+- [x] Set design tokens: editorial palette and fonts ([ADR 0006](decisions/0006-editorial-design-system.md))
+- [ ] Decide whether to add a dark theme
 
 ## Phase 2: About Me ⏳
 
@@ -33,11 +33,12 @@ Goal: decide how the site looks and is structured before building sections.
 - [x] Decide on the journey map ([ADR 0004](decisions/0004-interactive-journey-map.md))
 - [ ] Confirm the open details (cities, years, the "looking for" sentence)
 - [ ] Choose or retake the profile photo
-- [ ] Build the intro: greeting, tagline, education, languages
-- [ ] Build the journey map: home pins, animated line, visited pins, place cards
-- [ ] Build the mobile timeline version of the map
-- [ ] Build the "outside of work" section
-- [ ] Add photos to the place cards (`public/journey/`)
+- [x] Build the intro: greeting, tagline, summary, key facts
+- [x] Build the journey map: home pins, animated line, visited pins, place cards
+- [x] Place buttons under the map for keyboard, screen readers, and phones
+- [x] Fit the whole About section on one screen
+- [x] Airplane Easter egg that flies the whole journey
+- [ ] Add photos to the place cards (`public/journey/`); places without one show the country code
 - [ ] Make it responsive and accessible (alt text, contrast, heading order, keyboard)
 
 ## Phase 3: Experience ⏳

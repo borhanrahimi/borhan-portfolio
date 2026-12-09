@@ -1,101 +1,104 @@
 import Image from "next/image";
+import { Fragment } from "react";
 import {
   education,
   homes,
   intro,
   journeyIntro,
+  journeyTitle,
   languages,
   outsideWork,
   travels,
 } from "@/content/about";
+import JourneyMap from "./JourneyMap";
+import { getJourneyMap } from "./worldMap";
 
-// First pass: shows all About content so it can be reviewed on screen.
-// The journey list here becomes the interactive map (ADR 0004) and stays as
-// the screen-reader and mobile fallback.
+const map = getJourneyMap(homes, travels);
+
+/** Turns "I *build* things" into text with the starred words highlighted. */
+function highlight(text: string) {
+  return text.split("*").map((part, i) =>
+    i % 2 === 1 ? (
+      <span
+        key={i}
+        className="text-persian-blue underline decoration-orange decoration-[3px] underline-offset-[6px]"
+      >
+        {part}
+      </span>
+    ) : (
+      <Fragment key={i}>{part}</Fragment>
+    ),
+  );
+}
+
 export default function About() {
+  const facts = [
+    {
+      label: "Education",
+      value: `${education.degree} (${education.concentration}), UTSA · ${education.honors} · ${education.graduated}`,
+    },
+    { label: "Experience", value: "Costco IT · Observability Platform Engineering Intern" },
+    { label: "Languages", value: languages.join(" · ") },
+    { label: "Off the clock", value: outsideWork.join(" · ") },
+  ];
+
   return (
-    <section id="about" className="mx-auto max-w-4xl px-6 py-24 md:px-12">
-      {/* Intro */}
-      <div className="flex flex-col gap-8 md:flex-row md:items-center">
-        <Image
-          src="/Profile.png"
-          alt="Portrait of Borhan Rahimi"
-          width={160}
-          height={160}
-          priority
-          className="h-40 w-40 rounded-full object-cover"
-        />
+    <section id="about" className="mx-auto flex min-h-svh max-w-7xl flex-col px-6 md:px-12">
+      {/* Header strip */}
+      <div className="flex items-center justify-between border-b border-ink py-4 font-mono text-[11px] tracking-wider uppercase">
+        <span className="font-semibold">Borhan Rahimi</span>
+        <span className="hidden text-muted sm:inline">Software Engineer</span>
+        <span className="text-muted">San Antonio, TX</span>
+      </div>
+
+      <div className="grid flex-1 items-center gap-12 py-8 lg:grid-cols-[5fr_7fr]">
+        {/* Story */}
         <div>
-          <h1 className="text-4xl font-semibold tracking-tight md:text-6xl">
-            {intro.greeting}
-          </h1>
-          <p className="theme-muted mt-3 text-xl md:text-2xl">{intro.tagline}</p>
-        </div>
-      </div>
-
-      <div className="theme-muted mt-12 space-y-5 text-lg leading-relaxed md:text-xl">
-        {intro.paragraphs.map((text) => (
-          <p key={text}>{text}</p>
-        ))}
-      </div>
-
-      {/* Education + languages */}
-      <dl className="mt-12 grid gap-4 sm:grid-cols-2">
-        <div className="theme-card rounded-2xl border p-6">
-          <dt className="theme-muted text-xs uppercase tracking-widest">Education</dt>
-          <dd className="mt-2 font-semibold">{education.degree}</dd>
-          <dd className="theme-muted">
-            {education.school} · {education.graduated}
-          </dd>
-          <dd className="theme-muted">
-            {education.honors} · GPA {education.gpa}
-          </dd>
-        </div>
-        <div className="theme-card rounded-2xl border p-6">
-          <dt className="theme-muted text-xs uppercase tracking-widest">Languages</dt>
-          {languages.map((language) => (
-            <dd key={language} className="mt-2 font-semibold">
-              {language}
-            </dd>
-          ))}
-        </div>
-      </dl>
-
-      {/* Journey (the map replaces this view later) */}
-      <h2 className="mt-20 text-3xl font-semibold tracking-tight">The journey</h2>
-      <p className="theme-muted mt-3 text-lg leading-relaxed">{journeyIntro}</p>
-
-      <ol className="mt-8 space-y-4 border-l-2 pl-6 theme-border">
-        {homes.map((stop) => (
-          <li key={stop.id}>
-            <p className="font-semibold">
-              {stop.place}
-              <span className="theme-muted font-normal"> · {stop.years}</span>
+          <div className="flex items-end gap-5">
+            <div className="relative h-35 w-28 shrink-0">
+              <div aria-hidden="true" className="absolute inset-0 translate-x-2 translate-y-2 bg-persian-blue" />
+              <Image
+                src="/Profile.png"
+                alt="Portrait of Borhan Rahimi"
+                fill
+                sizes="112px"
+                priority
+                className="object-cover object-[50%_25%] grayscale transition duration-500 hover:grayscale-0"
+              />
+            </div>
+            <p className="pb-1 font-mono text-[11px] tracking-wider uppercase">
+              <span className="text-persian-red">01</span> / About
             </p>
-            <p className="theme-muted">{stop.caption}</p>
-          </li>
-        ))}
-      </ol>
+          </div>
 
-      <h3 className="theme-muted mt-10 text-xs uppercase tracking-widest">Places I&apos;ve visited</h3>
-      <ul className="mt-4 flex flex-wrap gap-2">
-        {travels.map((stop) => (
-          <li key={stop.id} className="theme-chip rounded-full border px-3 py-1 text-sm">
-            {stop.place}
-          </li>
-        ))}
-      </ul>
+          <h1 className="mt-7 text-6xl font-bold tracking-tight md:text-7xl">{intro.greeting}</h1>
+          <p className="mt-4 text-2xl leading-snug font-medium tracking-tight md:text-3xl">
+            {highlight(intro.tagline)}
+          </p>
 
-      {/* Outside of work */}
-      <h2 className="mt-20 text-3xl font-semibold tracking-tight">Outside of work</h2>
-      <ul className="mt-6 grid gap-4 md:grid-cols-3">
-        {outsideWork.map((item) => (
-          <li key={item.label} className="theme-card rounded-2xl border p-6">
-            <p className="font-semibold">{item.label}</p>
-            <p className="theme-muted mt-2">{item.text}</p>
-          </li>
-        ))}
-      </ul>
+          <p className="mt-6 leading-relaxed text-muted">{intro.summary}</p>
+          <p className="mt-3 leading-relaxed text-muted">{intro.lookingFor}</p>
+
+          <dl className="mt-7 border-t border-ink">
+            {facts.map((fact) => (
+              <div key={fact.label} className="grid grid-cols-[7.5rem_1fr] gap-3 border-b border-line py-2.5">
+                <dt className="pt-0.5 font-mono text-[11px] tracking-wider text-muted uppercase">{fact.label}</dt>
+                <dd className="text-sm">{fact.value}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
+
+        {/* Journey */}
+        <JourneyMap {...map} title={journeyTitle} description={journeyIntro} />
+      </div>
+
+      <a
+        href="#next"
+        className="self-start border-t border-ink py-4 font-mono text-[11px] tracking-wider text-muted uppercase hover:text-persian-blue"
+      >
+        ↓ <span className="text-persian-red">02</span> / Next
+      </a>
     </section>
   );
 }
