@@ -1,56 +1,45 @@
 /* =========================================================
-   Design tokens (ADR 0009): warm monochrome, with three
-   accents used sparingly (about 80% neutral, 20% accent).
+   Design tokens (ADR 0011): Swiss minimal. White by default,
+   with an optional dark mode. Neutral greys carry the page;
+   color comes from the country selected in About (see
+   .country-scope in globals.css) and from --accent, which marks
+   section numbers in the other sections.
 
-   - Burnt orange: section numbers, highlights, selected items
-   - Forest green: identity typography
-   - Ocean blue:   geography and the journey
-
-   "-ink" accents and --muted are text-safe: they meet WCAG AA
-   (4.5:1) on --bg in their theme. --accent and --stone are for
-   lines, markers, and large type only.
+   --ink and --muted are text-safe (WCAG AA, 4.5:1 or more) on
+   --bg in their theme. --stone is for decoration only.
    ========================================================= */
 
 :root,
 [data-theme="light"] {
     color-scheme: light;
 
-    --bg: #f5f3ee;          /* warm ivory */
-    --paper: #ece9e2;       /* panels */
-    --ink: #141615;         /* charcoal; 17.0:1 on --bg */
-    --muted: #6b675f;       /* secondary text; 5.1:1 */
-    --stone: #a39e95;       /* warm stone; decoration only */
-    --line: #dad6cd;        /* hairline rules */
+    --bg: #ffffff;
+    --paper: #f6f6f5;       /* panels */
+    --ink: #0c0c0d;         /* 19.6:1 on --bg */
+    --muted: #6b6b6b;       /* secondary text; 5.3:1 */
+    --stone: #a3a3a3;       /* decoration only */
+    --line: #e6e6e6;        /* hairline rules */
 
-    --accent: #c76b39;      /* burnt orange; large type and marks (3.4:1) */
-    --accent-ink: #a4522a;  /* burnt orange for small text (5.0:1) */
-    --forest: #254e3d;      /* 8.5:1 */
-    --ocean: #356d8c;       /* 5.1:1 */
-
-    /* Journey map */
-    --map-land: #e3dfd6;
-    --map-lived: #cfdbe0;
-    --map-active: #a9c3d0;
+    --accent: #c76b39;      /* burnt orange; large type and marks */
+    --accent-ink: #a4522a;  /* burnt orange for small text (5.9:1) */
+    --forest: #254e3d;
+    --ocean: #356d8c;
 }
 
 [data-theme="dark"] {
     color-scheme: dark;
 
-    --bg: #141615;
-    --paper: #1b1e1c;
-    --ink: #f1eee7;         /* 15.9:1 on --bg */
-    --muted: #a39e95;       /* 6.8:1 */
-    --stone: #6b675f;
-    --line: #2d302e;
+    --bg: #0c0c0d;
+    --paper: #151517;
+    --ink: #f4f4f4;         /* 18.1:1 on --bg */
+    --muted: #a3a3a3;       /* 7.8:1 */
+    --stone: #5c5c5c;
+    --line: #26262a;
 
-    --accent: #d98457;      /* 6.4:1 */
+    --accent: #d98457;
     --accent-ink: #d98457;
-    --forest: #8cbba0;      /* lifted for dark backgrounds; 8.1:1 */
-    --ocean: #80b1cc;       /* 7.8:1 */
-
-    --map-land: #232725;
-    --map-lived: #1f3340;
-    --map-active: #2f5770;
+    --forest: #8cbba0;
+    --ocean: #80b1cc;
 }
 
 /* Without JavaScript (no data-theme yet), follow the system setting. */
@@ -58,20 +47,16 @@
     :root:not([data-theme]) {
         color-scheme: dark;
 
-        --bg: #141615;
-        --paper: #1b1e1c;
-        --ink: #f1eee7;
-        --muted: #a39e95;
-        --stone: #6b675f;
-        --line: #2d302e;
+        --bg: #0c0c0d;
+        --paper: #151517;
+        --ink: #f4f4f4;
+        --muted: #a3a3a3;
+        --stone: #5c5c5c;
+        --line: #26262a;
 
         --accent: #d98457;
         --accent-ink: #d98457;
         --forest: #8cbba0;
         --ocean: #80b1cc;
-
-        --map-land: #232725;
-        --map-lived: #1f3340;
-        --map-active: #2f5770;
     }
 }

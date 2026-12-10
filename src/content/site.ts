@@ -1,8 +1,20 @@
-// Links used across the site (navigation, About, and later Contact and the footer).
+// Links used across the site (navigation, About, Contact, and the footer).
 
 export const links = {
   resume: "/Borhan_Rahimi_RESUME.pdf",
   github: "https://github.com/borhanrahimi",
-  // TODO(borhan): paste your LinkedIn profile URL. The LinkedIn link stays hidden until this is set.
-  linkedin: "",
+  // From the GitHub profile README.
+  linkedin: "https://www.linkedin.com/in/borhanrahimi",
+  // The same address as on the résumé.
+  email: "rahimi.borhan2000@gmail.com",
+  /** This site's own code. */
+  source: "https://github.com/borhanrahimi/borhan-portfolio",
 };
+
+/** The ways to reach me, in order, as shown in the hero, Contact, and the footer. Empty links are left out. */
+export const contactLinks = [
+  { label: "Email", href: links.email ? `mailto:${links.email}` : "", external: false },
+  { label: "LinkedIn", href: links.linkedin, external: true },
+  { label: "GitHub", href: links.github, external: true },
+  { label: "Résumé", href: links.resume, external: true },
+].filter((link) => link.href);

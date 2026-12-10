@@ -17,9 +17,11 @@
   --color-accent-ink: var(--accent-ink);
   --color-forest: var(--forest);
   --color-ocean: var(--ocean);
+  /* The selected country's colors (ADR 0011): text-country, bg-country-art... */
+  --color-country: var(--country);
+  --color-country-art: var(--country-art);
 
   --font-sans: var(--font-geist), system-ui, sans-serif;
-  --font-serif: var(--font-instrument-serif), Georgia, serif;
   --font-mono: var(--font-geist-mono), ui-monospace, monospace;
 
   --ease-editorial: cubic-bezier(0.2, 0.7, 0.1, 1);
@@ -45,11 +47,50 @@
 
 html {
   scroll-behavior: smooth;
+  /* Anchor jumps start below the sticky navigation. */
+  scroll-padding-top: var(--nav-h);
 }
 
 /* Keep headings clear of the sticky navigation when jumping to them. */
 [id] {
   scroll-margin-top: calc(var(--nav-h) + 1rem);
+}
+
+/* ---------------------------------------------------------
+   Screens (ADR 0010): every part of the page fills exactly one
+   screen. Scrolling is free and smooth: no snapping between screens.
+   --------------------------------------------------------- */
+.screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100svh - var(--nav-h));
+  /* The screen starts right under the navigation (scroll-padding-top). */
+  scroll-margin-top: 0;
+}
+
+/* ---------------------------------------------------------
+   Country colors (ADR 0011). An element with .country-scope and
+   the variables from countryVars() (src/content/countries.ts)
+   gets two colors that suit the current theme:
+   --country      text-safe (4.5:1 or more on --bg)
+   --country-art  for illustrations and marks
+   --------------------------------------------------------- */
+.country-scope {
+  --country: var(--c-ink-light);
+  --country-art: var(--c-art);
+}
+
+[data-theme="dark"] .country-scope {
+  --country: var(--c-dark);
+  --country-art: var(--c-dark);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .country-scope {
+    --country: var(--c-dark);
+    --country-art: var(--c-dark);
+  }
 }
 
 body {
@@ -84,17 +125,6 @@ body {
   animation-delay: calc(var(--i, 0) * 120ms + 100ms);
 }
 
-/* The portrait is uncovered from the bottom, like a print sliding out. */
-@keyframes uncover {
-  from {
-    clip-path: inset(100% 0 0 0);
-  }
-}
-
-.uncover {
-  animation: uncover 1.4s var(--ease-editorial) 0.35s both;
-}
-
 @keyframes fade-up {
   from {
     opacity: 0;
@@ -105,24 +135,6 @@ body {
 .fade-up {
   animation: fade-up 0.9s var(--ease-editorial) both;
   animation-delay: calc(var(--i, 0) * 100ms + 500ms);
-}
-
-/* The ring around an active map marker. */
-@keyframes ping {
-  from {
-    transform: scale(1);
-    opacity: 0.7;
-  }
-  to {
-    transform: scale(2.6);
-    opacity: 0;
-  }
-}
-
-.marker-ping {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: ping 1.8s ease-out infinite;
 }
 
 /* Light and dark switch with a short cross-fade (see ThemeToggle). */
@@ -138,9 +150,7 @@ body {
   }
 
   .rise,
-  .uncover,
-  .fade-up,
-  .marker-ping {
+  .fade-up {
     animation: none;
   }
 

@@ -19,8 +19,10 @@ almost nothing to break in production.
 
 ### 1. Content: `src/content/`
 
-All copy and data (about text, experience, projects, links) live in typed
-TypeScript objects, separate from the UI.
+All copy and data live in typed TypeScript objects, separate from the UI:
+`about.ts` (About text), `countries.ts` (the five countries: names, colors,
+labels), `site.ts` (links), and `work.ts` (Experience, Projects, and Contact text
+for the parked drafts).
 
 - Updating text means editing data, not JSX.
 - TypeScript catches missing fields, such as a project without a link.
@@ -30,16 +32,43 @@ See [ADR 0003](decisions/0003-content-as-typed-data.md).
 
 ### 2. Components: `src/components/`
 
-- **Sections** (`About`, `Experience`, `Projects`, and so on) take content as props.
-- **Primitives** (`Section`, `Heading`, `Button`, `Tag`) carry the design system.
+```
+components/
+  Nav.tsx, ThemeToggle.tsx   # sticky navigation (follows the section in view) and theme switch
+  about/
+    About.tsx                # section 01, one screen (ADR 0012)
+    culture/
+      Artwork.tsx            # one SVG illustration per country, drawn in theme colors
+      CountrySelector.tsx    # the five countries as accessible tabs
+  sections/
+    EmptyScreen.tsx          # blank screen holding a section's place and #anchor
+    Experience.tsx, Projects.tsx, Contact.tsx, CopyEmail.tsx   # parked drafts, not on the page
+  ui/
+    icons.tsx                # GitHub, LinkedIn, and mail icons
+    Reveal.tsx, SectionLabel.tsx, SectionHeader.tsx            # used by the parked drafts
+  Footer.tsx                 # parked with Contact
+```
+
+- Each section reads its text from `src/content/`; components hold no copy.
 - Components are **Server Components by default**. A component is marked
-  `"use client"` only when it needs interactivity (theme toggle, animations),
-  which keeps the JavaScript sent to the browser small.
+  `"use client"` only when it needs interactivity (the country selector, the
+  theme toggle, animations), which keeps the JavaScript sent to the browser small.
+- **Country colors.** Selecting a country sets three CSS variables on the About
+  section (`countryVars()` in `src/content/countries.ts`). `.country-scope` in
+  `globals.css` turns them into `--country` (text-safe) and `--country-art`
+  (illustrations) for the current theme, so every colored element follows the
+  selection without extra code. Inside the country card the illustrations are
+  pointed at white instead, to draw white line art on the country color.
+- **Parked drafts.** Experience, Projects, and Contact were drafted in an earlier
+  style and are kept, unrendered, until they are redesigned after About. They have
+  not been committed yet, so they live only in the working tree.
 
 ### 3. Routes: `src/app/`
 
 The Next.js App Router handles routes, `layout.tsx` (fonts, metadata, theme),
-and global styles.
+and global styles. There is one page (`page.tsx`): About, then a screen each for
+Experience, Projects, and Contact. Scrolling is free and smooth, with no snapping
+([ADR 0010](decisions/0010-one-screen-sections.md)).
 
 ### 4. Styling: design tokens
 

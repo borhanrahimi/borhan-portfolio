@@ -1,16 +1,10 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Instrument_Serif } from "next/font/google";
+import { Geist, Geist_Mono } from "next/font/google";
 import Nav from "@/components/Nav";
 import "./globals.css";
 
 const sans = Geist({ subsets: ["latin"], variable: "--font-geist" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
-const serif = Instrument_Serif({
-  subsets: ["latin"],
-  weight: "400",
-  style: ["normal", "italic"],
-  variable: "--font-instrument-serif",
-});
 
 const description =
   "Borhan Rahimi is a software engineer born in Kuwait, rooted in Iran, and based in San Antonio, Texas. Observability, cloud, and software projects.";
@@ -41,9 +35,17 @@ export const metadata: Metadata = {
   },
   openGraph: {
     title: "Borhan Rahimi | Software Engineer",
-    description: "Born in Kuwait. Rooted in Iran. Shaped by the world. A software engineer in San Antonio, Texas.",
+    description:
+      "Born in Kuwait. Rooted in Iran. Shaped by the world. A software engineer in San Antonio, Texas.",
     type: "profile",
-    images: [{ url: "/Profile.png", width: 1024, height: 1024, alt: "Portrait of Borhan Rahimi" }],
+    images: [
+      {
+        url: "/Profile.png",
+        width: 1024,
+        height: 1024,
+        alt: "Portrait of Borhan Rahimi",
+      },
+    ],
   },
   twitter: {
     card: "summary",
@@ -54,8 +56,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#f5f3ee" },
-    { media: "(prefers-color-scheme: dark)", color: "#141615" },
+    { media: "(prefers-color-scheme: light)", color: "#ffffff" },
+    { media: "(prefers-color-scheme: dark)", color: "#0c0c0d" },
   ],
 };
 
@@ -69,7 +71,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable} ${serif.variable}`} suppressHydrationWarning>
+    <html
+      lang="en"
+      className={`${sans.variable} ${mono.variable}`}
+      suppressHydrationWarning
+    >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>

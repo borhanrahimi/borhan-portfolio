@@ -24,51 +24,73 @@ Goal: decide how the site looks and is structured before building sections.
 - [ ] Define the audience and the main goal (for example: recruiters → contact or résumé)
 - [ ] Collect 2–3 reference sites and note what to borrow from each
 - [x] Structure: one scrolling page, with navigation that jumps to each section ([ADR 0008](decisions/0008-single-page-with-section-navigation.md))
+- [x] One screen per section, with free smooth scrolling (no snapping) ([ADR 0010](decisions/0010-one-screen-sections.md))
+- [x] Swiss minimal redesign: white theme, Geist, minimal navigation ([ADR 0011](decisions/0011-swiss-minimal-cultural-journey.md))
 - [x] Set design tokens: editorial palette and fonts ([ADR 0006](decisions/0006-editorial-design-system.md), revised in [ADR 0009](decisions/0009-warm-monochrome-about-story.md))
 - [x] Add light and dark themes ([ADR 0009](decisions/0009-warm-monochrome-about-story.md))
 
 ## Phase 2: About Me 🚧
 
-- [x] Write the first draft of the copy in `src/content/about.ts`
-- [x] Decide on the journey map ([ADR 0004](decisions/0004-interactive-journey-map.md))
-- [ ] Confirm the open details (status line, biography draft, "looking for" sentence, California and Canada cities)
-- [ ] Choose or retake the profile photo
-- [x] Redesign as a five-part story: intro, journey, today, beyond engineering, next chapter ([ADR 0009](decisions/0009-warm-monochrome-about-story.md))
-- [x] Sticky journey map with a scrolling timeline, zoom levels, and only dated routes
-- [x] Build the intro: greeting, tagline, summary, key facts
-- [x] Build the journey map: home pins, animated line, visited pins, place cards
-- [x] Place buttons under the map for keyboard, screen readers, and phones
-- [x] Fit the whole About section on one screen
-- [x] Airplane Easter egg that flies the whole journey
-- [x] Map styled as a dark boarding pass (KWI → SAT, airport codes, barcode stub), cropped to the journey (replaced in ADR 0009)
-- [x] Split-flap headline animation (removed in ADR 0009)
-- [x] Call to action: Get in touch, GitHub
-- [ ] Add LinkedIn URL in `src/content/site.ts`
-- [ ] Add personal photos to the gallery (`gallery` in `src/content/about.ts`); it stays hidden until then
-- [x] Make it responsive and accessible (alt text, contrast, heading order, keyboard)
+Current version: V3 portrait-first ([ADR 0012](decisions/0012-about-v3-portrait-first.md)).
 
-## Phase 3: Experience ⏳
+- [x] Name as the headline, tagline, short story, and two calls to action
+- [x] Portrait with the selected country as a color card (white line art on the country color)
+- [x] Country selector: a line in each country's color, name, and role in the story
+- [x] Bottom strip: credentials, plus GitHub, LinkedIn, and email links with their icons
+- [x] Light and dark themes, phone layout, keyboard (arrow keys between countries), reduced motion
+- [x] Free smooth scrolling, no snapping ([ADR 0010](decisions/0010-one-screen-sections.md))
+- [x] Clean up: removed the previous About (journey map, airplane, five-part story), its content, CSS, and map packages
+- [ ] Confirm the panel labels and captions per country (`TODO(borhan)` in `src/content/countries.ts`)
+- [ ] Decide whether languages and "Open to full-time roles" should come back somewhere
+- [ ] Decide where "Explore my work" and "My experience" go while those screens are empty
 
-- [ ] Costco IT: Observability Platform Engineering
-- [ ] H-E-B Digital: university partnership
-- [ ] Describe each role by outcomes and impact, not task lists
+<details>
+<summary>Earlier About versions (history)</summary>
 
-## Phase 4: Projects ⏳
+- Interactive journey map, later a dark boarding pass, with an airplane Easter egg ([ADR 0004](decisions/0004-interactive-journey-map.md), [ADR 0006](decisions/0006-editorial-design-system.md))
+- Five-part story: intro, journey, today, beyond engineering, next chapter ([ADR 0009](decisions/0009-warm-monochrome-about-story.md))
+- One screen with an illustrated cultural journey ([ADR 0011](decisions/0011-swiss-minimal-cultural-journey.md))
 
-- [ ] Choose 2–4 strong projects
-- [ ] For each: the problem, my role, the stack, the result, and links (code / demo)
+The code is in git history; uncommitted edits from the last of these are in `git stash list`
+("previous About ... before deletion").
+
+</details>
+
+## Phase 3: Experience 🚧
+
+On hold until About is done: the screen is blank. The draft below (an earlier style) is parked in
+`src/components/sections/Experience.tsx` with its text in `src/content/work.ts`.
+
+
+- [x] Costco IT: Observability Platform Engineering (Jun – Sep 2026), including the Deli Menu Bot
+- [x] H-E-B Digital: university–industry project
+- [x] Toolkit grouped by area, from the résumé
+- [ ] Describe each role by outcomes and impact, not task lists (add numbers where you can)
+
+## Phase 4: Projects 🚧
+
+On hold, like Experience: the draft is parked in `src/components/sections/Projects.tsx`.
+
+
+- [x] Linkwell as the featured project; File Organizer, MyGrocery, and the Course Planner as an index
+- [x] For each: the problem, the stack, and links (code / demo) from GitHub
+- [ ] Screenshots for each project
 - [ ] Optional: a case-study page for the strongest project
 
-## Phase 5: Skills, Contact, and Footer ⏳
+## Phase 5: Skills, Contact, and Footer 🚧
 
-- [ ] Show skills in context (tied to experience and projects) instead of a long list
-- [ ] Contact: email, LinkedIn, GitHub, résumé
+On hold: the Contact screen is blank and the footer is hidden with it. The drafts are parked in
+`src/components/sections/Contact.tsx` and `src/components/Footer.tsx`.
+
+
+- [x] Show skills in context: a stack line on every role and project, plus a grouped toolkit
+- [x] Contact: email (with copy button), LinkedIn, GitHub, résumé
 
 ## Phase 6: Navigation and Footer 🚧
 
-- [x] Navigation: departures-board style, follows the section in view, live local time, résumé button
-- [x] Placeholder sections for Experience, Projects, and Contact
-- [ ] Footer
+- [x] Navigation: minimal ("Borhan." wordmark, sections with a sliding underline, theme, résumé), follows the section in view
+- [x] Blank screens for Experience, Projects, and Contact while About is finished
+- [x] Footer
 
 ## Phase 7: Polish and Launch ⏳
 

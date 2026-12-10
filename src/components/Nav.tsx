@@ -1,8 +1,7 @@
 "use client";
 
 import { MotionConfig, motion } from "framer-motion";
-import { useEffect, useRef, useState, useSyncExternalStore } from "react";
-import { PLANE } from "@/components/plane";
+import { useEffect, useRef, useState } from "react";
 import ThemeToggle from "@/components/ThemeToggle";
 import { links } from "@/content/site";
 
@@ -12,20 +11,6 @@ const SECTIONS = [
   { id: "projects", label: "Projects" },
   { id: "contact", label: "Contact" },
 ];
-
-// Live San Antonio time, like a departures board. Rendered only in the
-// browser (the server snapshot is null), so there is no hydration mismatch.
-const clock = new Intl.DateTimeFormat("en-US", {
-  hour: "numeric",
-  minute: "2-digit",
-  timeZone: "America/Chicago",
-});
-const subscribe = (onChange: () => void) => {
-  const id = setInterval(onChange, 15_000);
-  return () => clearInterval(id);
-};
-const getTime = () => clock.format(new Date());
-const getServerTime = () => null;
 
 /** Tracks which section is crossing the middle of the screen. */
 function useActiveSection() {
@@ -50,7 +35,7 @@ function useActiveSection() {
   return active;
 }
 
-/** Publishes the header's real height as --nav-h, so sticky elements sit flush below it. */
+/** Publishes the header's real height as --nav-h, so screens and sticky elements sit flush below it. */
 function useNavHeight() {
   const ref = useRef<HTMLElement>(null);
   useEffect(() => {
@@ -65,78 +50,61 @@ function useNavHeight() {
   return ref;
 }
 
+/** Minimal navigation (ADR 0011): wordmark, sections with a sliding underline, theme, and résumé. */
 export default function Nav() {
   const active = useActiveSection();
-  const time = useSyncExternalStore(subscribe, getTime, getServerTime);
   const headerRef = useNavHeight();
 
   return (
     <MotionConfig reducedMotion="user">
       <header ref={headerRef} className="sticky top-0 z-50 border-b border-line bg-bg/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-stretch justify-between px-6 md:flex-nowrap md:justify-start md:gap-6 md:px-12 xl:gap-10">
-          <a href="#about" className="flex flex-col justify-center py-3 whitespace-nowrap">
-            <span className="font-mono text-xs font-bold tracking-wider uppercase">Borhan Rahimi</span>
-            <span className="font-mono text-[10px] tracking-wider text-muted uppercase">Software Engineer</span>
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-8 px-6 md:flex-nowrap md:px-12">
+          <a href="#about" className="py-4 text-[15px] font-semibold tracking-[-0.02em] whitespace-nowrap">
+            Borhan<span className="text-muted">.</span>
           </a>
-
-          <div className="my-auto flex items-center gap-4 md:order-last md:ml-auto lg:ml-0">
-            <ThemeToggle />
-            <a
-              href={links.resume}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="border border-ink px-3 py-1.5 whitespace-nowrap font-mono text-[11px] tracking-wider uppercase transition-colors hover:bg-ink hover:text-bg"
-            >
-              Résumé ↗<span className="sr-only"> (opens in a new tab)</span>
-            </a>
-          </div>
 
           <nav
             aria-label="Sections"
-            className="order-last -mx-6 w-[calc(100%+3rem)] border-t border-line md:order-none md:mx-0 md:w-auto md:border-t-0"
+            className="order-last -mx-6 w-[calc(100%+3rem)] border-t border-line px-6 md:order-none md:mx-0 md:mr-auto md:w-auto md:border-t-0 md:px-0"
           >
-            <ol className="flex h-full">
-              {SECTIONS.map((section, i) => {
+            <ol className="flex justify-between gap-6 md:justify-start md:gap-8">
+              {SECTIONS.map((section) => {
                 const isActive = active === section.id;
                 return (
-                  <li key={section.id} className="relative flex-1 border-line md:flex-none md:border-l md:last:border-r">
-                    {isActive && (
-                      // The black block and the plane under it slide to the section in view.
-                      <motion.span
-                        layoutId="nav-active"
-                        transition={{ type: "spring", stiffness: 380, damping: 34 }}
-                        className="absolute inset-0 bg-ink"
-                      >
-                        <svg
-                          viewBox="-12 -12 24 24"
-                          aria-hidden="true"
-                          className="absolute -bottom-2 left-1/2 h-4 w-4 -translate-x-1/2 text-accent"
-                        >
-                          <path d={PLANE} fill="currentColor" stroke="var(--bg)" strokeWidth={1.5} />
-                        </svg>
-                      </motion.span>
-                    )}
+                  <li key={section.id} className="relative">
                     <a
                       href={`#${section.id}`}
                       aria-current={isActive ? "location" : undefined}
-                      className={`relative flex h-full items-center justify-center gap-2 px-2 py-3 font-mono text-[11px] tracking-wider whitespace-nowrap uppercase transition-colors sm:px-4 ${
-                        isActive ? "text-bg" : "hover:bg-paper"
+                      className={`block py-3 text-sm tracking-tight transition-colors duration-300 md:py-4 ${
+                        isActive ? "text-ink" : "text-muted hover:text-ink"
                       }`}
                     >
-                      <span className={`hidden sm:inline ${isActive ? "text-bg/60" : "text-accent-ink"}`}>
-                        {String(i + 1).padStart(2, "0")}
-                      </span>
                       {section.label}
                     </a>
+                    {isActive && (
+                      <motion.span
+                        layoutId="nav-active"
+                        transition={{ type: "spring", stiffness: 380, damping: 34 }}
+                        className="absolute inset-x-0 -bottom-px h-0.5 bg-ink"
+                      />
+                    )}
                   </li>
                 );
               })}
             </ol>
           </nav>
 
-          <p className="my-auto hidden font-mono text-[11px] tracking-wider text-muted uppercase lg:ml-auto lg:block">
-            San Antonio · <span className="text-ink">{time ?? "--:--"}</span> CT
-          </p>
+          <div className="flex items-center gap-5">
+            <ThemeToggle />
+            <a
+              href={links.resume}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm tracking-tight text-muted transition-colors hover:text-ink"
+            >
+              Résumé ↗<span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </div>
         </div>
       </header>
     </MotionConfig>

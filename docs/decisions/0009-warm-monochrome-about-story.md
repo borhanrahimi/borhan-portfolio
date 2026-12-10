@@ -45,10 +45,10 @@ JavaScript, the CSS follows `prefers-color-scheme`.
 Beyond engineering, The next chapter.
 
 **Journey map:** a sticky map beside a scrolling timeline (stacked on phones).
-- Projected at build time with d3-geo, as before (ADR 0004). The Gulf area adds
+- Projected at build time with d3-geo, as before (ADR 0004). The Persian Gulf area adds
   50m coastlines clipped to a small box, so zooming in stays crisp without
   shipping the detailed world.
-- Each chapter sets a zoom level (world, Asia, Gulf). The map animates its `viewBox`;
+- Each chapter sets a zoom level (world, Asia, Persian Gulf). The map animates its `viewBox`;
   a `--k` CSS variable keeps strokes, markers, and labels the same size on screen.
 - **Filled squares** are cities with known coordinates (Dubai, San Antonio).
   **Hollow squares** are countries without a named city (Kuwait, Iran, China),
@@ -68,7 +68,7 @@ reads like a typing effect.
 | Option | Why not chosen |
 | --- | --- |
 | Keep the boarding pass | Strong theme, but a dark card on a light page fights the new palette, and it suggested a single flight Kuwait → Texas |
-| Inset map for the Gulf | Two maps to read; zooming one map tells the story in sequence |
+| Inset map for the Persian Gulf | Two maps to read; zooming one map tells the story in sequence |
 | Draw childhood moves as routes | Would invent an order that isn't known |
 
 ## Consequences

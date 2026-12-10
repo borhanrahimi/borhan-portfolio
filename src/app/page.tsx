@@ -1,23 +1,15 @@
 import About from "@/components/about/About";
-import ComingSoon from "@/components/ComingSoon";
+import EmptyScreen from "@/components/sections/EmptyScreen";
 
+// Experience, Projects and Contact are blank screens for now: About is finished first.
+// Their drafts stay in src/components/sections/ (and src/content/work.ts) for later.
 export default function Home() {
   return (
     <>
       <About />
-      <ComingSoon
-        id="experience"
-        number="02"
-        title="Experience"
-        note="Costco IT, H-E-B Digital, and what I built there. This section is on its way."
-      />
-      <ComingSoon
-        id="projects"
-        number="03"
-        title="Projects"
-        note="Web apps, automation, and the problems they solve. This section is on its way."
-      />
-      <ComingSoon id="contact" number="04" title="Contact" note="The best ways to reach me. This section is on its way." />
+      <EmptyScreen id="experience" label="Experience" />
+      <EmptyScreen id="projects" label="Projects" />
+      <EmptyScreen id="contact" label="Contact" />
     </>
   );
 }
