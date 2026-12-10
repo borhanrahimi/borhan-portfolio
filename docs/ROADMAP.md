@@ -108,6 +108,18 @@ Contact is the end of the flight ([ADR 0020](decisions/0020-contact-boarding-pas
 - [x] Blank screens for Experience, Projects, and Contact while About is finished
 - [x] Footer
 
+## Phase 6b: Home hero and About section ✅
+
+Redesign, part 1 ([ADR 0023](decisions/0023-home-and-about-pages.md)). Experience and Projects unchanged.
+
+- [x] Persian blue as the one accent, in light and dark mode
+- [x] Home hero: availability, title, name, pitch, buttons (Explore my work, Email me, Résumé, GitHub, LinkedIn), proof numbers, section navigation
+- [x] Current portrait on Home
+- [x] About as one screen under Home: the story, the selected country, education, languages, location, and interests, the portrait with its country card, the five countries, the passport
+- [ ] TODO(borhan): review the About story text and add language levels if wanted
+- [x] Contact: availability badge and a welcoming message
+- [x] About in the navigation; every link lands on its section
+
 ## Phase 7: Polish and Launch ⏳
 
 - [ ] Motion pass, with `prefers-reduced-motion` respected

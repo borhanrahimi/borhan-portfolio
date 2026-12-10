@@ -327,7 +327,7 @@ export const projectEggs = {
 
 export const contact = {
   title: ["Let's build", "something together."],
-  text: "I'm open to full-time software engineering roles and interesting projects. Email is the fastest way to reach me.",
+  text: "Hiring for a full-time software engineering role, or have a project in mind? I'd love to hear from you. Email is the fastest way to reach me; LinkedIn, GitHub, and my résumé are right here too.",
   /** The boarding pass: the trip ends in my inbox (ADR 0020). */
   pass: {
     flight: "BR 2026",

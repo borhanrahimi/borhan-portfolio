@@ -20,8 +20,8 @@ almost nothing to break in production.
 ### 1. Content: `src/content/`
 
 All copy and data live in typed TypeScript objects, separate from the UI:
-`about.ts` (About text), `countries.ts` (the five countries: names, colors,
-labels), `site.ts` (links), and `work.ts` (Experience, Projects, and Contact text).
+`home.ts` (the Home hero), `about.ts` (the About page story), `countries.ts` (the five countries: names, colors,
+labels), `site.ts` (links and availability), and `work.ts` (Experience, Projects, and Contact text).
 
 - Updating text means editing data, not JSX.
 - TypeScript catches missing fields, such as a project without a link.
@@ -37,8 +37,11 @@ components/
   ThemeToggle.tsx            # light / dark switch
   FlightPath.tsx             # Easter egg: the scroll flight path and landing card (ADR 0019)
   ConsoleHello.tsx           # Easter egg: a greeting in the browser console (ADR 0018)
+  home/
+    Hero.tsx                 # Home: the two-column hero and the section navigation (ADR 0023)
+    HashScroll.tsx           # lands on /#section when arriving from another page
   about/
-    About.tsx                # section 01, one screen (ADR 0012, ADR 0013)
+    About.tsx                # the About page: story, countries, facts (ADR 0023, building on 0012)
     culture/
       Artwork.tsx            # one SVG illustration per country, drawn in theme colors
       CountrySelector.tsx    # the five countries as accessible tabs, with visited stamps and flights (ADR 0018)
@@ -52,6 +55,8 @@ components/
     icons.tsx                # link icons (GitHub, LinkedIn, mail, résumé) and skill-area icons
     Reveal.tsx               # fades content in when it scrolls into view
     Emphasis.tsx             # renders **bold** spans from content text
+    Availability.tsx         # the "Open to full-time roles" badge
+    SiteLink.tsx             # Next Link for pages, plain links for section anchors
 ```
 
 - Each section reads its text from `src/content/`; components hold no copy.
@@ -70,8 +75,8 @@ components/
 ### 3. Routes: `src/app/`
 
 The Next.js App Router handles routes, `layout.tsx` (fonts, metadata, theme),
-and global styles. There is one page (`page.tsx`): About, Experience, Projects, then
-Contact, which ends with the footer. Scrolling is free and smooth, with no snapping
+and global styles. There is one page, Home (`page.tsx`): the hero, About, Experience, Projects, then
+Contact, which ends with the footer (ADR 0023). Scrolling is free and smooth, with no snapping
 ([ADR 0010](decisions/0010-one-screen-sections.md)).
 
 ### 4. Styling: design tokens

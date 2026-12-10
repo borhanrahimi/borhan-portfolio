@@ -23,3 +23,5 @@ export const contactLinks = [
   { label: "Résumé", href: links.resume, external: true },
 ].filter((link) => link.href);
 
+/** Shown as a green-dot badge in the hero, the navigation, About, and Contact. */
+export const availability = "Open to full-time roles";

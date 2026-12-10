@@ -1,9 +1,9 @@
 /* =========================================================
-   Design tokens (ADR 0011): Swiss minimal. White by default,
-   with an optional dark mode. Neutral greys carry the page;
-   color comes from the country selected in About (see
-   .country-scope in globals.css) and from --accent, which marks
-   section numbers in the other sections.
+   Design tokens (ADR 0011, ADR 0023): Swiss minimal. White by
+   default, with an optional dark mode. Neutral greys carry the
+   page; Persian blue (--accent) is the one accent, for the name,
+   the main buttons, and active marks. Country colors appear only
+   in the About story (see .country-scope in globals.css).
 
    --ink and --muted are text-safe (WCAG AA, 4.5:1 or more) on
    --bg in their theme. --stone is for decoration only.
@@ -11,52 +11,55 @@
 
 :root,
 [data-theme="light"] {
-    color-scheme: light;
+  color-scheme: light;
 
-    --bg: #ffffff;
-    --paper: #f6f6f5;       /* panels */
-    --ink: #0c0c0d;         /* 19.6:1 on --bg */
-    --muted: #6b6b6b;       /* secondary text; 5.3:1 */
-    --stone: #a3a3a3;       /* decoration only */
-    --line: #e6e6e6;        /* hairline rules */
+  --bg: #ffffff;
+  --paper: #f6f6f5; /* panels */
+  --ink: #0c0c0d; /* 19.6:1 on --bg */
+  --muted: #6b6b6b; /* secondary text; 5.3:1 */
+  --stone: #a3a3a3; /* decoration only */
+  --line: #e6e6e6; /* hairline rules */
 
-    --accent: #c76b39;      /* burnt orange; large type and marks */
-    --accent-ink: #a4522a;  /* burnt orange for small text (5.9:1) */
-    --forest: #254e3d;
-    --ocean: #356d8c;
+  --accent: #1c39bb; /* Persian blue; 8.4:1 on --bg, safe for any text */
+  --accent-ink: #1c39bb;
+  --accent-soft: #eef1fb; /* tinted panels */
+  --forest: #254e3d;
+  --ocean: #356d8c;
 }
 
 [data-theme="dark"] {
-    color-scheme: dark;
+  color-scheme: dark;
 
-    --bg: #0c0c0d;
-    --paper: #151517;
-    --ink: #f4f4f4;         /* 18.1:1 on --bg */
-    --muted: #a3a3a3;       /* 7.8:1 */
-    --stone: #5c5c5c;
-    --line: #26262a;
+  --bg: #0c0c0d;
+  --paper: #151517;
+  --ink: #f4f4f4; /* 18.1:1 on --bg */
+  --muted: #a3a3a3; /* 7.8:1 */
+  --stone: #5c5c5c;
+  --line: #26262a;
 
-    --accent: #d98457;
-    --accent-ink: #d98457;
-    --forest: #8cbba0;
-    --ocean: #80b1cc;
+  --accent: #8ea2f2; /* Persian blue, lifted for dark (8.3:1) */
+  --accent-ink: #8ea2f2;
+  --accent-soft: #151a2e;
+  --forest: #8cbba0;
+  --ocean: #80b1cc;
 }
 
 /* Without JavaScript (no data-theme yet), follow the system setting. */
 @media (prefers-color-scheme: dark) {
-    :root:not([data-theme]) {
-        color-scheme: dark;
+  :root:not([data-theme]) {
+    color-scheme: dark;
 
-        --bg: #0c0c0d;
-        --paper: #151517;
-        --ink: #f4f4f4;
-        --muted: #a3a3a3;
-        --stone: #5c5c5c;
-        --line: #26262a;
+    --bg: #0c0c0d;
+    --paper: #151517;
+    --ink: #f4f4f4;
+    --muted: #a3a3a3;
+    --stone: #5c5c5c;
+    --line: #26262a;
 
-        --accent: #d98457;
-        --accent-ink: #d98457;
-        --forest: #8cbba0;
-        --ocean: #80b1cc;
-    }
+    --accent: #8ea2f2;
+    --accent-ink: #8ea2f2;
+    --accent-soft: #151a2e;
+    --forest: #8cbba0;
+    --ocean: #80b1cc;
+  }
 }

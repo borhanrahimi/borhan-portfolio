@@ -1,6 +1,7 @@
 "use client";
 
 import { AnimatePresence, MotionConfig, motion } from "framer-motion";
+import SiteLink from "@/components/ui/SiteLink";
 import { useCallback, useEffect, useRef, useState } from "react";
 import ThemeToggle from "@/components/ThemeToggle";
 import {
@@ -9,18 +10,19 @@ import {
   MailIcon,
   ResumeIcon,
 } from "@/components/ui/icons";
-import { aboutHero } from "@/content/about";
-import { links } from "@/content/site";
+import { availability, links } from "@/content/site";
 
+/** Every item is a section of the one page (ADR 0023). */
 const SECTIONS = [
-  { id: "about", label: "About" },
-  { id: "experience", label: "Experience" },
-  { id: "projects", label: "Projects" },
-  { id: "contact", label: "Contact" },
+  { id: "home", label: "Home", href: "/#home" },
+  { id: "about", label: "About", href: "/#about" },
+  { id: "experience", label: "Experience", href: "/#experience" },
+  { id: "projects", label: "Projects", href: "/#projects" },
+  { id: "contact", label: "Contact", href: "/#contact" },
 ];
 
 /** "Get in touch" goes to the Contact screen, where the boarding pass holds the email. */
-const CONTACT_HREF = "#contact";
+const CONTACT_HREF = "/#contact";
 
 /** Tracks which section is crossing the middle of the screen. */
 function useActiveSection() {
@@ -78,7 +80,7 @@ function useScrolled() {
 /** Availability, as a green dot next to the name. */
 function AvailableDot() {
   return (
-    <span className="relative flex h-2 w-2" title={aboutHero.availability}>
+    <span className="relative flex h-2 w-2" title={availability}>
       <span
         aria-hidden="true"
         className="absolute inset-0 animate-ping rounded-full bg-emerald-500 opacity-60 motion-reduce:animate-none"
@@ -87,7 +89,7 @@ function AvailableDot() {
         aria-hidden="true"
         className="relative h-2 w-2 rounded-full bg-emerald-500"
       />
-      <span className="sr-only">{aboutHero.availability}</span>
+      <span className="sr-only">{availability}</span>
     </span>
   );
 }
@@ -138,8 +140,8 @@ function MobileMenu({
         <ol className="border-t border-line">
           {SECTIONS.map((section, i) => (
             <li key={section.id} className="border-b border-line">
-              <a
-                href={`#${section.id}`}
+              <SiteLink
+                href={section.href}
                 onClick={onClose}
                 aria-current={active === section.id ? "location" : undefined}
                 className="flex items-baseline gap-4 py-4 text-3xl font-semibold tracking-[-0.03em]"
@@ -152,20 +154,20 @@ function MobileMenu({
                 >
                   {section.label}
                 </span>
-              </a>
+              </SiteLink>
             </li>
           ))}
         </ol>
       </nav>
 
-      <a
+      <SiteLink
         href={CONTACT_HREF}
         onClick={onClose}
-        className="mt-8 flex items-center justify-center gap-2.5 bg-ink px-4 py-3.5 text-[15px] font-medium tracking-tight text-bg"
+        className="mt-8 flex items-center justify-center gap-2.5 bg-accent px-4 py-3.5 text-[15px] font-medium tracking-tight text-bg"
       >
         <MailIcon className="h-4 w-4" />
         Get in touch
-      </a>
+      </SiteLink>
       <ul className="mt-2 grid grid-cols-3 gap-2">
         {profiles.map(({ label, href, Icon }) => (
           <li key={label}>
@@ -186,7 +188,7 @@ function MobileMenu({
       <div className="mt-auto flex items-center justify-between pt-10 font-mono text-[10.5px] tracking-[0.14em] text-muted uppercase">
         <span className="flex items-center gap-2.5">
           <AvailableDot />
-          {aboutHero.availability}
+          {availability}
         </span>
         <ThemeToggle />
       </div>
@@ -216,8 +218,8 @@ export default function Nav() {
         }`}
       >
         <div className="mx-auto flex h-16 max-w-7xl items-center gap-8 px-6 md:px-12">
-          <a
-            href="#about"
+          <SiteLink
+            href="/"
             onClick={closeMenu}
             className="flex items-center gap-2.5 text-[17px] font-semibold tracking-[-0.03em] whitespace-nowrap"
           >
@@ -225,7 +227,7 @@ export default function Nav() {
               Borhan<span className="text-muted">.</span>
             </span>
             <AvailableDot />
-          </a>
+          </SiteLink>
 
           {/* Sections, on large screens */}
           <nav aria-label="Sections" className="hidden lg:block">
@@ -234,15 +236,15 @@ export default function Nav() {
                 const isActive = active === section.id;
                 return (
                   <li key={section.id} className="relative">
-                    <a
-                      href={`#${section.id}`}
+                    <SiteLink
+                      href={section.href}
                       aria-current={isActive ? "location" : undefined}
                       className={`block py-5 text-sm tracking-tight transition-colors duration-300 ${
                         isActive ? "text-ink" : "text-muted hover:text-ink"
                       }`}
                     >
                       {section.label}
-                    </a>
+                    </SiteLink>
                     {isActive && (
                       <motion.span
                         layoutId="nav-active"
@@ -251,7 +253,7 @@ export default function Nav() {
                           stiffness: 380,
                           damping: 34,
                         }}
-                        className="absolute inset-x-0 -bottom-px h-0.5 bg-ink"
+                        className="absolute inset-x-0 -bottom-px h-0.5 bg-accent"
                       />
                     )}
                   </li>
@@ -274,16 +276,16 @@ export default function Nav() {
               Résumé
               <span className="sr-only"> (opens in a new tab)</span>
             </a>
-            <a
+            <SiteLink
               href={CONTACT_HREF}
               // While the phone menu is open, its own "Get in touch" takes over.
-              className={`group items-center gap-2 bg-ink px-3.5 py-2 text-sm font-medium tracking-tight text-bg transition-colors hover:bg-ink/80 sm:px-4 ${
+              className={`group items-center gap-2 bg-accent px-3.5 py-2 text-sm font-medium tracking-tight text-bg transition-opacity hover:opacity-90 sm:px-4 ${
                 menuOpen ? "hidden lg:flex" : "flex"
               }`}
             >
               <MailIcon className="h-4 w-4 max-sm:hidden" />
               Get in touch
-            </a>
+            </SiteLink>
 
             {/* Menu button, below large screens */}
             <button

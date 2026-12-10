@@ -15,6 +15,7 @@ export const FLIGHT_LANDED = "flight:landed";
 export const FLIGHT_DEPARTED = "flight:departed";
 
 const SECTIONS = [
+  { id: "home", label: "Home" },
   { id: "about", label: "About" },
   { id: "experience", label: "Experience" },
   { id: "projects", label: "Projects" },

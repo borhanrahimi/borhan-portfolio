@@ -15,6 +15,7 @@
   --color-line: var(--line);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
   --color-forest: var(--forest);
   --color-ocean: var(--ocean);
   /* The selected country's colors (ADR 0011): text-country, bg-country-art... */

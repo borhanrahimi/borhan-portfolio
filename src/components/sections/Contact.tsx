@@ -3,6 +3,7 @@
 import { motion, useInView, useReducedMotion } from "framer-motion";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { FLIGHT_DEPARTED, FLIGHT_LANDED } from "@/components/FlightPath";
+import Availability from "@/components/ui/Availability";
 import Reveal from "@/components/ui/Reveal";
 import {
   CopyIcon,
@@ -38,7 +39,7 @@ export default function Contact() {
             <span>
               <span className="text-ink">04</span> / Contact
             </span>
-            <span className="max-sm:hidden">Arriving in San Antonio, TX</span>
+            <Availability className="font-sans tracking-tight normal-case" />
           </p>
 
           <div className="mt-[min(1.5rem,2.8vh)] grid gap-x-12 gap-y-10 lg:grid-cols-12">
@@ -95,7 +96,7 @@ export default function Contact() {
             </a>
             {/* Back to the top: the plane on the flight path flies home with you. */}
             <a
-              href="#about"
+              href="#home"
               className="group inline-flex items-center gap-1.5 transition-colors hover:text-ink"
             >
               <svg

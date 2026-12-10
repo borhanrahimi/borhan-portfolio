@@ -8,20 +8,13 @@ import {
 } from "framer-motion";
 import Image from "next/image";
 import { useState } from "react";
-import { aboutHero } from "@/content/about";
+import { aboutStory } from "@/content/about";
 import {
   countries,
   countryVars,
   DEFAULT_COUNTRY,
   type CountryId,
 } from "@/content/countries";
-import { links } from "@/content/site";
-import {
-  GitHubIcon,
-  LinkedInIcon,
-  MailIcon,
-  ResumeIcon,
-} from "@/components/ui/icons";
 import Artwork from "./culture/Artwork";
 import CountrySelector from "./culture/CountrySelector";
 import Passport from "./culture/Passport";
@@ -47,44 +40,14 @@ const lattice: React.CSSProperties = {
     "repeating-linear-gradient(45deg, rgb(255 255 255 / 0.07) 0 1px, transparent 1px 30px), repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.07) 0 1px, transparent 1px 30px)",
 };
 
-/** The ways to reach me, as buttons right under the pitch. Email is the main one. */
-const contacts = [
-  {
-    label: "Email me",
-    href: `mailto:${links.email}`,
-    Icon: MailIcon,
-    external: false,
-    primary: true,
-  },
-  {
-    label: "Résumé",
-    href: links.resume,
-    Icon: ResumeIcon,
-    external: true,
-    primary: false,
-  },
-  {
-    label: "GitHub",
-    href: links.github,
-    Icon: GitHubIcon,
-    external: true,
-    primary: false,
-  },
-  {
-    label: "LinkedIn",
-    href: links.linkedin,
-    Icon: LinkedInIcon,
-    external: true,
-    primary: false,
-  },
-];
-
 /**
- * Section 01, one screen (ADR 0013, building on ADR 0012). What a recruiter needs
- * comes first: availability and focus, the name, a short pitch, ways to reach me,
- * and proof in numbers. On the right, my portrait with the selected country as a
- * color card over it; the countries run along the bottom. Selecting a country
- * recolors the section and redraws the card.
+ * The About section, right under the Home hero (ADR 0023): my story as an
+ * editorial piece, not a résumé, on one screen: the story, the selected country
+ * in detail, education, languages, location, and interests; my portrait with the
+ * country as a color card; and the five countries along the bottom. Selecting a
+ * country recolors the page and redraws the card; opening all five fills the
+ * passport (ADR 0017). Second part: education, languages, where I'm based, and
+ * what I like to build.
  */
 export default function About() {
   const [selected, setSelected] = useState<CountryId>(DEFAULT_COUNTRY);
@@ -105,7 +68,7 @@ export default function About() {
   const reduceMotion = useReducedMotion();
   const index = countries.findIndex((country) => country.id === selected);
   const country = countries[index];
-  const { portrait } = aboutHero;
+  const { facts, portrait } = aboutStory;
   const swap = reduceMotion
     ? { duration: 0.2 }
     : { duration: 0.7, ease: [0.2, 0.7, 0.1, 1] as const };
@@ -120,42 +83,25 @@ export default function About() {
         style={countryVars(country)}
       >
         <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-6 md:px-12">
-          {/* Availability, focus, and location: the first things a recruiter looks for. */}
           <div
             className="fade-up flex flex-wrap items-center justify-between gap-x-6 gap-y-2 pt-6 lg:pt-[min(1.75rem,3vh)]"
             style={enter(0)}
           >
-            <p className="flex flex-wrap items-center gap-x-4 gap-y-2">
-              <span className="inline-flex items-center gap-2 border border-line px-2.5 py-1 text-[13px] font-medium tracking-tight">
-                <span aria-hidden="true" className="relative flex h-2 w-2">
-                  <span className="absolute inset-0 animate-ping rounded-full bg-emerald-500 opacity-60 motion-reduce:animate-none" />
-                  <span className="relative h-2 w-2 rounded-full bg-emerald-500" />
-                </span>
-                {aboutHero.availability}
-              </span>
-              <span className="font-mono text-[10.5px] tracking-[0.14em] text-muted uppercase">
-                {aboutHero.focus}
-              </span>
+            <p className="font-mono text-[10.5px] tracking-[0.14em] text-muted uppercase">
+              <span className="text-ink">01</span> / {aboutStory.label}
             </p>
             <p className="font-mono text-[10.5px] tracking-[0.14em] text-muted uppercase max-sm:hidden">
-              {aboutHero.location}
-              <span aria-hidden="true" className="text-stone">
-                {" "}
-                /{" "}
-              </span>
-              <span className="sr-only">, speaks </span>
-              {aboutHero.languages}
+              {aboutStory.route}
             </p>
           </div>
 
-          <div className="grid flex-1 items-center gap-x-12 gap-y-10 py-8 lg:grid-cols-12 lg:py-[min(1.75rem,3vh)]">
-            {/* Pitch, contact, proof */}
+          <div className="grid flex-1 items-center gap-x-12 gap-y-10 py-8 lg:grid-cols-12 lg:py-[min(1.25rem,2.2vh)]">
             <div className="lg:col-span-7">
-              <h1
+              <h2
                 id="about-title"
-                className="text-[clamp(3.25rem,min(7vw,10.5vh),7rem)] leading-[0.92] font-semibold tracking-[-0.05em]"
+                className="text-[clamp(2.75rem,min(5.2vw,8vh),5.25rem)] leading-[0.92] font-semibold tracking-[-0.05em]"
               >
-                {aboutHero.name.map((line, i) => (
+                {aboutStory.title.map((line, i) => (
                   <span
                     key={line}
                     className="block overflow-hidden pb-[0.06em]"
@@ -168,93 +114,60 @@ export default function About() {
                     </span>
                   </span>
                 ))}
-              </h1>
+              </h2>
 
               <p
-                className="fade-up mt-[min(1.5rem,2.6vh)] text-[clamp(1.3rem,min(2vw,3.3vh),1.85rem)] leading-[1.15] font-semibold tracking-[-0.03em]"
+                className="fade-up mt-[min(1.25rem,2.2vh)] max-w-[60ch] text-[15px] leading-relaxed text-muted lg:text-base"
                 style={enter(3)}
               >
-                {aboutHero.tagline.map((line) => (
-                  <span key={line} className="block">
-                    {line}
-                  </span>
-                ))}
+                {aboutStory.intro}
               </p>
 
-              <p
-                className="fade-up mt-3 max-w-[56ch] text-base leading-relaxed text-muted lg:text-[17px]"
+              {/* The selected country, in detail */}
+              <div
+                className="fade-up mt-[min(1.5rem,2.6vh)] border-t border-line pt-[min(1rem,1.8vh)]"
                 style={enter(4)}
+                aria-live="polite"
               >
-                {aboutHero.description}
-              </p>
+                <AnimatePresence mode="wait" initial={false}>
+                  <motion.div
+                    key={country.id}
+                    initial={{ opacity: 0, y: 8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    exit={{ opacity: 0, y: -6 }}
+                    transition={swap}
+                  >
+                    <p className="font-mono text-[10.5px] tracking-[0.14em] text-muted uppercase">
+                      {pad(index + 1)} / {country.theme} · {country.years}
+                    </p>
+                    <p className="mt-1.5 text-[clamp(1.4rem,min(2.2vw,3.8vh),2rem)] leading-none font-semibold tracking-[-0.035em] text-country">
+                      {country.name}
+                      <span className="text-muted"> · {country.role}</span>
+                    </p>
+                    <p className="mt-1.5 max-w-[56ch] text-[15px] leading-snug">
+                      {country.description}
+                    </p>
+                  </motion.div>
+                </AnimatePresence>
+              </div>
 
-              {/* Ways to reach me, with their icons, right under the pitch. */}
-              <ul
-                aria-label="Contact and profiles"
-                className="fade-up mt-[min(1.75rem,3vh)] grid grid-cols-2 gap-2 sm:flex sm:flex-wrap"
+              {/* The facts behind the story, in one compact row */}
+              <dl
+                className="fade-up mt-[min(1.5rem,2.6vh)] grid grid-cols-2 gap-x-6 gap-y-4 border-t border-line pt-[min(1rem,1.8vh)] sm:grid-cols-4"
                 style={enter(5)}
               >
-                {contacts.map(({ label, href, Icon, external, primary }) => (
-                  <li key={label}>
-                    <a
-                      href={href}
-                      {...(external
-                        ? { target: "_blank", rel: "noopener noreferrer" }
-                        : {})}
-                      className={`group flex items-center justify-center gap-2.5 px-4 py-3 text-[15px] font-medium tracking-tight transition-colors duration-300 ${
-                        primary
-                          ? "bg-ink text-bg hover:bg-country"
-                          : "border border-line hover:border-country hover:text-country"
-                      }`}
-                    >
-                      <Icon className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:-translate-y-px" />
-                      {label}
-                      {external && (
-                        <span className="sr-only"> (opens in a new tab)</span>
-                      )}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-
-              {/* Proof, in numbers */}
-              <dl
-                className="fade-up mt-[min(2rem,3.5vh)] grid gap-y-3 border-t border-line pt-4 sm:grid-cols-3 sm:gap-x-5"
-                style={enter(6)}
-              >
-                {aboutHero.proof.map((item) => (
-                  <div
-                    key={item.value}
-                    className="flex flex-row-reverse items-baseline justify-end gap-4 sm:flex-col-reverse sm:items-start sm:gap-0"
-                  >
-                    <dt className="text-xs sm:mt-1 leading-snug text-muted sm:text-[13px]">
-                      {item.href ? (
-                        // A proof you can check: the label links to the source.
-                        <a
-                          href={item.href}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                          className="underline decoration-line underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
-                        >
-                          {item.label} ↗
-                          <span className="sr-only"> (opens in a new tab)</span>
-                        </a>
-                      ) : (
-                        item.label
-                      )}
+                {[
+                  facts.education,
+                  facts.languages,
+                  facts.based,
+                  facts.interests,
+                ].map((fact) => (
+                  <div key={fact.label}>
+                    <dt className="font-mono text-[10px] tracking-[0.14em] text-muted uppercase">
+                      {fact.label}
                     </dt>
-                    <dd className="flex w-32 shrink-0 items-center gap-2 text-[clamp(1.25rem,min(2.1vw,3.4vh),1.85rem)] leading-none font-semibold tracking-[-0.03em] whitespace-nowrap sm:w-auto">
-                      {item.value}
-                      {item.logo && (
-                        <Image
-                          src={item.logo.src}
-                          alt={item.logo.alt}
-                          width={item.logo.width}
-                          height={item.logo.height}
-                          unoptimized
-                          className="h-[0.7em] w-auto"
-                        />
-                      )}
+                    <dd className="mt-1 text-[13px] leading-snug font-medium tracking-tight">
+                      {fact.lines.join(" · ")}
                     </dd>
                   </div>
                 ))}
@@ -269,34 +182,16 @@ export default function About() {
               style={enter(2)}
             >
               {/* Portrait first; the selected country as a color card over its corner. */}
-              <figure className="mx-auto w-full max-w-[22rem] lg:mr-0 lg:max-w-[min(100%,54vh)]">
+              <figure className="mx-auto w-full max-w-[22rem] lg:mr-0 lg:max-w-[min(100%,50vh)]">
                 <div className="relative pr-[16%] pb-[5%]">
                   <div className="relative aspect-[5/6] overflow-hidden bg-paper">
-                    {portrait.src ? (
-                      <Image
-                        src={portrait.src}
-                        alt={portrait.alt}
-                        fill
-                        priority
-                        sizes="(min-width: 1024px) 26rem, 80vw"
-                        className="object-cover object-[50%_20%]"
-                      />
-                    ) : (
-                      <div className="absolute inset-0 flex flex-col justify-center px-[8%]">
-                        <span className="text-xl font-medium tracking-tight text-muted">
-                          Your photo here
-                        </span>
-                        <span className="mt-1 text-xs text-muted">
-                          Replace with your own image
-                        </span>
-                        <span className="absolute top-[5%] left-[6%] font-mono text-[9px] tracking-[0.16em] uppercase">
-                          Portrait
-                        </span>
-                        <span className="absolute bottom-[5%] left-[6%] font-mono text-[9px] tracking-[0.16em] uppercase">
-                          Borhan Rahimi
-                        </span>
-                      </div>
-                    )}
+                    <Image
+                      src={portrait.src}
+                      alt={portrait.alt}
+                      fill
+                      sizes="(min-width: 1024px) 26rem, 80vw"
+                      className="object-cover object-[50%_20%]"
+                    />
                   </div>
 
                   {/* Fixed shape, so changing country never moves the layout. */}
