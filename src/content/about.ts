@@ -2,19 +2,31 @@
 // The countries and their colors live in src/content/countries.ts.
 
 export const aboutHero = {
-  label: "About me",
-  location: "San Antonio, TX / United States",
+  /** The badge at the top: what I'm looking for, first. */
+  availability: "Open to full-time roles",
+  /** What I do, next to the badge. */
+  focus: "Software engineer · Observability & full-stack",
+  location: "San Antonio, TX",
   /** The name, on two lines; the second takes the selected country's color. */
   name: ["Borhan", "Rahimi."],
   tagline: ["Software engineer.", "Shaped by the world."],
   description:
-    "Born in Kuwait, rooted in Persian heritage, and raised across cultures. I bring a global perspective to building meaningful software.",
-  actions: [
-    { label: "Explore my work", href: "#projects" },
-    { label: "My experience", href: "#experience" },
+    "Born in Kuwait, rooted in Persian heritage, and raised across cultures. Most recently an Observability Platform Engineering intern at Costco IT; before that, product work with H-E-B Digital.",
+  /**
+   * Proof, as numbers a recruiter can scan. Every figure comes from
+   * src/content/work.ts (the résumé and the project READMEs).
+   */
+  proof: [
+    {
+      value: "300+",
+      label: "employees use the Deli Menu Bot I co-built at Costco IT",
+    },
+    {
+      value: "53s → 2s",
+      label: "phone load time in Linkwell, my bookmark manager",
+    },
+    { value: "B.S. CS", label: "Computer Science, UTSA · 2026" },
   ],
-  /** The strip along the bottom of the screen. */
-  credentials: ["B.S. Computer Science", "Costco IT alumni"],
   /** Leave src empty to show a "Your photo here" placeholder instead. */
   portrait: {
     src: "/Profile.png",

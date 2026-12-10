@@ -36,7 +36,7 @@ See [ADR 0003](decisions/0003-content-as-typed-data.md).
 components/
   Nav.tsx, ThemeToggle.tsx   # sticky navigation (follows the section in view) and theme switch
   about/
-    About.tsx                # section 01, one screen (ADR 0012)
+    About.tsx                # section 01, one screen (ADR 0012, ADR 0013)
     culture/
       Artwork.tsx            # one SVG illustration per country, drawn in theme colors
       CountrySelector.tsx    # the five countries as accessible tabs
@@ -44,7 +44,7 @@ components/
     EmptyScreen.tsx          # blank screen holding a section's place and #anchor
     Experience.tsx, Projects.tsx, Contact.tsx, CopyEmail.tsx   # parked drafts, not on the page
   ui/
-    icons.tsx                # GitHub, LinkedIn, and mail icons
+    icons.tsx                # GitHub, LinkedIn, mail, and résumé icons
     Reveal.tsx, SectionLabel.tsx, SectionHeader.tsx            # used by the parked drafts
   Footer.tsx                 # parked with Contact
 ```

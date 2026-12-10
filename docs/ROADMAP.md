@@ -31,18 +31,19 @@ Goal: decide how the site looks and is structured before building sections.
 
 ## Phase 2: About Me 🚧
 
-Current version: V3 portrait-first ([ADR 0012](decisions/0012-about-v3-portrait-first.md)).
+Current version: V3 portrait-first ([ADR 0012](decisions/0012-about-v3-portrait-first.md)), recruiter-first ([ADR 0013](decisions/0013-about-recruiter-first.md)).
 
-- [x] Name as the headline, tagline, short story, and two calls to action
+- [x] Availability badge and focus above the name; name, tagline, and a pitch with the latest roles
+- [x] Contact buttons with icons right under the pitch: Email me (main), Résumé, GitHub, LinkedIn
+- [x] Proof in numbers: 300+ Deli Menu Bot users, Linkwell 53 s → 2 s, B.S. CS UTSA 2026
 - [x] Portrait with the selected country as a color card (white line art on the country color)
 - [x] Country selector: a line in each country's color, name, and role in the story
-- [x] Bottom strip: credentials, plus GitHub, LinkedIn, and email links with their icons
 - [x] Light and dark themes, phone layout, keyboard (arrow keys between countries), reduced motion
 - [x] Free smooth scrolling, no snapping ([ADR 0010](decisions/0010-one-screen-sections.md))
 - [x] Clean up: removed the previous About (journey map, airplane, five-part story), its content, CSS, and map packages
 - [ ] Confirm the panel labels and captions per country (`TODO(borhan)` in `src/content/countries.ts`)
-- [ ] Decide whether languages and "Open to full-time roles" should come back somewhere
-- [ ] Decide where "Explore my work" and "My experience" go while those screens are empty
+- [ ] Decide whether languages should come back somewhere
+- [ ] Update the availability badge and proof row whenever the résumé changes
 
 <details>
 <summary>Earlier About versions (history)</summary>

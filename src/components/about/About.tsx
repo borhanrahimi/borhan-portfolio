@@ -16,7 +16,12 @@ import {
   type CountryId,
 } from "@/content/countries";
 import { links } from "@/content/site";
-import { GitHubIcon, LinkedInIcon, MailIcon } from "@/components/ui/icons";
+import {
+  GitHubIcon,
+  LinkedInIcon,
+  MailIcon,
+  ResumeIcon,
+} from "@/components/ui/icons";
 import Artwork from "./culture/Artwork";
 import CountrySelector from "./culture/CountrySelector";
 
@@ -41,28 +46,44 @@ const lattice: React.CSSProperties = {
     "repeating-linear-gradient(45deg, rgb(255 255 255 / 0.07) 0 1px, transparent 1px 30px), repeating-linear-gradient(-45deg, rgb(255 255 255 / 0.07) 0 1px, transparent 1px 30px)",
 };
 
-/** Contact opens an email, since the Contact screen is still empty. */
-const footerLinks = [
-  { label: "GitHub", href: links.github, external: true, Icon: GitHubIcon },
+/** The ways to reach me, as buttons right under the pitch. Email is the main one. */
+const contacts = [
+  {
+    label: "Email me",
+    href: `mailto:${links.email}`,
+    Icon: MailIcon,
+    external: false,
+    primary: true,
+  },
+  {
+    label: "Résumé",
+    href: links.resume,
+    Icon: ResumeIcon,
+    external: true,
+    primary: false,
+  },
+  {
+    label: "GitHub",
+    href: links.github,
+    Icon: GitHubIcon,
+    external: true,
+    primary: false,
+  },
   {
     label: "LinkedIn",
     href: links.linkedin,
-    external: true,
     Icon: LinkedInIcon,
-  },
-  {
-    label: "Contact",
-    href: `mailto:${links.email}`,
-    external: false,
-    Icon: MailIcon,
+    external: true,
+    primary: false,
   },
 ];
 
 /**
- * Section 01, one screen (V3 portrait-first, ADR 0012): the name and story on the
- * left, my portrait on the right with the selected country as a color card over it, the countries along
- * the bottom, and a strip with credentials and links. Selecting a country
- * recolors the section and redraws the panel.
+ * Section 01, one screen (ADR 0013, building on ADR 0012). What a recruiter needs
+ * comes first: availability and focus, the name, a short pitch, ways to reach me,
+ * and proof in numbers. On the right, my portrait with the selected country as a
+ * color card over it; the countries run along the bottom. Selecting a country
+ * recolors the section and redraws the card.
  */
 export default function About() {
   const [selected, setSelected] = useState<CountryId>(DEFAULT_COUNTRY);
@@ -84,26 +105,34 @@ export default function About() {
         style={countryVars(country)}
       >
         <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col px-6 md:px-12">
-          {/* Section label and location */}
-          <p
-            className="fade-up flex justify-between gap-4 pt-6 font-mono text-[10.5px] tracking-[0.14em] text-muted uppercase lg:pt-[min(2rem,3.5vh)]"
+          {/* Availability, focus, and location: the first things a recruiter looks for. */}
+          <div
+            className="fade-up flex flex-wrap items-center justify-between gap-x-6 gap-y-2 pt-6 lg:pt-[min(1.75rem,3vh)]"
             style={enter(0)}
           >
-            <span>
-              <span className="text-country transition-colors duration-700">
-                01
-              </span>{" "}
-              / {aboutHero.label}
-            </span>
-            <span className="max-sm:hidden">{aboutHero.location}</span>
-          </p>
+            <p className="flex flex-wrap items-center gap-x-4 gap-y-2">
+              <span className="inline-flex items-center gap-2 border border-line px-2.5 py-1 text-[13px] font-medium tracking-tight">
+                <span aria-hidden="true" className="relative flex h-2 w-2">
+                  <span className="absolute inset-0 animate-ping bg-country-art opacity-60 motion-reduce:animate-none" />
+                  <span className="relative h-2 w-2 bg-country-art" />
+                </span>
+                {aboutHero.availability}
+              </span>
+              <span className="font-mono text-[10.5px] tracking-[0.14em] text-muted uppercase">
+                {aboutHero.focus}
+              </span>
+            </p>
+            <p className="font-mono text-[10.5px] tracking-[0.14em] text-muted uppercase max-sm:hidden">
+              {aboutHero.location}
+            </p>
+          </div>
 
-          <div className="grid flex-1 items-center gap-x-12 gap-y-10 py-8 lg:grid-cols-12 lg:py-[min(2rem,3.5vh)]">
-            {/* Story */}
+          <div className="grid flex-1 items-center gap-x-12 gap-y-10 py-8 lg:grid-cols-12 lg:py-[min(1.75rem,3vh)]">
+            {/* Pitch, contact, proof */}
             <div className="lg:col-span-7">
               <h1
                 id="about-title"
-                className="text-[clamp(3.5rem,min(8vw,12.5vh),8rem)] leading-[0.92] font-semibold tracking-[-0.05em]"
+                className="text-[clamp(3.25rem,min(7vw,10.5vh),7rem)] leading-[0.92] font-semibold tracking-[-0.05em]"
               >
                 {aboutHero.name.map((line, i) => (
                   <span
@@ -121,7 +150,7 @@ export default function About() {
               </h1>
 
               <p
-                className="fade-up mt-[min(2rem,3.5vh)] text-[clamp(1.4rem,min(2.2vw,3.6vh),2rem)] leading-[1.15] font-semibold tracking-[-0.03em]"
+                className="fade-up mt-[min(1.5rem,2.6vh)] text-[clamp(1.3rem,min(2vw,3.3vh),1.85rem)] leading-[1.15] font-semibold tracking-[-0.03em]"
                 style={enter(3)}
               >
                 {aboutHero.tagline.map((line) => (
@@ -132,44 +161,62 @@ export default function About() {
               </p>
 
               <p
-                className="fade-up mt-4 max-w-[52ch] text-[17px] leading-relaxed text-muted"
+                className="fade-up mt-3 max-w-[56ch] text-base leading-relaxed text-muted lg:text-[17px]"
                 style={enter(4)}
               >
                 {aboutHero.description}
               </p>
 
+              {/* Ways to reach me, with their icons, right under the pitch. */}
               <ul
-                className="fade-up mt-[min(2rem,3.5vh)] flex flex-wrap items-center gap-x-7 gap-y-3"
+                aria-label="Contact and profiles"
+                className="fade-up mt-[min(1.75rem,3vh)] grid grid-cols-2 gap-2 sm:flex sm:flex-wrap"
                 style={enter(5)}
               >
-                {aboutHero.actions.map((action, i) => (
-                  <li key={action.href}>
+                {contacts.map(({ label, href, Icon, external, primary }) => (
+                  <li key={label}>
                     <a
-                      href={action.href}
-                      className={
-                        i === 0
-                          ? "group inline-flex items-center gap-3 bg-ink px-5 py-3 text-[15px] font-medium tracking-tight text-bg transition-colors duration-300 hover:bg-country"
-                          : "group inline-flex items-center gap-2 py-3 text-[15px] font-medium tracking-tight transition-colors duration-300 hover:text-country"
-                      }
+                      href={href}
+                      {...(external
+                        ? { target: "_blank", rel: "noopener noreferrer" }
+                        : {})}
+                      className={`group flex items-center justify-center gap-2.5 px-4 py-3 text-[15px] font-medium tracking-tight transition-colors duration-300 ${
+                        primary
+                          ? "bg-ink text-bg hover:bg-country"
+                          : "border border-line hover:border-country hover:text-country"
+                      }`}
                     >
-                      {action.label}
-                      <span
-                        aria-hidden="true"
-                        className={`transition-transform duration-500 ease-editorial motion-reduce:transition-none ${
-                          i === 0
-                            ? "group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                            : "group-hover:translate-x-1"
-                        }`}
-                      >
-                        {i === 0 ? "↗" : "→"}
-                      </span>
+                      <Icon className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:-translate-y-px" />
+                      {label}
+                      {external && (
+                        <span className="sr-only"> (opens in a new tab)</span>
+                      )}
                     </a>
                   </li>
                 ))}
               </ul>
+
+              {/* Proof, in numbers */}
+              <dl
+                className="fade-up mt-[min(2rem,3.5vh)] grid gap-y-3 border-t border-line pt-4 sm:grid-cols-3 sm:gap-x-5"
+                style={enter(6)}
+              >
+                {aboutHero.proof.map((item) => (
+                  <div
+                    key={item.value}
+                    className="flex flex-row-reverse items-baseline justify-end gap-4 sm:flex-col-reverse sm:items-start sm:gap-0"
+                  >
+                    <dt className="text-xs sm:mt-1 leading-snug text-muted sm:text-[13px]">
+                      {item.label}
+                    </dt>
+                    <dd className="text-[clamp(1.25rem,min(2.1vw,3.4vh),1.85rem)] leading-none w-24 shrink-0 font-semibold tracking-[-0.03em] whitespace-nowrap sm:w-auto">
+                      {item.value}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
             </div>
 
-            {/* Portrait and country card */}
             <div
               id={PANEL_ID}
               role="tabpanel"
@@ -270,39 +317,15 @@ export default function About() {
             </div>
           </div>
 
-          <div className="fade-up" style={enter(6)}>
+          <div
+            className="fade-up pb-4 lg:pb-[min(1rem,1.8vh)]"
+            style={enter(7)}
+          >
             <CountrySelector
               selected={selected}
               onSelect={setSelected}
               panelId={PANEL_ID}
             />
-          </div>
-
-          {/* Credentials and links */}
-          <div
-            className="fade-up flex flex-col gap-4 border-t border-line py-5 font-mono text-[10.5px] tracking-[0.14em] uppercase sm:flex-row sm:items-center sm:justify-between lg:py-[min(1.25rem,2.2vh)]"
-            style={enter(7)}
-          >
-            <p className="text-muted">{aboutHero.credentials.join(" / ")}</p>
-            <ul className="flex flex-wrap gap-x-6 gap-y-2">
-              {footerLinks.map(({ label, href, external, Icon }) => (
-                <li key={label}>
-                  <a
-                    href={href}
-                    {...(external
-                      ? { target: "_blank", rel: "noopener noreferrer" }
-                      : {})}
-                    className="group inline-flex items-center gap-2 py-1 transition-colors hover:text-country"
-                  >
-                    <Icon className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:-translate-y-px" />
-                    {label}
-                    {external && (
-                      <span className="sr-only"> (opens in a new tab)</span>
-                    )}
-                  </a>
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
       </section>

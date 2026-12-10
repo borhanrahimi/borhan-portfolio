@@ -1,6 +1,6 @@
 # ADR 0012: About, V3 portrait-first layout
 
-**Status:** Accepted · 2026-12-09
+**Status:** Accepted · 2026-12-09 · Left column and bottom strip revised in [ADR 0013](0013-about-recruiter-first.md)
 **Revises:** [ADR 0011](0011-swiss-minimal-cultural-journey.md) (the About layout; the country colors and artwork stay)
 
 ## Context
