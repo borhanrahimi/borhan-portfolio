@@ -23,10 +23,3 @@ export const contactLinks = [
   { label: "Résumé", href: links.resume, external: true },
 ].filter((link) => link.href);
 
-/** The flight path down the right edge, and the card shown when it lands (ADR 0019). */
-export const flight = {
-  from: "Kuwait",
-  landing: "Landed in San Antonio, TX",
-  timeZone: "America/Chicago",
-  note: "Thanks for flying with me.",
-};

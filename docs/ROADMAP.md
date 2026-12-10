@@ -83,21 +83,26 @@ Built in the same style ([ADR 0016](decisions/0016-projects-showcase.md)); text 
 - [ ] Optional: a case-study page on this site for the strongest project
 - [x] Easter egg: opening all five countries in About fills a passport with stamps ([ADR 0017](decisions/0017-passport-easter-egg.md))
 - [x] Easter eggs: a plane flies between countries, and a hello waits in the browser console ([ADR 0018](decisions/0018-flight-and-console-easter-eggs.md))
-- [x] Easter egg: scrolling is a flight down the right edge that lands in San Antonio with the local time ([ADR 0019](decisions/0019-scroll-flight-path.md))
+- [x] Easter egg: scrolling is a flight down the right edge that lands in San Antonio; click a stop to fly to a section, or drag the plane ([ADR 0019](decisions/0019-scroll-flight-path.md))
 
-## Phase 5: Skills, Contact, and Footer 🚧
+## Phase 5: Skills, Contact, and Footer ✅
 
-On hold: the Contact screen is blank and the footer is hidden with it. The drafts are parked in
-`src/components/sections/Contact.tsx` and `src/components/Footer.tsx`.
-
+Contact is the end of the flight ([ADR 0020](decisions/0020-contact-boarding-pass.md)); text in
+`contact` in `src/content/work.ts`.
 
 - [x] Show skills in context: a stack line on every role and project, plus a grouped toolkit
-- [x] Contact: email (with copy button), LinkedIn, GitHub, résumé
+- [x] Contact as a boarding pass with the email as its biggest line, Email me, Copy email, a departures-board header, and a stub
+- [x] Live San Antonio clock with what I'm probably doing at that hour
+- [x] LinkedIn, GitHub, and résumé, each with its icon and handle
+- [x] Footer inside the last screen, with "Take off" back to the top
+- [x] Easter eggs: copying the email stamps "Checked in", the barcode can be scanned, and the pass says "Landed" when the scroll plane arrives
+- [x] Fits one screen at 1280 × 800, 1366 × 768, and 1440 × 900; stacks on phones
+- [ ] TODO(borhan): make the hourly status lines your own
 
-## Phase 6: Navigation and Footer 🚧
+## Phase 6: Navigation and Footer ✅
 
 - [x] Recruiter-first navigation: availability dot, sliding underline, résumé, "Get in touch" button, full-screen phone menu ([ADR 0014](decisions/0014-recruiter-first-navigation.md))
-- [ ] Point "Get in touch" at `#contact` once the Contact screen is built
+- [x] "Get in touch" goes to `#contact`
 - [x] Blank screens for Experience, Projects, and Contact while About is finished
 - [x] Footer
 

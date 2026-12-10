@@ -1,6 +1,6 @@
 # ADR 0019: Scrolling is a flight
 
-**Status:** Accepted · 2026-12-10
+**Status:** Accepted · 2026-12-10 · landing card replaced by [ADR 0020](0020-contact-boarding-pass.md)
 **Builds on:** [ADR 0018](0018-flight-and-console-easter-eggs.md) (flights between countries)
 
 ## Context
@@ -21,7 +21,11 @@ is a trip that ends where he lives now.
   with the local time there and "Thanks for flying with me." It shows once per visit, goes
   away when you scroll back up or press ×, and is announced politely to screen readers.
   It appears on every screen size.
-- The path is decorative (`aria-hidden`) and never catches clicks. With reduced motion the
+- **The stops are buttons.** Clicking one flies the page to that section (its name shows on
+  hover or keyboard focus), so the path doubles as a second navigation: "Flight path".
+- **The plane can be grabbed.** Dragging it up and down the line scrolls the page with it;
+  it grows a little while held.
+- Only the stops and the plane catch the pointer; the rest of the path lets clicks through. With reduced motion the
   plane follows the scroll exactly, without the spring.
 - **Text** lives in `flight` in `src/content/site.ts`.
 
@@ -29,3 +33,8 @@ is a trip that ends where he lives now.
 
 - Code: `src/components/FlightPath.tsx`, rendered from `src/app/page.tsx`.
 - The stops are measured from the sections, so they stay right if a section grows.
+
+## Update (ADR 0020)
+
+The landing card was removed once Contact was built: Contact shows the San Antonio time
+itself, and the landing now turns the boarding pass status to "Landed" instead.

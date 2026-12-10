@@ -19,8 +19,8 @@ const SECTIONS = [
   { id: "contact", label: "Contact" },
 ];
 
-/** "Get in touch" opens an email, since the Contact screen is still empty. */
-const CONTACT_HREF = `mailto:${links.email}`;
+/** "Get in touch" goes to the Contact screen, where the boarding pass holds the email. */
+const CONTACT_HREF = "#contact";
 
 /** Tracks which section is crossing the middle of the screen. */
 function useActiveSection() {

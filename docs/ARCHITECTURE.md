@@ -21,8 +21,7 @@ almost nothing to break in production.
 
 All copy and data live in typed TypeScript objects, separate from the UI:
 `about.ts` (About text), `countries.ts` (the five countries: names, colors,
-labels), `site.ts` (links), and `work.ts` (Experience and Projects text, and Contact
-text for the parked draft).
+labels), `site.ts` (links), and `work.ts` (Experience, Projects, and Contact text).
 
 - Updating text means editing data, not JSX.
 - TypeScript catches missing fields, such as a project without a link.
@@ -45,16 +44,13 @@ components/
       CountrySelector.tsx    # the five countries as accessible tabs, with visited stamps and flights (ADR 0018)
       Passport.tsx           # Easter egg: the stamped passport dialog (ADR 0017)
   sections/
-    EmptyScreen.tsx          # blank screen holding a section's place and #anchor
     Experience.tsx           # section 02: role cards with company logos, education, skills (ADR 0015)
     Projects.tsx             # section 03: project cards with pictures and links (ADR 0016)
-    Contact.tsx, CopyEmail.tsx                 # parked drafts, not on the page
+    Contact.tsx              # section 04: boarding pass, local time, links, footer (ADR 0020)
   ui/
     icons.tsx                # link icons (GitHub, LinkedIn, mail, résumé) and skill-area icons
     Reveal.tsx               # fades content in when it scrolls into view
     Emphasis.tsx             # renders **bold** spans from content text
-    SectionLabel.tsx, SectionHeader.tsx                        # used by the parked drafts
-  Footer.tsx                 # parked with Contact
 ```
 
 - Each section reads its text from `src/content/`; components hold no copy.
@@ -67,15 +63,14 @@ components/
   (illustrations) for the current theme, so every colored element follows the
   selection without extra code. Inside the country card the illustrations are
   pointed at white instead, to draw white line art on the country color.
-- **Parked drafts.** Contact was drafted in an earlier
-  style and are kept, unrendered, until they are redesigned after About. They have
-  not been committed yet, so they live only in the working tree.
+- **Easter eggs talk through window events.** `FlightPath` fires `flight:landed` and
+  `flight:departed`; the boarding pass in Contact listens and shows "Landed".
 
 ### 3. Routes: `src/app/`
 
 The Next.js App Router handles routes, `layout.tsx` (fonts, metadata, theme),
-and global styles. There is one page (`page.tsx`): About, Experience, Projects, then a
-screen for Contact (blank for now). Scrolling is free and smooth, with no snapping
+and global styles. There is one page (`page.tsx`): About, Experience, Projects, then
+Contact, which ends with the footer. Scrolling is free and smooth, with no snapping
 ([ADR 0010](decisions/0010-one-screen-sections.md)).
 
 ### 4. Styling: design tokens

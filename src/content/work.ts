@@ -276,6 +276,34 @@ export const projects: {
 // -------------------------------------------------------------- 04 Contact
 
 export const contact = {
-  title: ["Let's build", "something reliable."],
-  text: "I'm open to full-time software engineering roles. The fastest way to reach me is email.",
+  title: ["Let's build", "something together."],
+  text: "I'm open to full-time software engineering roles and interesting projects. Email is the fastest way to reach me.",
+  /** The boarding pass: the trip ends in my inbox (ADR 0020). */
+  pass: {
+    flight: "BR 2026",
+    board: "DEPARTURES  BR 2026  YOU > SAN ANTONIO  BOARDING",
+    passenger: "You",
+    from: { code: "YOU", label: "Wherever you are" },
+    to: { code: "SAT", label: "San Antonio, TX" },
+    seat: "Full-time SWE",
+    emailLabel: "Gate: my inbox · Write to me",
+    boarding: "Now",
+    checkedIn: "Checked in",
+    scanned: "Welcome aboard. See you in my inbox.",
+  },
+  /**
+   * What I'm probably doing at each hour in San Antonio, shown under the live clock.
+   * TODO(borhan): make these yours.
+   */
+  status: [
+    {
+      from: 0,
+      text: "Probably asleep. Your message will be the first thing I read.",
+    },
+    { from: 7, text: "Starting the day. Good time to say hi." },
+    { from: 9, text: "Probably writing code right now." },
+    { from: 18, text: "Probably building a side project." },
+    { from: 22, text: "Winding down. I'll reply in the morning." },
+  ],
+  footer: "Designed and built by me in San Antonio.",
 };
