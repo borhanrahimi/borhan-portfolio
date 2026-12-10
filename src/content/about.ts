@@ -41,7 +41,12 @@ export const aboutHero = {
       value: "B.S. CS",
       label: "Computer Science, UT San Antonio · 2026",
       // The shield from the public-domain "UT San Antonio Logo.svg" (Wikimedia Commons).
-      logo: { src: "/logos/ut-san-antonio.svg", width: 49, height: 48, alt: "UT San Antonio" },
+      logo: {
+        src: "/logos/ut-san-antonio.svg",
+        width: 49,
+        height: 48,
+        alt: "UT San Antonio",
+      },
     },
   ] as ProofItem[],
   /** Leave src empty to show a "Your photo here" placeholder instead. */
@@ -50,4 +55,21 @@ export const aboutHero = {
     alt: "Portrait of Borhan Rahimi",
     caption: "A portrait of me. A reflection of my heritage.",
   },
+};
+
+/**
+ * The passport Easter egg (ADR 0017): opening every country in About earns a
+ * stamp for each; with all five, this passport opens.
+ */
+export const passport = {
+  title: "Passport",
+  /** "Passport" in Persian. */
+  titleNative: "گذرنامه",
+  name: "Borhan Rahimi",
+  /** My name in Persian. */
+  nameNative: "برهان رحیمی",
+  complete: "Journey complete",
+  message:
+    "You opened every place that shaped me. That kind of curiosity is what I bring to every project, too. Thanks for coming along.",
+  cta: "Let's build something together",
 };

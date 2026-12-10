@@ -1,15 +1,15 @@
 import About from "@/components/about/About";
 import EmptyScreen from "@/components/sections/EmptyScreen";
 import Experience from "@/components/sections/Experience";
+import Projects from "@/components/sections/Projects";
 
-// Projects and Contact are blank screens for now; they are built one at a time
-// after Experience. Their drafts stay in src/components/sections/ for later.
+// Contact is a blank screen for now; its draft stays in src/components/sections/.
 export default function Home() {
   return (
     <>
       <About />
       <Experience />
-      <EmptyScreen id="projects" label="Projects" />
+      <Projects />
       <EmptyScreen id="contact" label="Contact" />
     </>
   );

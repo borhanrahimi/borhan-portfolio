@@ -21,8 +21,8 @@ almost nothing to break in production.
 
 All copy and data live in typed TypeScript objects, separate from the UI:
 `about.ts` (About text), `countries.ts` (the five countries: names, colors,
-labels), `site.ts` (links), and `work.ts` (Experience text, and Projects and Contact
-text for the parked drafts).
+labels), `site.ts` (links), and `work.ts` (Experience and Projects text, and Contact
+text for the parked draft).
 
 - Updating text means editing data, not JSX.
 - TypeScript catches missing fields, such as a project without a link.
@@ -40,11 +40,13 @@ components/
     About.tsx                # section 01, one screen (ADR 0012, ADR 0013)
     culture/
       Artwork.tsx            # one SVG illustration per country, drawn in theme colors
-      CountrySelector.tsx    # the five countries as accessible tabs
+      CountrySelector.tsx    # the five countries as accessible tabs, with visited stamps
+      Passport.tsx           # Easter egg: the stamped passport dialog (ADR 0017)
   sections/
     EmptyScreen.tsx          # blank screen holding a section's place and #anchor
     Experience.tsx           # section 02: role cards with company logos, education, skills (ADR 0015)
-    Projects.tsx, Contact.tsx, CopyEmail.tsx   # parked drafts, not on the page
+    Projects.tsx             # section 03: project cards with pictures and links (ADR 0016)
+    Contact.tsx, CopyEmail.tsx                 # parked drafts, not on the page
   ui/
     icons.tsx                # link icons (GitHub, LinkedIn, mail, résumé) and skill-area icons
     Reveal.tsx               # fades content in when it scrolls into view
@@ -63,15 +65,15 @@ components/
   (illustrations) for the current theme, so every colored element follows the
   selection without extra code. Inside the country card the illustrations are
   pointed at white instead, to draw white line art on the country color.
-- **Parked drafts.** Projects and Contact were drafted in an earlier
+- **Parked drafts.** Contact was drafted in an earlier
   style and are kept, unrendered, until they are redesigned after About. They have
   not been committed yet, so they live only in the working tree.
 
 ### 3. Routes: `src/app/`
 
 The Next.js App Router handles routes, `layout.tsx` (fonts, metadata, theme),
-and global styles. There is one page (`page.tsx`): About, Experience, then a screen each
-for Projects and Contact (blank for now). Scrolling is free and smooth, with no snapping
+and global styles. There is one page (`page.tsx`): About, Experience, Projects, then a
+screen for Contact (blank for now). Scrolling is free and smooth, with no snapping
 ([ADR 0010](decisions/0010-one-screen-sections.md)).
 
 ### 4. Styling: design tokens

@@ -34,12 +34,31 @@ export type Project = {
   kind: string;
   /** The problem it solves, in one or two sentences. */
   summary: string;
+  /** What stands out, as outcomes. Wrap the words a reader should catch in **double asterisks**. */
   highlights: string[];
   stack: string[];
   /** Who built it, when it wasn't just me. */
   team?: string;
-  /** Empty links are hidden. */
-  links: { code?: string; demo?: string };
+  /** The app's own icon, in /public/projects. */
+  icon?: string;
+  /**
+   * A picture of the project, in /public/projects, with its natural size.
+   * `dark` is an optional version for the dark theme.
+   */
+  image?: {
+    src: string;
+    dark?: string;
+    width: number;
+    height: number;
+    alt: string;
+  };
+  /** Empty links are hidden. The first one present is the main button. */
+  links: {
+    demo?: string;
+    download?: string;
+    code?: string;
+    caseStudy?: string;
+  };
 };
 
 // ----------------------------------------------------------- 02 Experience
@@ -153,47 +172,76 @@ export const experience: {
 export const projects: {
   title: string[];
   intro: string;
-  featured: Project;
+  /** Where the rest of my work lives, linked at the top of the section. */
+  more: string;
+  /** Shown on the page, in this order. The first one is featured. */
   items: Project[];
+  /** Drafted but not shown yet; move one into `items` to show it. */
+  later: Project[];
 } = {
   title: ["Things I've", "built."],
   intro: "Products I design, build, test, and ship end to end.",
-  featured: {
-    id: "linkwell",
-    name: "Linkwell",
-    kind: "Bookmark manager · Web app",
-    summary: "Save links. Keep them alive. Actually come back to them.",
-    highlights: [
-      "Made All links on a phone load in under 2 seconds instead of 53, with 10,000 links (keyset pagination on a partial index).",
-      "About 530 unit tests and 50 browser tests, including WCAG AA contrast checks in light and dark mode.",
-      "Checks every link daily, keeps deleted items 30 days with Undo, and is secure by default (CSP, SSRF protection, rate limits).",
-    ],
-    stack: [
-      "Next.js 16",
-      "React 19",
-      "TypeScript",
-      "Postgres",
-      "Drizzle",
-      "Playwright",
-    ],
-    links: {
-      code: "https://github.com/borhanrahimi/linkwell",
-      demo: "https://linkwell-dypu.vercel.app/demo",
-    },
-  },
+  more: "https://github.com/borhanrahimi",
+  // Text and pictures come from each project's README and repository.
   items: [
+    {
+      id: "linkwell",
+      name: "Linkwell",
+      kind: "Bookmark manager · Web app",
+      summary: "Save links. Keep them alive. Actually come back to them.",
+      highlights: [
+        "All links on a phone went from **53 seconds to under 2**, with 10,000 links saved.",
+        "**About 530 unit tests and 50 browser tests**, including WCAG AA contrast checks.",
+        "Checks **every link daily**, keeps deleted items **30 days with Undo**, and is **secure by default**.",
+      ],
+      stack: [
+        "Next.js 16",
+        "React 19",
+        "TypeScript",
+        "Postgres",
+        "Drizzle",
+        "Playwright",
+      ],
+      image: {
+        src: "/projects/linkwell-light.png",
+        dark: "/projects/linkwell-dark.png",
+        width: 2560,
+        height: 1600,
+        alt: "Linkwell's Home: a greeting, a Rediscover banner bringing back an old link, unread links as cards, and folders in the sidebar",
+      },
+      links: {
+        demo: "https://linkwell-dypu.vercel.app/demo",
+        code: "https://github.com/borhanrahimi/linkwell",
+        caseStudy:
+          "https://github.com/borhanrahimi/linkwell/blob/main/docs/CASE_STUDY.md",
+      },
+    },
     {
       id: "file-organizer",
       name: "File Organizer",
       kind: "macOS desktop app",
-      summary:
-        "Keeps the Downloads folder tidy on its own: sorts new files by type and cleans up their names, all on your computer.",
+      summary: "Keeps your Downloads folder tidy, on its own.",
       highlights: [
-        "Tauri app with a React interface and a Python backend, 91 pytest tests, automatic releases.",
+        "**Sorts new downloads** by type, **cleans up their names**, and **never overwrites** a file.",
+        "**Tauri and React** app with a **Python backend** and **91 pytest tests**.",
+        "**Private by design**: nothing leaves your computer.",
       ],
-      stack: ["Tauri", "React", "Python", "FastAPI"],
-      links: { code: "https://github.com/borhanrahimi/file_organizer" },
+      stack: ["Tauri", "Rust", "React", "TypeScript", "Python", "FastAPI"],
+      icon: "/projects/file-organizer-icon.png",
+      image: {
+        src: "/projects/file-organizer-demo.gif",
+        width: 720,
+        height: 1015,
+        alt: "File Organizer's window: status with a Start button, the source and destination folders, and the file categories",
+      },
+      links: {
+        download:
+          "https://github.com/borhanrahimi/file_organizer/releases/latest",
+        code: "https://github.com/borhanrahimi/file_organizer",
+      },
     },
+  ],
+  later: [
     {
       id: "mygrocery",
       name: "MyGrocery",
@@ -206,8 +254,8 @@ export const projects: {
       stack: ["React", "Express", "MongoDB", "Stripe"],
       team: "Team of five, UTSA Software Engineering",
       links: {
-        code: "https://github.com/borhanrahimi/mygrocery",
         demo: "https://mygrocery.vercel.app",
+        code: "https://github.com/borhanrahimi/mygrocery",
       },
     },
     {

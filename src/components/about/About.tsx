@@ -24,6 +24,7 @@ import {
 } from "@/components/ui/icons";
 import Artwork from "./culture/Artwork";
 import CountrySelector from "./culture/CountrySelector";
+import Passport from "./culture/Passport";
 
 const PANEL_ID = "culture-panel";
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -87,6 +88,20 @@ const contacts = [
  */
 export default function About() {
   const [selected, setSelected] = useState<CountryId>(DEFAULT_COUNTRY);
+  // The passport Easter egg (ADR 0017): every country opened earns a stamp.
+  const [visited, setVisited] = useState<CountryId[]>([DEFAULT_COUNTRY]);
+  const [passportOpen, setPassportOpen] = useState(false);
+  const complete = visited.length === countries.length;
+
+  const select = (id: CountryId) => {
+    setSelected(id);
+    if (visited.includes(id)) return;
+    const next = [...visited, id];
+    setVisited(next);
+    // The last stamp opens the passport, once the new country has had a moment on screen.
+    if (next.length === countries.length)
+      setTimeout(() => setPassportOpen(true), 900);
+  };
   const reduceMotion = useReducedMotion();
   const index = countries.findIndex((country) => country.id === selected);
   const country = countries[index];
@@ -334,13 +349,23 @@ export default function About() {
 
                 <figcaption className="mt-3 flex justify-between gap-4 text-xs text-muted">
                   <span>{portrait.caption}</span>
-                  <span
-                    className="shrink-0 font-mono text-[10px] tracking-[0.12em] uppercase"
-                    aria-live="polite"
-                  >
-                    <span className="sr-only">{country.name}, </span>Chapter{" "}
-                    {pad(index + 1)}
-                  </span>
+                  {/* The passport's progress: a quiet hint, then a way back into it. */}
+                  {complete ? (
+                    <button
+                      type="button"
+                      onClick={() => setPassportOpen(true)}
+                      className="shrink-0 font-mono text-[10px] tracking-[0.12em] text-country uppercase underline decoration-current/40 underline-offset-4 transition-colors hover:decoration-current"
+                    >
+                      Open passport ↗
+                    </button>
+                  ) : (
+                    <span
+                      className="shrink-0 font-mono text-[10px] tracking-[0.12em] uppercase"
+                      aria-live="polite"
+                    >
+                      Passport {visited.length}/{countries.length}
+                    </span>
+                  )}
                 </figcaption>
               </figure>
             </div>
@@ -352,12 +377,14 @@ export default function About() {
           >
             <CountrySelector
               selected={selected}
-              onSelect={setSelected}
+              onSelect={select}
+              visited={visited}
               panelId={PANEL_ID}
             />
           </div>
         </div>
       </section>
+      <Passport open={passportOpen} onClose={() => setPassportOpen(false)} />
     </MotionConfig>
   );
 }

@@ -57,29 +57,31 @@ The code is in git history; uncommitted edits from the last of these are in `git
 
 </details>
 
-## Phase 3: Experience 🚧
+## Phase 3: Experience ✅
 
 Redesigned in the About style ([ADR 0015](decisions/0015-experience-company-cards.md)); text in `src/content/work.ts`.
 
 - [x] One card per role with the company logo (Costco, H-E-B) on a white tile, dates, and location
 - [x] Costco IT: Observability Platform Engineering (Jun – Sep 2026), with the Deli Menu Bot as the headline result
 - [x] H-E-B Digital: university–industry project (Aug 2025 – May 2026)
-- [x] Headline result set apart, two supporting points, and the tools as tags
+- [x] Headline result set apart, with two supporting points
 - [x] Easy to skim: key phrases in bold, the length of each role, and a Full résumé link
 - [x] Education under the introduction, with the UT San Antonio shield
 - [x] Skills as their own block: heading, an icon per area, and each skill as a chip (cards no longer repeat tool tags)
 - [x] Fits one screen at 1440 × 900, 1366 × 768, and 1280 × 800; stacks on phones
-- [ ] Describe each role by outcomes and impact, not task lists (add numbers where you can)
+- Later: add a measurable result to the H-E-B card when there is one
 
 ## Phase 4: Projects 🚧
 
-On hold, like Experience: the draft is parked in `src/components/sections/Projects.tsx`.
+Built in the same style ([ADR 0016](decisions/0016-projects-showcase.md)); text in `projects` in `src/content/work.ts`.
 
-
-- [x] Linkwell as the featured project; File Organizer, MyGrocery, and the Course Planner as an index
-- [x] For each: the problem, the stack, and links (code / demo) from GitHub
-- [ ] Screenshots for each project
-- [ ] Optional: a case-study page for the strongest project
+- [x] Linkwell as the featured project: screenshot (light and dark), results in bold, Live demo, Code, and Case study
+- [x] File Organizer beside it: app icon, the app's demo recording, Download for macOS, and Code
+- [x] The stack of each project as chips, and "More on GitHub" at the top
+- [x] Fits one screen at 1280 × 800, 1366 × 768, 1440 × 900, and 1920 × 1080; stacks on phones
+- [ ] Add more projects later (MyGrocery and the Student Course Planner are drafted in `later`)
+- [ ] Optional: a case-study page on this site for the strongest project
+- [x] Easter egg: opening all five countries in About fills a passport with stamps ([ADR 0017](decisions/0017-passport-easter-egg.md))
 
 ## Phase 5: Skills, Contact, and Footer 🚧
 
@@ -108,6 +110,14 @@ On hold: the Contact screen is blank and the footer is hidden with it. The draft
 ---
 
 ## Future ideas
+
+- **Add projects without editing code.** Today a project is an entry in `projects` in
+  `src/content/work.ts`. Options to explore, from simplest to most automatic:
+  1. One file per project (JSON or MDX in `src/content/projects/`), read at build time.
+  2. Pull projects from GitHub at build time: every public repository with a `portfolio`
+     topic, using its description, homepage, topics (as the stack), and a screenshot path
+     from the README; the site rebuilds on a schedule or when a repository changes.
+  3. A headless CMS with a form, if non-developers should add projects.
 
 - Blog or notes section (MDX)
 - Analytics that respect privacy

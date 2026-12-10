@@ -12,10 +12,13 @@ export default function CountrySelector({
   selected,
   onSelect,
   panelId,
+  visited,
 }: {
   selected: CountryId;
   onSelect: (id: CountryId) => void;
   panelId: string;
+  /** Countries already opened: each gets a small stamp mark (the passport Easter egg). */
+  visited: CountryId[];
 }) {
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
 
@@ -84,6 +87,13 @@ export default function CountrySelector({
             >
               <span className="sm:hidden">{country.shortName}</span>
               <span className="max-sm:hidden">{country.name}</span>
+              {/* A tiny stamp once this country is in the passport. */}
+              {visited.includes(country.id) && (
+                <span
+                  aria-hidden="true"
+                  className="ml-1.5 inline-block size-1.5 rounded-full bg-country-art align-middle ring-2 ring-country-art/25"
+                />
+              )}
             </span>
             <span className="mt-0.5 hidden truncate text-xs text-muted sm:block">
               {country.role}

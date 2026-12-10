@@ -1,112 +1,227 @@
+import Image from "next/image";
+import Emphasis from "@/components/ui/Emphasis";
 import Reveal from "@/components/ui/Reveal";
-import SectionHeader from "@/components/ui/SectionHeader";
+import { GitHubIcon } from "@/components/ui/icons";
 import { projects, type Project } from "@/content/work";
-import { links } from "@/content/site";
 
-/** The Code and Live demo links of a project; missing ones are left out. */
-function ProjectLinks({ project }: { project: Project }) {
-  const items = [
-    { label: "Live demo", href: project.links.demo },
-    { label: "Code", href: project.links.code },
-  ].filter((link): link is { label: string; href: string } => Boolean(link.href));
-  if (items.length === 0) return null;
+/** Labels for each kind of link, in the order the buttons appear. The first present is the main button. */
+const LINKS: { key: keyof Project["links"]; label: string }[] = [
+  { key: "demo", label: "Live demo" },
+  { key: "download", label: "Download for macOS" },
+  { key: "code", label: "Code" },
+  { key: "caseStudy", label: "Case study" },
+];
 
+/** The project's picture: a screenshot (with a dark-theme version when there is one) or an app recording. */
+function ProjectImage({ image }: { image: NonNullable<Project["image"]> }) {
+  // A tall app window is shown from its top; a wide screenshot from its top-left corner.
+  const position =
+    image.height > image.width ? "object-top" : "object-left-top";
+  // SVGs and animated GIFs are served as they are.
+  const unoptimized = image.src.endsWith(".gif") || image.src.endsWith(".svg");
   return (
-    <ul className="flex gap-5 font-mono text-[11px] tracking-[0.12em] uppercase">
-      {items.map((link) => (
-        <li key={link.label}>
-          <a
-            href={link.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="border-b border-ink pb-0.5 transition-colors hover:border-accent hover:text-accent-ink"
-          >
-            {link.label} ↗<span className="sr-only"> for {project.name} (opens in a new tab)</span>
-          </a>
-        </li>
-      ))}
-    </ul>
+    <>
+      <Image
+        src={image.src}
+        alt={image.alt}
+        fill
+        unoptimized={unoptimized}
+        sizes="(min-width: 1024px) 50vw, 100vw"
+        className={`object-cover ${position} ${image.dark ? "dark:hidden" : ""}`}
+      />
+      {image.dark && (
+        <Image
+          src={image.dark}
+          alt={image.alt}
+          fill
+          sizes="(min-width: 1024px) 50vw, 100vw"
+          className={`hidden object-cover ${position} dark:block`}
+        />
+      )}
+    </>
   );
 }
 
-/** Section 03, on one screen: the featured project as a spread on the left, the others as an index on the right. */
-export default function Projects() {
-  const { featured } = projects;
+function ProjectCard({
+  project,
+  featured,
+  className,
+}: {
+  project: Project;
+  featured: boolean;
+  className: string;
+}) {
+  const links = LINKS.filter(({ key }) => project.links[key]);
 
   return (
-    <section id="projects" aria-labelledby="projects-title" className="screen border-t border-ink bg-paper">
-      <div className="mx-auto w-full max-w-7xl px-6 py-12 md:px-12 lg:py-[min(2rem,2.5vh)]">
-        <SectionHeader
-          index="03"
-          label="Projects"
-          titleId="projects-title"
-          title={projects.title}
-          intro={projects.intro}
-          accent="text-ocean"
-        />
+    <article
+      className={`flex flex-col border border-line transition-colors duration-300 hover:border-ink ${className}`}
+    >
+      {project.image && (
+        <div className="relative h-[min(14rem,24vh)] shrink-0 overflow-hidden border-b border-line bg-paper max-lg:h-56">
+          <ProjectImage image={project.image} />
+        </div>
+      )}
 
-        <div className="mt-10 grid border-t border-ink lg:mt-[min(2.5rem,4vh)] lg:grid-cols-12">
-          {/* Featured */}
-          <Reveal className="flex flex-col border-line py-8 max-lg:border-b lg:col-span-7 lg:border-r lg:py-[min(2rem,3.5vh)] lg:pr-10">
-            <p className="font-mono text-[10.5px] tracking-[0.12em] uppercase">
-              <span className="text-accent-ink">3.1</span>
-              <span className="text-muted"> / Featured · {featured.kind}</span>
-            </p>
-            <h3 className="mt-4 font-serif text-[clamp(3rem,min(6vw,8vh),5.5rem)] leading-[0.9] tracking-tight">
-              {featured.name}
+      <div className="flex flex-1 flex-col p-6 lg:p-[min(1.75rem,3vh)]">
+        <div className="flex items-center gap-3">
+          {project.icon && (
+            <Image
+              src={project.icon}
+              alt=""
+              width={40}
+              height={40}
+              className="h-10 w-10 shrink-0"
+            />
+          )}
+          <div className="min-w-0 flex-1">
+            <h3 className="text-[clamp(1.5rem,min(2.2vw,3.8vh),2rem)] leading-tight font-semibold tracking-[-0.035em]">
+              {project.name}
             </h3>
-            <p className="mt-4 max-w-[48ch] text-lg leading-snug tracking-tight">{featured.summary}</p>
-            <ul className="mt-4 space-y-2 text-[15px] text-muted">
-              {featured.highlights.map((highlight) => (
-                <li key={highlight} className="grid grid-cols-[1.25rem_1fr] leading-relaxed">
-                  <span aria-hidden="true" className="mt-[0.7em] h-px w-2.5 bg-ocean" />
-                  {highlight}
-                </li>
-              ))}
-            </ul>
-            <div className="mt-auto flex flex-wrap items-center justify-between gap-4 pt-6">
-              <p className="font-mono text-[10.5px] tracking-[0.08em] text-muted uppercase">
-                <span className="sr-only">Built with: </span>
-                {featured.stack.join(" · ")}
-              </p>
-              <ProjectLinks project={featured} />
-            </div>
-          </Reveal>
+            <p className="font-mono text-[10.5px] tracking-[0.12em] text-muted uppercase">
+              {project.kind}
+            </p>
+          </div>
+          {featured && (
+            <span className="self-start border border-ink px-2 py-0.5 font-mono text-[10px] tracking-[0.12em] uppercase">
+              Featured
+            </span>
+          )}
+        </div>
 
-          {/* The rest */}
-          <ol className="lg:col-span-5 lg:pl-10">
-            {projects.items.map((project, i) => (
-              <Reveal as="li" key={project.id} delay={(i + 1) * 0.06} className="border-line py-5 not-last:border-b lg:py-[min(1.25rem,2.2vh)]">
-                <p className="flex flex-wrap justify-between gap-x-4 font-mono text-[10.5px] tracking-[0.12em] uppercase">
-                  <span>
-                    <span className="text-accent-ink">3.{i + 2}</span>
-                    <span className="text-muted"> / {project.kind}</span>
-                  </span>
-                  {project.team && <span className="text-ocean">{project.team}</span>}
-                </p>
-                <h3 className="mt-1.5 font-serif text-[1.75rem] leading-tight tracking-tight">{project.name}</h3>
-                <p className="mt-1 text-sm leading-snug text-muted">{project.summary}</p>
-                <div className="mt-2 flex flex-wrap items-center justify-between gap-3">
-                  <p className="font-mono text-[10.5px] tracking-[0.08em] text-muted uppercase">
-                    <span className="sr-only">Built with: </span>
-                    {project.stack.join(" · ")}
-                  </p>
-                  <ProjectLinks project={project} />
-                </div>
-              </Reveal>
-            ))}
-            <li className="border-t border-line pt-4 text-sm text-muted">
-              More on{" "}
+        <p className="mt-3 text-[17px] leading-snug font-medium tracking-tight">
+          {project.summary}
+        </p>
+
+        <ul className="mt-2.5 space-y-1 text-[14px] text-muted">
+          {project.highlights.map((highlight) => (
+            <li
+              key={highlight}
+              className="grid grid-cols-[1.25rem_1fr] leading-relaxed"
+            >
+              <span
+                aria-hidden="true"
+                className="mt-[0.75em] h-px w-2.5 bg-stone"
+              />
+              <span>
+                <Emphasis text={highlight} />
+              </span>
+            </li>
+          ))}
+        </ul>
+
+        <ul aria-label="Built with" className="mt-3.5 flex flex-wrap gap-1.5">
+          {project.stack.map((tool) => (
+            <li
+              key={tool}
+              className="border border-line bg-paper px-2 py-0.5 text-xs leading-5"
+            >
+              {tool}
+            </li>
+          ))}
+        </ul>
+
+        <ul className="mt-auto flex flex-wrap items-center gap-2 pt-[min(1.25rem,2.2vh)]">
+          {links.map(({ key, label }, i) => (
+            <li key={key}>
               <a
-                href={links.github}
+                href={project.links[key]}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="border-b border-line text-ink transition-colors hover:border-accent hover:text-accent-ink"
+                className={`inline-flex items-center gap-2 px-3.5 py-2 text-sm font-medium tracking-tight transition-colors duration-300 ${
+                  i === 0
+                    ? "bg-ink text-bg hover:bg-ink/80"
+                    : "border border-line hover:border-ink"
+                }`}
               >
-                GitHub ↗<span className="sr-only"> (opens in a new tab)</span>
+                {key === "code" && <GitHubIcon className="h-4 w-4" />}
+                {label}
+                {key !== "code" && <span aria-hidden="true">↗</span>}
+                <span className="sr-only">
+                  {" "}
+                  for {project.name} (opens in a new tab)
+                </span>
               </a>
             </li>
-          </ol>
+          ))}
+        </ul>
+      </div>
+    </article>
+  );
+}
+
+/**
+ * Section 03, one screen (ADR 0016): the featured project large on the left, the
+ * next one beside it. Each card has a picture, what it does, the results that
+ * matter in bold, the stack, and links. Same Swiss style as About and Experience.
+ */
+export default function Projects() {
+  const { items } = projects;
+
+  return (
+    <section
+      id="projects"
+      aria-labelledby="projects-title"
+      className="screen border-t border-line"
+    >
+      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-6 py-12 md:px-12 lg:py-[min(1.5rem,2.5vh)]">
+        {/* Section label */}
+        <p className="flex justify-between gap-4 font-mono text-[10.5px] tracking-[0.14em] text-muted uppercase">
+          <span>
+            <span className="text-ink">03</span> / Projects
+          </span>
+          <a
+            href={projects.more}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1.5 text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-ink"
+          >
+            <GitHubIcon className="h-3.5 w-3.5" />
+            More on GitHub ↗
+            <span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        </p>
+
+        {/* Title and introduction */}
+        <div className="mt-[min(1.5rem,2.8vh)] grid items-end gap-x-12 gap-y-4 lg:grid-cols-12">
+          <Reveal className="lg:col-span-7">
+            <h2
+              id="projects-title"
+              className="text-[clamp(2.5rem,min(3.8vw,7vh),3.75rem)] leading-[0.95] font-semibold tracking-[-0.045em]"
+            >
+              {projects.title.map((line, i) => (
+                <span
+                  key={line}
+                  className={`block lg:inline ${i === 1 ? "text-muted" : ""}`}
+                >
+                  {line}
+                  {i === 0 && " "}
+                </span>
+              ))}
+            </h2>
+          </Reveal>
+          <Reveal className="lg:col-span-5" delay={0.1}>
+            <p className="max-w-[50ch] text-base leading-relaxed text-muted lg:ml-auto">
+              {projects.intro}
+            </p>
+          </Reveal>
+        </div>
+
+        {/* The projects: the featured one wider. */}
+        <div className="mt-[min(1.5rem,2.5vh)] grid gap-4 lg:grid-cols-12 lg:gap-6">
+          {items.map((project, i) => (
+            <Reveal
+              key={project.id}
+              delay={0.1 + i * 0.08}
+              className={`flex ${i === 0 ? "lg:col-span-7" : "lg:col-span-5"}`}
+            >
+              <ProjectCard
+                project={project}
+                featured={i === 0}
+                className="w-full"
+              />
+            </Reveal>
+          ))}
         </div>
       </div>
     </section>
