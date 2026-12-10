@@ -124,6 +124,12 @@ export default function About() {
             </p>
             <p className="font-mono text-[10.5px] tracking-[0.14em] text-muted uppercase max-sm:hidden">
               {aboutHero.location}
+              <span aria-hidden="true" className="text-stone">
+                {" "}
+                /{" "}
+              </span>
+              <span className="sr-only">, speaks </span>
+              {aboutHero.languages}
             </p>
           </div>
 

@@ -29,7 +29,7 @@ Goal: decide how the site looks and is structured before building sections.
 - [x] Set design tokens: editorial palette and fonts ([ADR 0006](decisions/0006-editorial-design-system.md), revised in [ADR 0009](decisions/0009-warm-monochrome-about-story.md))
 - [x] Add light and dark themes ([ADR 0009](decisions/0009-warm-monochrome-about-story.md))
 
-## Phase 2: About Me 🚧
+## Phase 2: About Me ✅
 
 Current version: V3 portrait-first ([ADR 0012](decisions/0012-about-v3-portrait-first.md)), recruiter-first ([ADR 0013](decisions/0013-about-recruiter-first.md)).
 
@@ -41,9 +41,9 @@ Current version: V3 portrait-first ([ADR 0012](decisions/0012-about-v3-portrait-
 - [x] Light and dark themes, phone layout, keyboard (arrow keys between countries), reduced motion
 - [x] Free smooth scrolling, no snapping ([ADR 0010](decisions/0010-one-screen-sections.md))
 - [x] Clean up: removed the previous About (journey map, airplane, five-part story), its content, CSS, and map packages
-- [ ] Confirm the panel labels and captions per country (`TODO(borhan)` in `src/content/countries.ts`)
-- [ ] Decide whether languages should come back somewhere
-- [ ] Update the availability badge and proof row whenever the résumé changes
+- [x] Panel labels and captions per country confirmed (`src/content/countries.ts`)
+- [x] Languages (Persian · English) next to the location in the top line
+- Ongoing: update the availability badge and proof row whenever the résumé changes
 
 <details>
 <summary>Earlier About versions (history)</summary>
@@ -59,13 +59,15 @@ The code is in git history; uncommitted edits from the last of these are in `git
 
 ## Phase 3: Experience 🚧
 
-On hold until About is done: the screen is blank. The draft below (an earlier style) is parked in
-`src/components/sections/Experience.tsx` with its text in `src/content/work.ts`.
+Redesigned in the About style ([ADR 0015](decisions/0015-experience-company-cards.md)); text in `src/content/work.ts`.
 
-
-- [x] Costco IT: Observability Platform Engineering (Jun – Sep 2026), including the Deli Menu Bot
-- [x] H-E-B Digital: university–industry project
+- [x] One card per role with the company logo (Costco, H-E-B) on a white tile, dates, and location
+- [x] Costco IT: Observability Platform Engineering (Jun – Sep 2026), with the Deli Menu Bot as the headline result
+- [x] H-E-B Digital: university–industry project (Aug 2025 – May 2026)
+- [x] Headline result set apart, two supporting points, and the tools as tags
+- [x] Easy to skim: key phrases in bold, the length of each role, and a Full résumé link
 - [x] Toolkit grouped by area, from the résumé
+- [x] Fits one screen at 1440 × 900, 1366 × 768, and 1280 × 800; stacks on phones
 - [ ] Describe each role by outcomes and impact, not task lists (add numbers where you can)
 
 ## Phase 4: Projects 🚧

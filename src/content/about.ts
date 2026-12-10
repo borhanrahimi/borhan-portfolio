@@ -7,6 +7,7 @@ export const aboutHero = {
   /** What I do, next to the badge. */
   focus: "Software engineer · Observability & full-stack",
   location: "San Antonio, TX",
+  languages: "Persian · English",
   /** The name, on two lines; the second takes the selected country's color. */
   name: ["Borhan", "Rahimi."],
   tagline: ["Software engineer.", "Shaped by the world."],

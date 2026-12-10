@@ -41,80 +41,90 @@ export const countries: Country[] = [
     name: "Kuwait",
     shortName: "Kuwait",
     role: "Birthplace",
-    theme: "Desert beginnings", // TODO(borhan): confirm
-    caption: "Where my story began", // TODO(borhan): confirm
+    theme: "Desert beginnings",
+    caption: "Where my story began",
     code: "KW",
     colorName: "Desert Gold",
     art: "#C2A477",
     inkLight: "#8A6A35", // #C2A477 is 2.4:1 on white, too light for text
     dark: "#C2A477",
-    artwork: "Desert dunes under a low sun, with the spheres of Kuwait's towers rising above them.",
+    artwork:
+      "Desert dunes under a low sun, with the spheres of Kuwait's towers rising above them.",
     years: "Born here",
-    description: "Where my story began. My first years moved between Kuwait, Dubai, and Iran.",
+    description:
+      "Where my story began. My first years moved between Kuwait, Dubai, and Iran.",
   },
   {
     id: "iran",
     name: "Iran",
     shortName: "Iran",
     role: "Heritage",
-    theme: "Persian heritage", // TODO(borhan): confirm
-    caption: "My Persian roots", // TODO(borhan): confirm
+    theme: "Persian heritage",
+    caption: "My Persian roots",
     code: "IR",
     colorName: "Persian Blue",
     art: "#1C39BB",
     inkLight: "#1C39BB",
     dark: "#8EA2F2",
-    artwork: "A pointed Persian arch filled with an eight-point star tile pattern.",
+    artwork:
+      "A pointed Persian arch filled with an eight-point star tile pattern.",
     years: "2008 – 2018",
-    description: "Ten years that rooted me in Persian culture, language, and heritage.",
+    description:
+      "Ten years that rooted me in Persian culture, language, and heritage.",
   },
   {
     id: "uae",
     name: "UAE",
     shortName: "UAE",
     role: "Childhood",
-    theme: "Gulf crossroads", // TODO(borhan): confirm
-    caption: "Dubai, twice", // TODO(borhan): confirm
+    theme: "Gulf crossroads",
+    caption: "Dubai, twice",
     code: "AE",
     colorName: "Emerald Green",
     art: "#007A3D",
     inkLight: "#007A3D",
     dark: "#2FB872",
-    artwork: "The Dubai skyline as a row of towers, led by one tall stepped spire.",
+    artwork:
+      "The Dubai skyline as a row of towers, led by one tall stepped spire.",
     years: "2007 · 2018 – 2020",
-    description: "Dubai twice: as a kid in 2007, and again before my move to the US.",
+    description:
+      "Dubai twice: as a kid in 2007, and again before my move to the US.",
   },
   {
     id: "china",
     name: "China",
     shortName: "China",
     role: "Childhood",
-    theme: "A new language", // TODO(borhan): confirm
-    caption: "My first lesson in adapting", // TODO(borhan): confirm
+    theme: "A new language",
+    caption: "My first lesson in adapting",
     code: "CN",
     colorName: "Chinese Red",
     art: "#DE2910",
     inkLight: "#C8240E",
     dark: "#FF6B57",
-    artwork: "A pagoda with curved, layered roofs in front of a round moon gate and a lattice pattern.",
+    artwork:
+      "A pagoda with curved, layered roofs in front of a round moon gate and a lattice pattern.",
     years: "Around age 5",
-    description: "A new country, a new language, and my first lesson in adapting fast.",
+    description:
+      "A new country, a new language, and my first lesson in adapting fast.",
   },
   {
     id: "us",
     name: "United States",
     shortName: "USA",
     role: "Education & career",
-    theme: "Building software", // TODO(borhan): confirm
-    caption: "Where I build today", // TODO(borhan): confirm
+    theme: "Building software",
+    caption: "Where I build today",
     code: "US",
     colorName: "American Navy",
     art: "#002868",
     inkLight: "#002868",
     dark: "#8FA9E0", // #002868 is 1.4:1 on the dark background
-    artwork: "A modern facade grid with the slender tower of San Antonio's skyline in front.",
+    artwork:
+      "A modern facade grid with the slender tower of San Antonio's skyline in front.",
     years: "2020 – today",
-    description: "Where I earned my computer science degree and started building software for real users.",
+    description:
+      "Where I earned my computer science degree and started building software for real users.",
   },
 ];
 
