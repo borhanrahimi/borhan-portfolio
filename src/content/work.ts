@@ -273,6 +273,38 @@ export const projects: {
   ],
 };
 
+// ------------------------------------------ 02 Experience · Easter egg
+
+/**
+ * The back of the Costco card (ADR 0022): my employee badge, laid out like the
+ * real one. I've worked in a Costco warehouse since 2021; the Costco IT
+ * internship came in summer 2026.
+ */
+export const costcoBadge = {
+  hint: "Flip my badge",
+  first: "Borhan",
+  last: "Rahimi",
+  since: "2021",
+  /** An illustrated portrait of me, on the blue of the real badge photo. */
+  photo: { src: "/badge-portrait.jpg", alt: "Illustrated portrait of Borhan" },
+  /** Where the real badge prints its card numbers, mine tells the story instead. */
+  story: "Warehouse since 2021 · Costco IT 2026",
+  access: "Access granted",
+  back: "Flip back",
+};
+
+// ---------------------------------------------- 03 Projects · Easter eggs
+
+/** Small surprises on the project cards (ADR 0021). */
+export const projectEggs = {
+  /** The bookmark ribbon on Linkwell's screenshot. */
+  save: "Save this site",
+  saved: "Saved. Linkwell will bring it back in 2 months.",
+  /** File Organizer's icon tidies its own stack. */
+  organize: "Organize",
+  organized: "Sorted by name",
+};
+
 // -------------------------------------------------------------- 04 Contact
 
 export const contact = {

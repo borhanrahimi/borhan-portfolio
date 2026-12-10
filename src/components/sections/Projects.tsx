@@ -1,8 +1,12 @@
+"use client";
+
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
+import { useState } from "react";
 import Emphasis from "@/components/ui/Emphasis";
 import Reveal from "@/components/ui/Reveal";
 import { GitHubIcon } from "@/components/ui/icons";
-import { projects, type Project } from "@/content/work";
+import { projectEggs, projects, type Project } from "@/content/work";
 
 /** Labels for each kind of link, in the order the buttons appear. The first present is the main button. */
 const LINKS: { key: keyof Project["links"]; label: string }[] = [
@@ -42,6 +46,52 @@ function ProjectImage({ image }: { image: NonNullable<Project["image"]> }) {
   );
 }
 
+/**
+ * Easter egg (ADR 0021): a bookmark ribbon on Linkwell's screenshot. Saving
+ * this site drops the ribbon and says when Linkwell would bring it back.
+ */
+function SaveRibbon() {
+  const [saved, setSaved] = useState(false);
+  return (
+    <div className="absolute top-0 right-4 flex items-start gap-2">
+      <AnimatePresence>
+        {saved && (
+          <motion.p
+            role="status"
+            initial={{ opacity: 0, x: 8 }}
+            animate={{ opacity: 1, x: 0 }}
+            exit={{ opacity: 0, x: 8 }}
+            className="mt-2 border border-line bg-bg px-2 py-1 font-mono text-[10px] tracking-[0.08em] text-ink uppercase shadow-sm"
+          >
+            {projectEggs.saved}
+          </motion.p>
+        )}
+      </AnimatePresence>
+      <button
+        type="button"
+        onClick={() => setSaved(!saved)}
+        aria-pressed={saved}
+        aria-label={projectEggs.save}
+        title={projectEggs.save}
+        className="group"
+      >
+        <motion.svg
+          viewBox="0 0 20 32"
+          aria-hidden="true"
+          animate={{ height: saved ? 44 : 30 }}
+          transition={{ type: "spring", stiffness: 380, damping: 16 }}
+          preserveAspectRatio="none"
+          className={`w-5 drop-shadow-sm transition-colors ${
+            saved ? "text-[#2563eb]" : "text-ink/70 group-hover:text-ink"
+          }`}
+        >
+          <path d="M0 0h20v32l-10-7-10 7z" fill="currentColor" />
+        </motion.svg>
+      </button>
+    </div>
+  );
+}
+
 function ProjectCard({
   project,
   featured,
@@ -52,6 +102,21 @@ function ProjectCard({
   className: string;
 }) {
   const links = LINKS.filter(({ key }) => project.links[key]);
+  const reduceMotion = useReducedMotion();
+  // File Organizer's Easter egg: shake the stack up, then sort it by name.
+  const [sorted, setSorted] = useState(false);
+  const [messy, setMessy] = useState(false);
+  const stack = sorted
+    ? [...project.stack].sort((a, b) => a.localeCompare(b))
+    : project.stack;
+  const organize = () => {
+    if (sorted || reduceMotion) return setSorted(!sorted);
+    setMessy(true);
+    setTimeout(() => {
+      setMessy(false);
+      setSorted(true);
+    }, 380);
+  };
 
   return (
     <article
@@ -60,20 +125,59 @@ function ProjectCard({
       {project.image && (
         <div className="relative h-[min(14rem,24vh)] shrink-0 overflow-hidden border-b border-line bg-paper max-lg:h-56">
           <ProjectImage image={project.image} />
+          {project.id === "linkwell" && <SaveRibbon />}
         </div>
       )}
 
       <div className="flex flex-1 flex-col p-6 lg:p-[min(1.75rem,3vh)]">
         <div className="flex items-center gap-3">
-          {project.icon && (
-            <Image
-              src={project.icon}
-              alt=""
-              width={40}
-              height={40}
-              className="h-10 w-10 shrink-0"
-            />
-          )}
+          {project.icon &&
+            (project.id === "file-organizer" ? (
+              // Easter egg (ADR 0021): the app tidies its own stack.
+              <button
+                type="button"
+                onClick={organize}
+                aria-pressed={sorted}
+                aria-label={
+                  sorted
+                    ? `${project.name} stack: ${projectEggs.organized}`
+                    : `${projectEggs.organize} the ${project.name} stack`
+                }
+                title={projectEggs.organize}
+                className="relative shrink-0 transition-transform duration-300 hover:-rotate-6 active:scale-90"
+              >
+                <Image
+                  src={project.icon}
+                  alt=""
+                  width={40}
+                  height={40}
+                  className="h-10 w-10"
+                />
+                {/* Done: a small check on the icon, so nothing moves. */}
+                <AnimatePresence>
+                  {sorted && !messy && (
+                    <motion.span
+                      aria-hidden="true"
+                      title={projectEggs.organized}
+                      initial={{ scale: 0 }}
+                      animate={{ scale: 1 }}
+                      exit={{ scale: 0 }}
+                      className="absolute -right-1 -bottom-1 grid size-4 place-items-center rounded-full bg-emerald-500 text-[10px] leading-none font-bold text-white ring-2 ring-bg"
+                    >
+                      ✓
+                    </motion.span>
+                  )}
+                </AnimatePresence>
+              </button>
+            ) : (
+              <Image
+                src={project.icon}
+                alt=""
+                width={40}
+                height={40}
+                className="h-10 w-10 shrink-0"
+              />
+            ))}
           <div className="min-w-0 flex-1">
             <h3 className="text-[clamp(1.5rem,min(2.2vw,3.8vh),2rem)] leading-tight font-semibold tracking-[-0.035em]">
               {project.name}
@@ -111,13 +215,20 @@ function ProjectCard({
         </ul>
 
         <ul aria-label="Built with" className="mt-3.5 flex flex-wrap gap-1.5">
-          {project.stack.map((tool) => (
-            <li
+          {stack.map((tool, i) => (
+            <motion.li
               key={tool}
+              layout={!reduceMotion}
+              animate={
+                messy
+                  ? { rotate: ((i * 37) % 17) - 8, y: ((i * 23) % 9) - 4 }
+                  : { rotate: 0, y: 0 }
+              }
+              transition={{ type: "spring", stiffness: 300, damping: 22 }}
               className="border border-line bg-paper px-2 py-0.5 text-xs leading-5"
             >
               {tool}
-            </li>
+            </motion.li>
           ))}
         </ul>
 

@@ -45,7 +45,8 @@ components/
       Passport.tsx           # Easter egg: the stamped passport dialog (ADR 0017)
   sections/
     Experience.tsx           # section 02: role cards with company logos, education, skills (ADR 0015)
-    Projects.tsx             # section 03: project cards with pictures and links (ADR 0016)
+    CostcoBadge.tsx          # Easter egg: the Costco card flips to my employee badge (ADR 0022)
+    Projects.tsx             # section 03: project cards with pictures and links (ADR 0016); ribbon and sort Easter eggs (ADR 0021)
     Contact.tsx              # section 04: boarding pass, local time, links, footer (ADR 0020)
   ui/
     icons.tsx                # link icons (GitHub, LinkedIn, mail, résumé) and skill-area icons

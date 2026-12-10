@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Emphasis from "@/components/ui/Emphasis";
 import Reveal from "@/components/ui/Reveal";
+import { BadgeCard, BadgeTrigger } from "./CostcoBadge";
 import {
   CodeIcon,
   DatabaseIcon,
@@ -107,25 +108,27 @@ export default function Experience() {
         <ol className="mt-[min(1.5rem,2.5vh)] grid gap-4 md:grid-cols-2 lg:gap-6">
           {roles.map((role, i) => {
             const [headline, ...rest] = role.highlights;
-            return (
-              <Reveal
-                as="li"
-                key={role.id}
-                delay={0.1 + i * 0.08}
-                className="flex flex-col border border-line p-6 transition-colors duration-300 hover:border-ink lg:p-[min(2rem,3.5vh)]"
-              >
+            // Easter egg (ADR 0022): the Costco card flips over to my employee badge.
+            const badge = role.id === "costco";
+            const card =
+              "border border-line p-6 transition-colors duration-300 hover:border-ink lg:p-[min(2rem,3.5vh)]";
+            const logo = (
+              <div className="flex h-12 w-28 shrink-0 items-center justify-center border border-line bg-white px-3">
+                <Image
+                  src={role.logo.src}
+                  alt=""
+                  width={role.logo.width}
+                  height={role.logo.height}
+                  unoptimized
+                  className="h-7 w-auto"
+                />
+              </div>
+            );
+            const front = (
+              <>
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   {/* Logos keep their own colors, so they sit on white in both themes. */}
-                  <div className="flex h-12 w-28 shrink-0 items-center justify-center border border-line bg-white px-3">
-                    <Image
-                      src={role.logo.src}
-                      alt=""
-                      width={role.logo.width}
-                      height={role.logo.height}
-                      unoptimized
-                      className="h-7 w-auto"
-                    />
-                  </div>
+                  {badge ? <BadgeTrigger>{logo}</BadgeTrigger> : logo}
                   <p className="font-mono sm:text-right text-[10.5px] leading-relaxed tracking-[0.12em] uppercase">
                     <span className="block whitespace-nowrap text-ink">
                       {role.period} · {role.duration}
@@ -166,6 +169,20 @@ export default function Experience() {
                     </li>
                   ))}
                 </ul>
+              </>
+            );
+            return (
+              <Reveal
+                as="li"
+                key={role.id}
+                delay={0.1 + i * 0.08}
+                className={`flex flex-col ${badge ? "" : card}`}
+              >
+                {badge ? (
+                  <BadgeCard front={front} faceClassName={card} />
+                ) : (
+                  front
+                )}
               </Reveal>
             );
           })}

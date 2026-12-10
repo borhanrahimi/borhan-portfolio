@@ -69,6 +69,7 @@ Redesigned in the About style ([ADR 0015](decisions/0015-experience-company-card
 - [x] Education under the introduction, with the UT San Antonio shield
 - [x] Skills as their own block: heading, an icon per area, and each skill as a chip (cards no longer repeat tool tags)
 - [x] Fits one screen at 1440 × 900, 1366 × 768, and 1280 × 800; stacks on phones
+- [x] Easter egg: the Costco logo flips the card to my employee badge (my badge photo, Employee Since 2021) ([ADR 0022](decisions/0022-costco-badge-flip.md))
 - Later: add a measurable result to the H-E-B card when there is one
 
 ## Phase 4: Projects 🚧
@@ -81,6 +82,7 @@ Built in the same style ([ADR 0016](decisions/0016-projects-showcase.md)); text 
 - [x] Fits one screen at 1280 × 800, 1366 × 768, 1440 × 900, and 1920 × 1080; stacks on phones
 - [ ] Add more projects later (MyGrocery and the Student Course Planner are drafted in `later`)
 - [ ] Optional: a case-study page on this site for the strongest project
+- [x] Easter eggs in Projects: Linkwell's bookmark ribbon saves the site, File Organizer's icon sorts its own stack ([ADR 0021](decisions/0021-project-easter-eggs.md))
 - [x] Easter egg: opening all five countries in About fills a passport with stamps ([ADR 0017](decisions/0017-passport-easter-egg.md))
 - [x] Easter eggs: a plane flies between countries, and a hello waits in the browser console ([ADR 0018](decisions/0018-flight-and-console-easter-eggs.md))
 - [x] Easter egg: scrolling is a flight down the right edge that lands in San Antonio; click a stop to fly to a section, or drag the plane ([ADR 0019](decisions/0019-scroll-flight-path.md))
