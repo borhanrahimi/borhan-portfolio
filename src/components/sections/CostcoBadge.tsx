@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import Image from "next/image";
 import {
   createContext,
@@ -10,6 +10,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { ResumeIcon } from "@/components/ui/icons";
 import { costcoBadge } from "@/content/work";
 
 /**
@@ -109,8 +110,12 @@ export function BadgeTrigger({ children }: { children: ReactNode }) {
  * The card is white in both themes, like the logo tiles.
  */
 function Badge({ onBack }: { onBack: () => void }) {
+  const [printing, setPrinting] = useState(false);
   return (
-    <div className="flex flex-1 flex-col items-center justify-center gap-[min(1rem,1.8vh)]">
+    <div className="relative flex flex-1 flex-col items-center justify-center gap-[min(1rem,1.8vh)]">
+      <AnimatePresence>
+        {printing && <Receipt onClose={() => setPrinting(false)} />}
+      </AnimatePresence>
       <div className="relative aspect-[1.586] w-full max-w-[22rem] sm:h-[min(13.5rem,28vh)] sm:w-auto sm:max-w-full rounded-[10px] border border-black/15 bg-white px-[4%] pt-[6.5%] pb-[3%] text-black shadow-[0_18px_40px_-18px_rgb(0_0_0/0.45)]">
         {/* The lanyard slot */}
         <span
@@ -164,8 +169,8 @@ function Badge({ onBack }: { onBack: () => void }) {
         </div>
       </div>
 
-      <div className="flex w-full items-center justify-between gap-4">
-        <span className="flex items-center gap-1.5 font-mono text-[10.5px] tracking-[0.12em] text-emerald-600 uppercase dark:text-emerald-400">
+      <div className="flex w-full flex-wrap items-center gap-2">
+        <span className="mr-2 flex items-center gap-1.5 font-mono text-[10.5px] tracking-[0.12em] text-emerald-600 uppercase dark:text-emerald-400">
           <span
             aria-hidden="true"
             className="size-1.5 rounded-full bg-emerald-500"
@@ -174,8 +179,20 @@ function Badge({ onBack }: { onBack: () => void }) {
         </span>
         <button
           type="button"
+          onClick={() => setPrinting(true)}
+          aria-expanded={printing}
+          className="ml-auto inline-flex items-center gap-1.5 border border-line px-3 py-1.5 text-sm font-medium tracking-tight transition-colors hover:border-ink"
+        >
+          <ResumeIcon className="h-4 w-4" />
+          {costcoBadge.receipt.button}
+        </button>
+        <button
+          type="button"
           data-flip
-          onClick={onBack}
+          onClick={() => {
+            setPrinting(false);
+            onBack();
+          }}
           className="inline-flex items-center gap-1.5 border border-line px-3 py-1.5 text-sm font-medium tracking-tight transition-colors hover:border-ink"
         >
           <span aria-hidden="true">↻</span>
@@ -183,5 +200,82 @@ function Badge({ onBack }: { onBack: () => void }) {
         </button>
       </div>
     </div>
+  );
+}
+
+/**
+ * The receipt: my path through the warehouse, printed like a Costco receipt.
+ * It feeds out over the card; "Tear off" (or Escape) puts it away.
+ */
+function Receipt({ onClose }: { onClose: () => void }) {
+  const { receipt } = costcoBadge;
+  const reduceMotion = useReducedMotion();
+  const tear = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    tear.current?.focus();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
+  const row = "flex justify-between gap-4";
+  return (
+    <motion.div
+      role="region"
+      aria-label="Receipt"
+      initial={reduceMotion ? false : { clipPath: "inset(0 0 100% 0)" }}
+      animate={{ clipPath: "inset(0 0 0% 0)" }}
+      exit={
+        reduceMotion
+          ? undefined
+          : { opacity: 0, y: 12, transition: { duration: 0.25 } }
+      }
+      transition={{ duration: reduceMotion ? 0 : 1.1, ease: "linear" }}
+      className="absolute top-0 left-1/2 z-20 w-[min(19rem,100%)] -translate-x-1/2 bg-[#fbfaf6] px-5 pt-5 pb-7 font-mono text-[11px] leading-[1.55] text-black uppercase shadow-[0_20px_40px_-15px_rgb(0_0_0/0.5)] [mask-image:linear-gradient(black,black),conic-gradient(from_-45deg_at_bottom,transparent_90deg,black_0)] [mask-position:0_0,bottom] [mask-repeat:no-repeat,repeat-x] [mask-size:100%_calc(100%-6px),12px_6px]"
+    >
+      <p className="text-center text-[13px] font-bold tracking-[0.08em]">
+        {receipt.store}
+      </p>
+      <p className="text-center">{receipt.warehouse}</p>
+      <p className="mt-1 text-center text-black/60">{receipt.member}</p>
+
+      <p aria-hidden="true" className="my-2 overflow-hidden whitespace-nowrap">
+        {"-".repeat(60)}
+      </p>
+      <ol>
+        {receipt.lines.map((line, i) => (
+          <li key={line.item} className={row}>
+            <span>
+              {String(i + 1).padStart(2, "0")} {line.item}
+            </span>
+            <span className="text-right">{line.note || "✓"}</span>
+          </li>
+        ))}
+      </ol>
+      <p className="mt-1.5 text-black/60">Add-on</p>
+      <p className={row}>
+        <span>+ {receipt.addOn.item}</span>
+        <span className="text-right">{receipt.addOn.note}</span>
+      </p>
+      <p aria-hidden="true" className="my-2 overflow-hidden whitespace-nowrap">
+        {"=".repeat(60)}
+      </p>
+      <p className={`${row} font-bold`}>
+        <span>Total</span>
+        <span>{receipt.total}</span>
+      </p>
+      <p className="mt-3 text-center">{receipt.thanks}</p>
+      <button
+        ref={tear}
+        type="button"
+        onClick={onClose}
+        className="mx-auto mt-3 block border border-dashed border-black/40 px-2.5 py-1 text-[10px] tracking-[0.12em] transition-colors hover:border-black"
+      >
+        ✂ {receipt.close}
+      </button>
+    </motion.div>
   );
 }

@@ -291,6 +291,24 @@ export const costcoBadge = {
   story: "Warehouse since 2021 · Costco IT 2026",
   access: "Access granted",
   back: "Flip back",
+  /** The receipt printed from the badge: my path through the warehouse. */
+  receipt: {
+    button: "Print receipt",
+    store: "Costco Wholesale",
+    // TODO(borhan): confirm the warehouse name and number.
+    warehouse: "Sonterra #693 · San Antonio, TX",
+    member: "Borhan Rahimi · Employee since 2021",
+    lines: [
+      { item: "Food court", note: "$1.50 hot dog era" },
+      { item: "Deli", note: "" },
+      { item: "Front end", note: "Cashier assistant" },
+      { item: "Cashier", note: "Now" },
+    ],
+    addOn: { item: "Costco IT", note: "Intern, summer 2026" },
+    total: "Departments: 4 · Since 2021",
+    thanks: "Thank you! Please come again.",
+    close: "Tear off",
+  },
 };
 
 // ---------------------------------------------- 03 Projects · Easter eggs

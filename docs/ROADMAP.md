@@ -69,7 +69,7 @@ Redesigned in the About style ([ADR 0015](decisions/0015-experience-company-card
 - [x] Education under the introduction, with the UT San Antonio shield
 - [x] Skills as their own block: heading, an icon per area, and each skill as a chip (cards no longer repeat tool tags)
 - [x] Fits one screen at 1440 × 900, 1366 × 768, and 1280 × 800; stacks on phones
-- [x] Easter egg: the Costco logo flips the card to my employee badge (my badge photo, Employee Since 2021) ([ADR 0022](decisions/0022-costco-badge-flip.md))
+- [x] Easter egg: the Costco logo flips the card to my employee badge (Employee Since 2021), which prints a receipt of my path through the warehouse ([ADR 0022](decisions/0022-costco-badge-flip.md))
 - Later: add a measurable result to the H-E-B card when there is one
 
 ## Phase 4: Projects 🚧

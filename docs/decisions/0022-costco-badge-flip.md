@@ -22,12 +22,23 @@ doesn't say.
 - **No card numbers or barcode.** Where the real badge prints its access-card numbers, this
   one says "Warehouse since 2021 · Costco IT 2026". The real badge reads 2022; Borhan has
   been an employee since 2021, so the site says 2021.
-- Only Costco flips; H-E-B stays as it is.
+- **Print receipt.** A button on the badge side prints a Costco-style receipt that feeds
+  down over the card: "Costco Wholesale · Sonterra #693 · San Antonio, TX", then Borhan's
+  path through the warehouse as line items (Food court, "$1.50 hot dog era" · Deli ·
+  Front end, cashier assistant · Cashier, now), Costco IT (intern, summer 2026) as an
+  add-on, "Total: Departments: 4 · Since 2021", and "Thank you! Please come again."
+  **Tear off** (or Escape) puts it away; focus moves to it when it prints. With reduced
+  motion it appears without printing.
+- Only Costco flips; H-E-B stays as it is (Borhan chose no Easter egg there).
 - Both sides share one grid cell, so the card keeps its height and the section still fits
   one screen. The hidden side is `inert`, and keyboard focus moves to the side showing.
   With reduced motion the card switches sides without turning.
 
 ## Consequences
+
+- The warehouse name and number are as Borhan said them (`TODO(borhan)` to confirm in
+  `costcoBadge.receipt.warehouse`).
+- The Costco card sits above the Skills block (`z-10`), so the receipt can hang over it.
 
 - Code: `src/components/sections/CostcoBadge.tsx` (`BadgeCard`, `BadgeTrigger`), used from
   `Experience.tsx`; text in `costcoBadge` in `src/content/work.ts`.

@@ -176,7 +176,7 @@ export default function Experience() {
                 as="li"
                 key={role.id}
                 delay={0.1 + i * 0.08}
-                className={`flex flex-col ${badge ? "" : card}`}
+                className={`flex flex-col ${badge ? "relative z-10" : card}`}
               >
                 {badge ? (
                   <BadgeCard front={front} faceClassName={card} />
