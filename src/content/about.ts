@@ -51,7 +51,7 @@ export const aboutHero = {
   ] as ProofItem[],
   /** Leave src empty to show a "Your photo here" placeholder instead. */
   portrait: {
-    src: "/Profile.png",
+    src: "/portrait.jpg",
     alt: "Portrait of Borhan Rahimi",
     caption: "A portrait of me. A reflection of my heritage.",
   },

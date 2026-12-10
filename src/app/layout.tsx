@@ -40,9 +40,9 @@ export const metadata: Metadata = {
     type: "profile",
     images: [
       {
-        url: "/Profile.png",
-        width: 1024,
-        height: 1024,
+        url: "/og-portrait.jpg",
+        width: 1200,
+        height: 630,
         alt: "Portrait of Borhan Rahimi",
       },
     ],
