@@ -82,6 +82,8 @@ Built in the same style ([ADR 0016](decisions/0016-projects-showcase.md)); text 
 - [ ] Add more projects later (MyGrocery and the Student Course Planner are drafted in `later`)
 - [ ] Optional: a case-study page on this site for the strongest project
 - [x] Easter egg: opening all five countries in About fills a passport with stamps ([ADR 0017](decisions/0017-passport-easter-egg.md))
+- [x] Easter eggs: a plane flies between countries, and a hello waits in the browser console ([ADR 0018](decisions/0018-flight-and-console-easter-eggs.md))
+- [x] Easter egg: scrolling is a flight down the right edge that lands in San Antonio with the local time ([ADR 0019](decisions/0019-scroll-flight-path.md))
 
 ## Phase 5: Skills, Contact, and Footer 🚧
 

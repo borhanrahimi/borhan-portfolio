@@ -36,11 +36,13 @@ See [ADR 0003](decisions/0003-content-as-typed-data.md).
 components/
   Nav.tsx                    # recruiter-first navigation and phone menu (ADR 0014)
   ThemeToggle.tsx            # light / dark switch
+  FlightPath.tsx             # Easter egg: the scroll flight path and landing card (ADR 0019)
+  ConsoleHello.tsx           # Easter egg: a greeting in the browser console (ADR 0018)
   about/
     About.tsx                # section 01, one screen (ADR 0012, ADR 0013)
     culture/
       Artwork.tsx            # one SVG illustration per country, drawn in theme colors
-      CountrySelector.tsx    # the five countries as accessible tabs, with visited stamps
+      CountrySelector.tsx    # the five countries as accessible tabs, with visited stamps and flights (ADR 0018)
       Passport.tsx           # Easter egg: the stamped passport dialog (ADR 0017)
   sections/
     EmptyScreen.tsx          # blank screen holding a section's place and #anchor
