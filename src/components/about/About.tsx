@@ -113,8 +113,8 @@ export default function About() {
             <p className="flex flex-wrap items-center gap-x-4 gap-y-2">
               <span className="inline-flex items-center gap-2 border border-line px-2.5 py-1 text-[13px] font-medium tracking-tight">
                 <span aria-hidden="true" className="relative flex h-2 w-2">
-                  <span className="absolute inset-0 animate-ping bg-country-art opacity-60 motion-reduce:animate-none" />
-                  <span className="relative h-2 w-2 bg-country-art" />
+                  <span className="absolute inset-0 animate-ping rounded-full bg-emerald-500 opacity-60 motion-reduce:animate-none" />
+                  <span className="relative h-2 w-2 rounded-full bg-emerald-500" />
                 </span>
                 {aboutHero.availability}
               </span>

@@ -28,21 +28,10 @@
 }
 
 :root {
-  /* Height of the sticky navigation. Nav.tsx keeps this exact at runtime;
-     these are the fallbacks before JavaScript loads. */
-  --nav-h: 6.125rem;
-}
-
-@media (min-width: 48rem) {
-  :root {
-    --nav-h: 5.5rem;
-  }
-}
-
-@media (min-width: 64rem) {
-  :root {
-    --nav-h: 3.5rem;
-  }
+  /* Height of the sticky navigation: one 4rem row plus its 1px rule, at every
+     size. Nav.tsx keeps this exact at runtime; this is the fallback before
+     JavaScript loads. */
+  --nav-h: calc(4rem + 1px);
 }
 
 html {

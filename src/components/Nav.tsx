@@ -1,8 +1,15 @@
 "use client";
 
-import { MotionConfig, motion } from "framer-motion";
-import { useEffect, useRef, useState } from "react";
+import { AnimatePresence, MotionConfig, motion } from "framer-motion";
+import { useCallback, useEffect, useRef, useState } from "react";
 import ThemeToggle from "@/components/ThemeToggle";
+import {
+  GitHubIcon,
+  LinkedInIcon,
+  MailIcon,
+  ResumeIcon,
+} from "@/components/ui/icons";
+import { aboutHero } from "@/content/about";
 import { links } from "@/content/site";
 
 const SECTIONS = [
@@ -11,6 +18,9 @@ const SECTIONS = [
   { id: "projects", label: "Projects" },
   { id: "contact", label: "Contact" },
 ];
+
+/** "Get in touch" opens an email, since the Contact screen is still empty. */
+const CONTACT_HREF = `mailto:${links.email}`;
 
 /** Tracks which section is crossing the middle of the screen. */
 function useActiveSection() {
@@ -42,7 +52,10 @@ function useNavHeight() {
     const header = ref.current;
     if (!header) return;
     const observer = new ResizeObserver(([entry]) => {
-      document.documentElement.style.setProperty("--nav-h", `${entry.borderBoxSize[0].blockSize}px`);
+      document.documentElement.style.setProperty(
+        "--nav-h",
+        `${entry.borderBoxSize[0].blockSize}px`,
+      );
     });
     observer.observe(header);
     return () => observer.disconnect();
@@ -50,24 +63,173 @@ function useNavHeight() {
   return ref;
 }
 
-/** Minimal navigation (ADR 0011): wordmark, sections with a sliding underline, theme, and résumé. */
+/** True once the page has scrolled, so the bar can show its bottom rule only then. */
+function useScrolled() {
+  const [scrolled, setScrolled] = useState(false);
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 8);
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+  return scrolled;
+}
+
+/** Availability, as a green dot next to the name. */
+function AvailableDot() {
+  return (
+    <span className="relative flex h-2 w-2" title={aboutHero.availability}>
+      <span
+        aria-hidden="true"
+        className="absolute inset-0 animate-ping rounded-full bg-emerald-500 opacity-60 motion-reduce:animate-none"
+      />
+      <span
+        aria-hidden="true"
+        className="relative h-2 w-2 rounded-full bg-emerald-500"
+      />
+      <span className="sr-only">{aboutHero.availability}</span>
+    </span>
+  );
+}
+
+/** The full-screen menu on phones and small tablets. */
+function MobileMenu({
+  active,
+  onClose,
+}: {
+  active: string;
+  onClose: () => void;
+}) {
+  const panel = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    // Keep the page behind the menu still, move focus into the menu, and close on Escape.
+    const root = document.documentElement;
+    const previous = root.style.overflow;
+    root.style.overflow = "hidden";
+    panel.current?.querySelector<HTMLElement>("a")?.focus();
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      root.style.overflow = previous;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [onClose]);
+
+  const profiles = [
+    { label: "Résumé", href: links.resume, Icon: ResumeIcon },
+    { label: "GitHub", href: links.github, Icon: GitHubIcon },
+    { label: "LinkedIn", href: links.linkedin, Icon: LinkedInIcon },
+  ];
+
+  return (
+    <motion.div
+      ref={panel}
+      id="mobile-menu"
+      className="fixed inset-x-0 top-[var(--nav-h)] bottom-0 z-40 flex flex-col overflow-y-auto bg-bg px-6 pt-6 pb-10 lg:hidden"
+      initial={{ opacity: 0, y: -8 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, y: -8 }}
+      transition={{ duration: 0.25, ease: [0.2, 0.7, 0.1, 1] }}
+    >
+      <nav aria-label="Sections">
+        <ol className="border-t border-line">
+          {SECTIONS.map((section, i) => (
+            <li key={section.id} className="border-b border-line">
+              <a
+                href={`#${section.id}`}
+                onClick={onClose}
+                aria-current={active === section.id ? "location" : undefined}
+                className="flex items-baseline gap-4 py-4 text-3xl font-semibold tracking-[-0.03em]"
+              >
+                <span className="font-mono text-[11px] font-normal tracking-[0.12em] text-muted">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <span
+                  className={active === section.id ? "text-ink" : "text-muted"}
+                >
+                  {section.label}
+                </span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
+
+      <a
+        href={CONTACT_HREF}
+        onClick={onClose}
+        className="mt-8 flex items-center justify-center gap-2.5 bg-ink px-4 py-3.5 text-[15px] font-medium tracking-tight text-bg"
+      >
+        <MailIcon className="h-4 w-4" />
+        Get in touch
+      </a>
+      <ul className="mt-2 grid grid-cols-3 gap-2">
+        {profiles.map(({ label, href, Icon }) => (
+          <li key={label}>
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-center gap-2 border border-line px-2 py-3 text-sm font-medium tracking-tight"
+            >
+              <Icon className="h-4 w-4 shrink-0" />
+              {label}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <div className="mt-auto flex items-center justify-between pt-10 font-mono text-[10.5px] tracking-[0.14em] text-muted uppercase">
+        <span className="flex items-center gap-2.5">
+          <AvailableDot />
+          {aboutHero.availability}
+        </span>
+        <ThemeToggle />
+      </div>
+    </motion.div>
+  );
+}
+
+/**
+ * Recruiter-first navigation (ADR 0014): the name with an availability dot, the
+ * sections with a sliding underline, the theme switch, the résumé, and a solid
+ * "Get in touch" button. On phones: the name, "Get in touch", and a menu button
+ * that opens a full-screen menu.
+ */
 export default function Nav() {
   const active = useActiveSection();
   const headerRef = useNavHeight();
+  const scrolled = useScrolled();
+  const [menuOpen, setMenuOpen] = useState(false);
+  const closeMenu = useCallback(() => setMenuOpen(false), []);
 
   return (
     <MotionConfig reducedMotion="user">
-      <header ref={headerRef} className="sticky top-0 z-50 border-b border-line bg-bg/85 backdrop-blur-md">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-8 px-6 md:flex-nowrap md:px-12">
-          <a href="#about" className="py-4 text-[15px] font-semibold tracking-[-0.02em] whitespace-nowrap">
-            Borhan<span className="text-muted">.</span>
+      <header
+        ref={headerRef}
+        className={`sticky top-0 z-50 border-b bg-bg/85 backdrop-blur-md transition-colors duration-300 ${
+          scrolled || menuOpen ? "border-line" : "border-transparent"
+        }`}
+      >
+        <div className="mx-auto flex h-16 max-w-7xl items-center gap-8 px-6 md:px-12">
+          <a
+            href="#about"
+            onClick={closeMenu}
+            className="flex items-center gap-2.5 text-[17px] font-semibold tracking-[-0.03em] whitespace-nowrap"
+          >
+            <span>
+              Borhan<span className="text-muted">.</span>
+            </span>
+            <AvailableDot />
           </a>
 
-          <nav
-            aria-label="Sections"
-            className="order-last -mx-6 w-[calc(100%+3rem)] border-t border-line px-6 md:order-none md:mx-0 md:mr-auto md:w-auto md:border-t-0 md:px-0"
-          >
-            <ol className="flex justify-between gap-6 md:justify-start md:gap-8">
+          {/* Sections, on large screens */}
+          <nav aria-label="Sections" className="hidden lg:block">
+            <ol className="flex gap-8">
               {SECTIONS.map((section) => {
                 const isActive = active === section.id;
                 return (
@@ -75,7 +237,7 @@ export default function Nav() {
                     <a
                       href={`#${section.id}`}
                       aria-current={isActive ? "location" : undefined}
-                      className={`block py-3 text-sm tracking-tight transition-colors duration-300 md:py-4 ${
+                      className={`block py-5 text-sm tracking-tight transition-colors duration-300 ${
                         isActive ? "text-ink" : "text-muted hover:text-ink"
                       }`}
                     >
@@ -84,7 +246,11 @@ export default function Nav() {
                     {isActive && (
                       <motion.span
                         layoutId="nav-active"
-                        transition={{ type: "spring", stiffness: 380, damping: 34 }}
+                        transition={{
+                          type: "spring",
+                          stiffness: 380,
+                          damping: 34,
+                        }}
                         className="absolute inset-x-0 -bottom-px h-0.5 bg-ink"
                       />
                     )}
@@ -94,19 +260,62 @@ export default function Nav() {
             </ol>
           </nav>
 
-          <div className="flex items-center gap-5">
-            <ThemeToggle />
+          <div className="ml-auto flex items-center gap-2 sm:gap-5">
+            <span className="hidden lg:flex">
+              <ThemeToggle />
+            </span>
             <a
               href={links.resume}
               target="_blank"
               rel="noopener noreferrer"
-              className="text-sm tracking-tight text-muted transition-colors hover:text-ink"
+              className="hidden items-center gap-2 text-sm tracking-tight text-muted transition-colors hover:text-ink lg:flex"
             >
-              Résumé ↗<span className="sr-only"> (opens in a new tab)</span>
+              <ResumeIcon className="h-4 w-4" />
+              Résumé
+              <span className="sr-only"> (opens in a new tab)</span>
             </a>
+            <a
+              href={CONTACT_HREF}
+              // While the phone menu is open, its own "Get in touch" takes over.
+              className={`group items-center gap-2 bg-ink px-3.5 py-2 text-sm font-medium tracking-tight text-bg transition-colors hover:bg-ink/80 sm:px-4 ${
+                menuOpen ? "hidden lg:flex" : "flex"
+              }`}
+            >
+              <MailIcon className="h-4 w-4 max-sm:hidden" />
+              Get in touch
+            </a>
+
+            {/* Menu button, below large screens */}
+            <button
+              type="button"
+              onClick={() => setMenuOpen((open) => !open)}
+              aria-expanded={menuOpen}
+              aria-controls="mobile-menu"
+              aria-label={menuOpen ? "Close menu" : "Open menu"}
+              className="-mr-2 flex h-10 w-10 items-center justify-center lg:hidden"
+            >
+              <span aria-hidden="true" className="relative block h-3 w-5">
+                <span
+                  className={`absolute left-0 h-[1.5px] w-full bg-current transition-transform duration-300 ${
+                    menuOpen ? "top-1/2 -translate-y-1/2 rotate-45" : "top-0"
+                  }`}
+                />
+                <span
+                  className={`absolute left-0 h-[1.5px] w-full bg-current transition-transform duration-300 ${
+                    menuOpen
+                      ? "top-1/2 -translate-y-1/2 -rotate-45"
+                      : "bottom-0"
+                  }`}
+                />
+              </span>
+            </button>
           </div>
         </div>
       </header>
+
+      <AnimatePresence>
+        {menuOpen && <MobileMenu active={active} onClose={closeMenu} />}
+      </AnimatePresence>
     </MotionConfig>
   );
 }

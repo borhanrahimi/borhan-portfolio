@@ -89,7 +89,8 @@ On hold: the Contact screen is blank and the footer is hidden with it. The draft
 
 ## Phase 6: Navigation and Footer 🚧
 
-- [x] Navigation: minimal ("Borhan." wordmark, sections with a sliding underline, theme, résumé), follows the section in view
+- [x] Recruiter-first navigation: availability dot, sliding underline, résumé, "Get in touch" button, full-screen phone menu ([ADR 0014](decisions/0014-recruiter-first-navigation.md))
+- [ ] Point "Get in touch" at `#contact` once the Contact screen is built
 - [x] Blank screens for Experience, Projects, and Contact while About is finished
 - [x] Footer
 

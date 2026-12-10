@@ -34,7 +34,8 @@ See [ADR 0003](decisions/0003-content-as-typed-data.md).
 
 ```
 components/
-  Nav.tsx, ThemeToggle.tsx   # sticky navigation (follows the section in view) and theme switch
+  Nav.tsx                    # recruiter-first navigation and phone menu (ADR 0014)
+  ThemeToggle.tsx            # light / dark switch
   about/
     About.tsx                # section 01, one screen (ADR 0012, ADR 0013)
     culture/
