@@ -22,7 +22,12 @@ Recruiters want the first; the story deserves room of its own.
 - **Accent.** Persian blue is the one accent (`--accent`): #1C39BB on white, #8EA2F2 in dark
   mode (both 8:1 or more), the same values as Iran in `countries.ts`. It marks the name,
   the main buttons ("Explore my work", "Get in touch" in the nav), and the active nav item.
-  The unused burnt-orange accent is gone.
+  The unused burnt-orange accent is gone. **The accent follows the country selected in
+  About**: Persian blue (Iran) by default, then Desert Gold, Emerald, Chinese Red, or
+  American Navy, using each country's text-safe shades (`inkLight` on white, `dark` in
+  dark mode), so buttons and links stay readable. About sets `--site-accent-light` and
+  `--site-accent-dark` on `<html>`; they are registered colors, so the change fades
+  (instantly with reduced motion).
 - **Home hero** (`src/components/home/Hero.tsx`), one screen, two columns:
   - left: "Open to full-time roles", the title (Software Engineer · Observability &
     Full-Stack), "Borhan / Rahimi." (in Persian blue), a one-line headline, a short

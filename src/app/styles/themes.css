@@ -1,13 +1,40 @@
 /* =========================================================
    Design tokens (ADR 0011, ADR 0023): Swiss minimal. White by
    default, with an optional dark mode. Neutral greys carry the
-   page; Persian blue (--accent) is the one accent, for the name,
-   the main buttons, and active marks. Country colors appear only
-   in the About story (see .country-scope in globals.css).
+   page; one accent (--accent) marks the name, the main buttons,
+   and active marks. It follows the country selected in About
+   (Persian blue, Iran, by default): About sets --site-accent-light
+   and --site-accent-dark on <html>, using each country's text-safe
+   shades, so contrast holds in both themes. The two are registered
+   colors, so the change fades instead of jumping.
 
    --ink and --muted are text-safe (WCAG AA, 4.5:1 or more) on
    --bg in their theme. --stone is for decoration only.
    ========================================================= */
+
+@property --site-accent-light {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #1c39bb; /* Persian blue */
+}
+
+@property --site-accent-dark {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: #8ea2f2; /* Persian blue, lifted for dark */
+}
+
+html {
+  transition:
+    --site-accent-light 0.6s ease,
+    --site-accent-dark 0.6s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    transition: none;
+  }
+}
 
 :root,
 [data-theme="light"] {
@@ -20,9 +47,15 @@
   --stone: #a3a3a3; /* decoration only */
   --line: #e6e6e6; /* hairline rules */
 
-  --accent: #1c39bb; /* Persian blue; 8.4:1 on --bg, safe for any text */
-  --accent-ink: #1c39bb;
-  --accent-soft: #eef1fb; /* tinted panels */
+  --accent: var(
+    --site-accent-light
+  ); /* 4.5:1 or more on --bg for every country */
+  --accent-ink: var(--site-accent-light);
+  --accent-soft: color-mix(
+    in srgb,
+    var(--accent) 8%,
+    var(--bg)
+  ); /* tinted panels */
   --forest: #254e3d;
   --ocean: #356d8c;
 }
@@ -37,9 +70,9 @@
   --stone: #5c5c5c;
   --line: #26262a;
 
-  --accent: #8ea2f2; /* Persian blue, lifted for dark (8.3:1) */
-  --accent-ink: #8ea2f2;
-  --accent-soft: #151a2e;
+  --accent: var(--site-accent-dark); /* the country's dark-mode shade */
+  --accent-ink: var(--site-accent-dark);
+  --accent-soft: color-mix(in srgb, var(--accent) 10%, var(--bg));
   --forest: #8cbba0;
   --ocean: #80b1cc;
 }
@@ -56,9 +89,9 @@
     --stone: #5c5c5c;
     --line: #26262a;
 
-    --accent: #8ea2f2;
-    --accent-ink: #8ea2f2;
-    --accent-soft: #151a2e;
+    --accent: var(--site-accent-dark);
+    --accent-ink: var(--site-accent-dark);
+    --accent-soft: color-mix(in srgb, var(--accent) 10%, var(--bg));
     --forest: #8cbba0;
     --ocean: #80b1cc;
   }

@@ -7,7 +7,7 @@ import {
   useReducedMotion,
 } from "framer-motion";
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { aboutStory } from "@/content/about";
 import {
   countries,
@@ -68,6 +68,14 @@ export default function About() {
   const reduceMotion = useReducedMotion();
   const index = countries.findIndex((country) => country.id === selected);
   const country = countries[index];
+
+  // The site's accent follows the selected country (themes.css), so the
+  // buttons, the name on Home, and the nav marks take on its color.
+  useEffect(() => {
+    const root = document.documentElement.style;
+    root.setProperty("--site-accent-light", country.inkLight);
+    root.setProperty("--site-accent-dark", country.dark);
+  }, [country]);
   const { facts, portrait } = aboutStory;
   const swap = reduceMotion
     ? { duration: 0.2 }
