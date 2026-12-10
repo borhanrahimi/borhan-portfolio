@@ -35,7 +35,7 @@ Current version: V3 portrait-first ([ADR 0012](decisions/0012-about-v3-portrait-
 
 - [x] Availability badge and focus above the name; name, tagline, and a pitch with the latest roles
 - [x] Contact buttons with icons right under the pitch: Email me (main), Résumé, GitHub, LinkedIn
-- [x] Proof in numbers: 300+ Deli Menu Bot users, Linkwell 53 s → 2 s, B.S. CS UTSA 2026
+- [x] Proof in numbers: 300+ Deli Menu Bot users, Linkwell 53 s → 2 s (links to the code), B.S. CS with the UT San Antonio shield
 - [x] Portrait with the selected country as a color card (white line art on the country color)
 - [x] Country selector: a line in each country's color, name, and role in the story
 - [x] Light and dark themes, phone layout, keyboard (arrow keys between countries), reduced motion
@@ -66,7 +66,8 @@ Redesigned in the About style ([ADR 0015](decisions/0015-experience-company-card
 - [x] H-E-B Digital: university–industry project (Aug 2025 – May 2026)
 - [x] Headline result set apart, two supporting points, and the tools as tags
 - [x] Easy to skim: key phrases in bold, the length of each role, and a Full résumé link
-- [x] Toolkit grouped by area, from the résumé
+- [x] Education under the introduction, with the UT San Antonio shield
+- [x] Skills as their own block: heading, an icon per area, and each skill as a chip (cards no longer repeat tool tags)
 - [x] Fits one screen at 1440 × 900, 1366 × 768, and 1280 × 800; stacks on phones
 - [ ] Describe each role by outcomes and impact, not task lists (add numbers where you can)
 
@@ -99,7 +100,7 @@ On hold: the Contact screen is blank and the footer is hidden with it. The draft
 ## Phase 7: Polish and Launch ⏳
 
 - [ ] Motion pass, with `prefers-reduced-motion` respected
-- [ ] Accessibility audit (keyboard, screen reader, contrast)
+- [ ] Accessibility audit (keyboard, screen reader, contrast); focus rings and text selection now use the ink color instead of the old orange
 - [ ] SEO: metadata, Open Graph image, sitemap
 - [ ] Lighthouse ≥ 95 on Performance, Accessibility, Best Practices, and SEO
 - [ ] Merge to `main`, deploy, and add the live link and a screenshot to the README

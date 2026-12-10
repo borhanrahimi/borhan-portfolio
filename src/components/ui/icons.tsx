@@ -67,3 +67,53 @@ export function ResumeIcon({ className }: IconProps) {
     </svg>
   );
 }
+
+/** Shared props for the outline icons below (24 × 24, 2 px strokes). */
+const outline = {
+  viewBox: "0 0 24 24",
+  fill: "none",
+  stroke: "currentColor",
+  strokeWidth: 2,
+  strokeLinecap: "round" as const,
+  strokeLinejoin: "round" as const,
+  "aria-hidden": true,
+  focusable: false,
+};
+
+/** A pulse line: observability and monitoring. */
+export function PulseIcon({ className }: IconProps) {
+  return (
+    <svg {...outline} className={className}>
+      <path d="M2 12h4l3-8 6 16 3-8h4" />
+    </svg>
+  );
+}
+
+/** Angle brackets: programming languages. */
+export function CodeIcon({ className }: IconProps) {
+  return (
+    <svg {...outline} className={className}>
+      <path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />
+    </svg>
+  );
+}
+
+/** Stacked layers: frontend and backend frameworks. */
+export function LayersIcon({ className }: IconProps) {
+  return (
+    <svg {...outline} className={className}>
+      <path d="m12 3 9 5-9 5-9-5 9-5Z" />
+      <path d="m3 13 9 5 9-5" />
+    </svg>
+  );
+}
+
+/** A database cylinder: data stores and tools. */
+export function DatabaseIcon({ className }: IconProps) {
+  return (
+    <svg {...outline} className={className}>
+      <ellipse cx="12" cy="5.5" rx="8" ry="3" />
+      <path d="M4 5.5v13c0 1.7 3.6 3 8 3s8-1.3 8-3v-13M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" />
+    </svg>
+  );
+}

@@ -49,13 +49,32 @@ export const experience: {
   intro: string;
   /** The years the roles cover, shown at the top of the section. */
   years: string;
+  /** Where I studied, shown under the introduction. */
+  education: {
+    degree: string;
+    school: string;
+    year: string;
+    logo: { src: string; width: number; height: number };
+  };
   roles: Role[];
-  skills: { label: string; items: string[] }[];
+  /** My skills by area. `icon` picks the area's icon in Experience.tsx. */
+  skills: {
+    label: string;
+    icon: "observability" | "languages" | "stack" | "data";
+    items: string[];
+  }[];
 } = {
   title: ["Where I've", "done the work."],
   years: "2025 – 2026",
+  education: {
+    degree: "B.S. Computer Science",
+    school: "UT San Antonio",
+    year: "2026",
+    // The shield from the public-domain "UT San Antonio Logo.svg" (Wikimedia Commons).
+    logo: { src: "/logos/ut-san-antonio.svg", width: 49, height: 48 },
+  },
   intro:
-    "Two teams, two kinds of engineering: enterprise observability at Costco IT, and production-style product work with H-E-B Digital.",
+    "Enterprise observability at Costco IT, and production-style product work with H-E-B Digital.",
   roles: [
     {
       id: "costco",
@@ -93,14 +112,17 @@ export const experience: {
   skills: [
     {
       label: "Observability",
+      icon: "observability",
       items: ["Dynatrace", "DQL", "Dashboards", "Logs", "Distributed traces"],
     },
     {
       label: "Languages",
+      icon: "languages",
       items: ["TypeScript", "JavaScript", "Python", "Java", "C", "SQL"],
     },
     {
       label: "Frontend & backend",
+      icon: "stack",
       items: [
         "React",
         "Next.js",
@@ -112,6 +134,7 @@ export const experience: {
     },
     {
       label: "Data & tools",
+      icon: "data",
       items: [
         "PostgreSQL",
         "MySQL",

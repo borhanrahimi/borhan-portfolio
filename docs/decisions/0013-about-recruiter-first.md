@@ -24,6 +24,8 @@ The left column now reads in the order a recruiter decides:
 5. **Proof in numbers:** 300+ employees using the Deli Menu Bot, Linkwell's 53 s → 2 s load
    time, and the UTSA degree. Every figure comes from `src/content/work.ts`, which is sourced
    from the résumé and the project READMEs. On phones the three facts stack as rows.
+   The degree shows the UT San Antonio shield next to it, and the Linkwell figure links to the project's
+   code, so a reader can check it.
 
 The bottom strip from ADR 0012 (credentials and text links) is removed: the buttons and the
 proof row replace it. The text lives in `aboutHero` in `src/content/about.ts`.

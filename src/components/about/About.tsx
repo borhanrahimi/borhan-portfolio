@@ -213,10 +213,33 @@ export default function About() {
                     className="flex flex-row-reverse items-baseline justify-end gap-4 sm:flex-col-reverse sm:items-start sm:gap-0"
                   >
                     <dt className="text-xs sm:mt-1 leading-snug text-muted sm:text-[13px]">
-                      {item.label}
+                      {item.href ? (
+                        // A proof you can check: the label links to the source.
+                        <a
+                          href={item.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="underline decoration-line underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
+                        >
+                          {item.label} ↗
+                          <span className="sr-only"> (opens in a new tab)</span>
+                        </a>
+                      ) : (
+                        item.label
+                      )}
                     </dt>
-                    <dd className="text-[clamp(1.25rem,min(2.1vw,3.4vh),1.85rem)] leading-none w-24 shrink-0 font-semibold tracking-[-0.03em] whitespace-nowrap sm:w-auto">
+                    <dd className="flex w-32 shrink-0 items-center gap-2 text-[clamp(1.25rem,min(2.1vw,3.4vh),1.85rem)] leading-none font-semibold tracking-[-0.03em] whitespace-nowrap sm:w-auto">
                       {item.value}
+                      {item.logo && (
+                        <Image
+                          src={item.logo.src}
+                          alt={item.logo.alt}
+                          width={item.logo.width}
+                          height={item.logo.height}
+                          unoptimized
+                          className="h-[0.7em] w-auto"
+                        />
+                      )}
                     </dd>
                   </div>
                 ))}

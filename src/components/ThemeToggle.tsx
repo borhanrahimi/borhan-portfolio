@@ -38,7 +38,7 @@ export default function ThemeToggle() {
       type="button"
       onClick={toggle}
       aria-label={theme ? `Switch to ${next} mode` : "Switch color theme"}
-      className="group my-auto flex items-center gap-2 px-1 py-1.5 font-mono text-[11px] tracking-[0.12em] uppercase transition-colors hover:text-accent-ink"
+      className="group my-auto flex items-center gap-2 px-1 py-1.5 font-mono text-[11px] tracking-[0.12em] uppercase transition-colors hover:text-muted"
     >
       {/* Half-filled square: the filled half shows the current theme. */}
       <span aria-hidden="true" className="relative h-3 w-3 border border-current">

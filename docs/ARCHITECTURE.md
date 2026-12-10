@@ -43,10 +43,10 @@ components/
       CountrySelector.tsx    # the five countries as accessible tabs
   sections/
     EmptyScreen.tsx          # blank screen holding a section's place and #anchor
-    Experience.tsx           # section 02: role cards with company logos (ADR 0015)
+    Experience.tsx           # section 02: role cards with company logos, education, skills (ADR 0015)
     Projects.tsx, Contact.tsx, CopyEmail.tsx   # parked drafts, not on the page
   ui/
-    icons.tsx                # GitHub, LinkedIn, mail, and résumé icons
+    icons.tsx                # link icons (GitHub, LinkedIn, mail, résumé) and skill-area icons
     Reveal.tsx               # fades content in when it scrolls into view
     Emphasis.tsx             # renders **bold** spans from content text
     SectionLabel.tsx, SectionHeader.tsx                        # used by the parked drafts

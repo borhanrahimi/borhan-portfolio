@@ -1,14 +1,28 @@
 import Image from "next/image";
 import Emphasis from "@/components/ui/Emphasis";
 import Reveal from "@/components/ui/Reveal";
-import { ResumeIcon } from "@/components/ui/icons";
+import {
+  CodeIcon,
+  DatabaseIcon,
+  LayersIcon,
+  PulseIcon,
+  ResumeIcon,
+} from "@/components/ui/icons";
 import { links } from "@/content/site";
 import { experience } from "@/content/work";
 
+/** The icon for each skill area (see `icon` in src/content/work.ts). */
+const SKILL_ICONS = {
+  observability: PulseIcon,
+  languages: CodeIcon,
+  stack: LayersIcon,
+  data: DatabaseIcon,
+};
+
 /**
  * Section 02, one screen (ADR 0015): a short introduction, one card per role
- * (company logo, dates, the headline result, supporting points, and tools), and
- * the toolkit grouped by area. Same Swiss style as About.
+ * (company logo, dates, the headline result, and supporting points), and my
+ * skills by area. Same Swiss style as About.
  */
 export default function Experience() {
   const { roles, skills } = experience;
@@ -65,11 +79,32 @@ export default function Experience() {
             <p className="max-w-[50ch] text-base leading-relaxed text-muted lg:ml-auto">
               {experience.intro}
             </p>
+            {/* Where I studied, with the school's shield. */}
+            <p className="mt-2 flex items-center gap-2.5 text-sm lg:ml-auto lg:max-w-[50ch]">
+              <Image
+                src={experience.education.logo.src}
+                alt=""
+                width={experience.education.logo.width}
+                height={experience.education.logo.height}
+                unoptimized
+                className="h-6 w-auto shrink-0"
+              />
+              <span>
+                <span className="font-medium">
+                  {experience.education.degree}
+                </span>
+                <span className="text-muted">
+                  {" "}
+                  · {experience.education.school} · Class of{" "}
+                  {experience.education.year}
+                </span>
+              </span>
+            </p>
           </Reveal>
         </div>
 
         {/* One card per role */}
-        <ol className="mt-[min(2rem,3.5vh)] grid gap-4 md:grid-cols-2 lg:gap-6">
+        <ol className="mt-[min(1.5rem,2.5vh)] grid gap-4 md:grid-cols-2 lg:gap-6">
           {roles.map((role, i) => {
             const [headline, ...rest] = role.highlights;
             return (
@@ -131,39 +166,55 @@ export default function Experience() {
                     </li>
                   ))}
                 </ul>
-
-                <ul
-                  aria-label="Tools"
-                  className="mt-auto flex flex-wrap gap-1.5 pt-[min(1.25rem,2vh)]"
-                >
-                  {role.stack.map((tool) => (
-                    <li
-                      key={tool}
-                      className="border border-line px-2 py-1 font-mono text-[10.5px] tracking-[0.06em] text-muted uppercase"
-                    >
-                      {tool}
-                    </li>
-                  ))}
-                </ul>
               </Reveal>
             );
           })}
         </ol>
 
-        {/* The toolkit, grouped, so skills read as a set rather than a cloud of tags. */}
+        {/* My skills: a headed block of its own, so it reads as what I know, not as one role's tools. */}
         <Reveal delay={0.25}>
-          <dl className="mt-[min(1.5rem,2.5vh)] grid gap-x-8 gap-y-4 border-t border-line pt-4 sm:grid-cols-2 lg:grid-cols-4">
-            {skills.map((group) => (
-              <div key={group.label}>
-                <dt className="font-mono text-[10.5px] tracking-[0.14em] text-muted uppercase">
-                  {group.label}
-                </dt>
-                <dd className="mt-1.5 text-sm leading-relaxed">
-                  {group.items.join(" · ")}
-                </dd>
-              </div>
-            ))}
-          </dl>
+          <div
+            role="group"
+            aria-labelledby="skills-title"
+            className="mt-[min(1.5rem,2.5vh)] grid gap-x-8 gap-y-4 border-t border-ink pt-4 lg:grid-cols-12"
+          >
+            <div className="lg:col-span-2">
+              <h3
+                id="skills-title"
+                className="text-xl font-semibold tracking-[-0.03em]"
+              >
+                Skills
+              </h3>
+              <p className="mt-1 text-xs leading-snug text-muted">
+                What I work with, by area.
+              </p>
+            </div>
+            <dl className="grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:col-span-10 lg:grid-cols-4">
+              {skills.map((group) => {
+                const Icon = SKILL_ICONS[group.icon];
+                return (
+                  <div key={group.label}>
+                    <dt className="flex items-center gap-2 text-[13px] font-medium tracking-tight">
+                      <Icon className="h-4 w-4 shrink-0 text-muted" />
+                      {group.label}
+                    </dt>
+                    <dd className="mt-2">
+                      <ul className="flex flex-wrap gap-1.5">
+                        {group.items.map((item) => (
+                          <li
+                            key={item}
+                            className="border border-line bg-paper px-2 py-0.5 text-[13px] leading-5"
+                          >
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </dd>
+                  </div>
+                );
+              })}
+            </dl>
+          </div>
         </Reveal>
       </div>
     </section>

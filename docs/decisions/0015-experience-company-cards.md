@@ -13,23 +13,30 @@ its logo (Costco, H-E-B), and a short account of what he did there.
 
 - **One screen**, in the same Swiss style as About: a section label with the years covered,
   a one-line title ("Where I've done the work."), and a short introduction.
+- **Education** under the introduction: the UT San Antonio shield and
+  "B.S. Computer Science · UT San Antonio · Class of 2026".
 - **One card per role**, side by side on large screens and stacked on phones:
   - the **company logo** on a small white tile (logos keep their brand colors, so the tile
     stays white in dark mode too), with the dates and location beside it;
   - the company, the title, and the program (for H-E-B, Quest for Texas Best);
   - the **headline result** set apart with a rule (Costco: the Deli Menu Bot, used by more
-    than 300 employees), then two supporting points;
-  - the tools used, as small tags.
-- **The toolkit**, grouped by area, along the bottom.
+    than 300 employees), then two supporting points.
+- **Skills**, a block of its own along the bottom, under a strong rule: a "Skills" heading,
+  then four areas (Observability, Languages, Frontend & backend, Data & tools), each with an
+  icon and its skills as chips. The cards no longer carry their own tool tags: they repeated
+  the skills and made the skills row read as "tools used in one role". The bold phrases in
+  each card already name the key tools; the per-role `stack` stays in the content for later.
 - **Built for skimming** (revised the same day, after a readability pass):
   - the words that matter in each result and point are **bold and dark**, the rest is grey,
     so a reader gets the story from the bold words alone. Content marks them with
     `**double asterisks**`, rendered by `src/components/ui/Emphasis.tsx`;
   - each role shows its **length** next to the dates ("Jun – Sep 2026 · 4 mos");
   - a **Full résumé ↗** link at the top, for readers who want the whole history.
-- The logos are the existing files in `public/logos/` (SVG, shown with `next/image`,
-  unoptimized because they are vector). They are decorative (`alt=""`): the company name
-  is right below each one.
+- The logos are files in `public/logos/`: Costco and H-E-B from the previous site, and
+  `ut-san-antonio.svg`, the shield cut from the public-domain "UT San Antonio Logo.svg" on
+  Wikimedia Commons (checked for scripts before use; the shield alone reads on light and
+  dark backgrounds, where the logo's navy text would not). They are SVG, shown with `next/image`, unoptimized because they are vector. Company logos are
+  decorative (`alt=""`): the company name is right below each one.
 - Text, logos, and the years live in `experience` in `src/content/work.ts`.
 
 ## Consequences
