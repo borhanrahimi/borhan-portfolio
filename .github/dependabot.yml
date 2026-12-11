@@ -1,15 +1,30 @@
-# Weekly update pull requests, grouped so there's usually one at a time.
+# Monthly update pull requests, grouped so there are usually one or two at a time.
 # CI runs on each, so a green check means it's safe to merge (ADR 0026).
 version: 2
 updates:
   - package-ecosystem: npm
     directory: /
     schedule:
-      interval: weekly
+      interval: monthly
     groups:
+      # Small, safe updates: merge when CI is green.
       minor-and-patch:
         update-types: [minor, patch]
-    open-pull-requests-limit: 5
+      # Big version jumps, together: check the preview before merging.
+      major:
+        update-types: [major]
+      # Security fixes, together, as soon as they're published.
+      security:
+        applies-to: security-updates
+        patterns: ["*"]
+    ignore:
+      # Types for Node follow the Node version the site runs on (22), not the newest.
+      - dependency-name: "@types/node"
+        update-types: [version-update:semver-major]
+      # eslint-config-next isn't ready for ESLint 10 yet; revisit when it is.
+      - dependency-name: eslint
+        update-types: [version-update:semver-major]
+    open-pull-requests-limit: 3
   - package-ecosystem: github-actions
     directory: /
     schedule:

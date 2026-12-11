@@ -144,6 +144,7 @@ Proposed, waiting on Borhan's go-ahead (Phase 6b left them unchanged on purpose)
 - [ ] Optional: regenerate the résumé PDF so its Author field reads "Borhan Rahimi" (it currently shows the HeadlessChrome tool that made it)
 - [ ] Run Lighthouse on the production build and aim for ≥ 95 in all four categories (best on the Vercel preview)
 - [x] Automated tests in CI: Playwright smoke tests (sections, errors, axe, 404, headers, theme toggle) on desktop and phone, unit tests for the skill matching, and Dependabot updates ([ADR 0026](decisions/0026-automated-tests-and-updates.md), 2026-12-11)
+- [x] Dependencies brought up to date by hand in one pull request (Next.js 16.5.1, React 19.3.1, framer-motion 15, `@types/node` 22, no `npm audit` findings), and Dependabot moved to monthly grouped updates ([ADR 0026](decisions/0026-automated-tests-and-updates.md), 2026-12-11)
 - [x] README rewritten for recruiters and engineers, with screenshots in `docs/assets/` (2026-12-11)
 - [ ] Merge to `main`, deploy, and add the live link to the README
 

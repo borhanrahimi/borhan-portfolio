@@ -34,9 +34,12 @@ Packages were also only updated by hand.
 - **CI** (`.github/workflows/ci.yml`) installs Chromium and runs `npm test` after the build.
   If a test fails, the traces are kept as a download for 7 days. Node moved from 20 to 22:
   Node 20 reached end of life in April 2026, and 22 is used locally.
-- **Dependabot** (`.github/dependabot.yml`): npm updates weekly, with minor and patch
-  updates grouped into one pull request; GitHub Actions monthly, grouped. CI runs on each,
-  so a green check means the update is safe to merge.
+- **Dependabot** (`.github/dependabot.yml`): npm and GitHub Actions updates monthly, in
+  groups: small updates in one pull request, major versions in another, security fixes in
+  a third, at most three open at once. CI runs on each, so a green check means a small
+  update is safe to merge; major versions get a look at the Vercel preview first.
+  `@types/node` stays on the running Node version (22), and ESLint stays on 9 until
+  `eslint-config-next` supports 10.
 
 ## Not chosen
 
@@ -55,6 +58,21 @@ Packages were also only updated by hand.
 - CI takes about a minute longer.
 - The 404 page sends `noindex` twice (Next.js adds one, the page's metadata the other).
   It is harmless; the test accepts either.
+
+## Update (2026-12-11, same day)
+
+Dependabot's first run opened eight pull requests, one per security fix and major version,
+on a weekly schedule. That was too much for a one-person site, so the open ones were done
+by hand in a single pull request instead:
+
+- Next.js 16.5.1, React 19.3.1, and the GitHub Actions updates (merged from Dependabot);
+- framer-motion 12 → 15: build, tests, and a browser pass (sections fade in, the About
+  country switch, the phone menu opening and closing, no console warnings) all fine;
+- `@types/node` 20 → 22, to match Node 22;
+- `npm audit fix` for six advisories in build and lint tools (`npm audit` now finds none);
+- ESLint 10 skipped, as above.
+
+Dependabot then moved to monthly, grouped updates.
 
 ## Verification (2026-12-11)
 

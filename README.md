@@ -84,7 +84,7 @@ Checked on 2026-12-10:
   tests on desktop and phone: every section loads, no accessibility violations, the 404
   page, the security headers, and the skill matching
   ([ADR 0026](docs/decisions/0026-automated-tests-and-updates.md)). Dependabot opens
-  update pull requests weekly.
+  grouped update pull requests monthly.
 
 ## Run it locally
 
