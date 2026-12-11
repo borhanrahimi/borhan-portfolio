@@ -17,6 +17,8 @@ const getServerTheme = () => null;
 export default function ThemeToggle() {
   const theme = useSyncExternalStore(subscribe, getTheme, getServerTheme);
   const next: Theme = theme === "dark" ? "light" : "dark";
+  // The visible word; the accessible name starts with it (WCAG 2.5.3, label in name).
+  const label = theme === "dark" ? "Dark" : theme === "light" ? "Light" : "Theme";
 
   const toggle = () => {
     const apply = () => {
@@ -37,7 +39,7 @@ export default function ThemeToggle() {
     <button
       type="button"
       onClick={toggle}
-      aria-label={theme ? `Switch to ${next} mode` : "Switch color theme"}
+      aria-label={theme ? `${label} mode, switch to ${next}` : "Theme, switch color theme"}
       className="group my-auto flex items-center gap-2 px-1 py-1.5 font-mono text-[11px] tracking-[0.12em] uppercase transition-colors hover:text-muted"
     >
       {/* Half-filled square: the filled half shows the current theme. */}
@@ -49,7 +51,7 @@ export default function ThemeToggle() {
         />
       </span>
       <span className="hidden sm:inline md:hidden xl:inline" suppressHydrationWarning>
-        {theme === "dark" ? "Dark" : theme === "light" ? "Light" : "Theme"}
+        {label}
       </span>
     </button>
   );
