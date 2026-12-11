@@ -50,8 +50,14 @@ export default function Hero() {
         >
           <p className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <Availability />
-            <span className="font-mono text-[10.5px] tracking-[0.14em] text-muted uppercase">
-              {home.title}
+            <span className="font-mono text-[10px] tracking-[0.08em] text-muted uppercase sm:text-[10.5px] sm:tracking-[0.14em]">
+              {/* Wraps only between parts, never inside "Full-Stack". */}
+              {home.title.split(" · ").map((part, i) => (
+                <span key={part} className="whitespace-nowrap">
+                  {i > 0 && " · "}
+                  {part}
+                </span>
+              ))}
             </span>
           </p>
           <p className="font-mono text-[10.5px] tracking-[0.14em] text-muted uppercase max-sm:hidden">
@@ -61,6 +67,9 @@ export default function Hero() {
 
         <div className="grid flex-1 items-center gap-x-12 gap-y-10 py-8 lg:grid-cols-12 lg:py-[min(1.75rem,3vh)]">
           <div className="lg:col-span-7">
+            {/* On phones and tablets the portrait sits beside the name, so the first
+                screen shows both; on large screens it stands in its own column. */}
+            <div className="flex items-end justify-between gap-4">
             <h1
               id="home-title"
               className="text-[clamp(3.25rem,min(7vw,10.5vh),7rem)] leading-[0.92] font-semibold tracking-[-0.05em]"
@@ -76,6 +85,22 @@ export default function Hero() {
                 </span>
               ))}
             </h1>
+            {portrait.src && (
+              <figure
+                className="fade-up relative aspect-[3/4] w-[6.75rem] shrink-0 overflow-hidden bg-paper sm:w-[9rem] md:w-[11rem] lg:hidden"
+                style={enter(2)}
+              >
+                <Image
+                  src={portrait.src}
+                  alt={portrait.alt}
+                  fill
+                  priority
+                  sizes="(min-width: 1024px) 1px, (min-width: 768px) 11rem, (min-width: 640px) 9rem, 6.75rem"
+                  className="object-cover object-top"
+                />
+              </figure>
+            )}
+            </div>
 
             <p
               className="fade-up mt-[min(1.5rem,2.6vh)] max-w-[24ch] text-[clamp(1.3rem,min(2vw,3.3vh),1.85rem)] leading-[1.15] font-semibold tracking-[-0.03em]"
@@ -173,10 +198,10 @@ export default function Hero() {
             </dl>
           </div>
 
-          {/* The standing portrait, or its placeholder until the photo arrives. */}
+          {/* The standing portrait on large screens (phones show it beside the name), or its placeholder until the photo arrives. */}
           <figure
             // Until the photo arrives, the placeholder shows only beside the text, on large screens.
-            className={`fade-up mx-auto w-full max-w-[20rem] lg:col-span-5 lg:mr-0 lg:max-w-[min(100%,calc(56vh*0.75))] ${portrait.src ? "" : "max-lg:hidden"}`}
+            className="fade-up w-full max-lg:hidden lg:col-span-5 lg:mr-0 lg:ml-auto lg:max-w-[min(100%,calc(56vh*0.75))]"
             style={enter(2)}
           >
             <div className="relative aspect-[3/4] overflow-hidden bg-paper">
@@ -186,7 +211,7 @@ export default function Hero() {
                   alt={portrait.alt}
                   fill
                   priority
-                  sizes="(min-width: 1024px) 24rem, 80vw"
+                  sizes="(min-width: 1024px) 24rem, 1px"
                   className="object-cover object-top"
                 />
               ) : (
@@ -214,10 +239,11 @@ export default function Hero() {
           </figure>
         </div>
 
-        {/* Every part of the site, one click away */}
+        {/* Every part of the site, one click away. Below large screens the section
+            bar in the header does this job, so it isn't repeated here. */}
         <nav
           aria-label="Explore"
-          className="fade-up pb-4 lg:pb-[min(1rem,1.8vh)]"
+          className="fade-up pb-4 max-lg:hidden lg:pb-[min(1rem,1.8vh)]"
           style={enter(7)}
         >
           <ol className="grid grid-cols-2 gap-x-6 gap-y-4 md:grid-cols-4">

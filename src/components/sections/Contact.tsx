@@ -90,14 +90,14 @@ export default function Contact() {
               href={links.source}
               target="_blank"
               rel="noopener noreferrer"
-              className="transition-colors hover:text-ink"
+              className="-my-3.5 inline-flex py-3.5 transition-colors hover:text-ink lg:my-0 lg:py-0"
             >
               Source ↗<span className="sr-only"> (opens in a new tab)</span>
             </a>
             {/* Back to the top: the plane on the flight path flies home with you. */}
             <a
               href="#home"
-              className="group inline-flex items-center gap-1.5 transition-colors hover:text-ink"
+              className="group -my-3.5 inline-flex items-center gap-1.5 py-3.5 transition-colors hover:text-ink lg:my-0 lg:py-0"
             >
               <svg
                 aria-hidden="true"

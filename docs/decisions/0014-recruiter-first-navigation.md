@@ -34,3 +34,22 @@ the fastest way to reach me.
 - ✅ Phones get a single, uncluttered row instead of two.
 - ⚠️ The availability dot and text come from `aboutHero.availability`: update them in
   one place when my situation changes.
+
+## Update (2026-12-11): a section bar on phones and tablets
+
+On phones the only way between sections was the menu button, and once past Home nothing
+showed where you were on a page about eight screens long.
+
+- Below 1024 px a slim bar under the header lists Home, About, Experience, Projects, and
+  Contact. It stays on screen, marks the current section with an accent underline (the
+  same spring as the desktop underline), and each name is a 44 px tall tap target. It fits
+  without scrolling at 360 px wide; on anything narrower it scrolls sideways.
+- The header grows from 65 to 109 px there. `--nav-h` is set to match in CSS before
+  JavaScript loads, so sections don't shift; jumps land just under the bar.
+- The full-screen menu starts under the top row and covers the bar, which is inert while
+  the menu is open (the menu lists the same sections).
+- Small links got taller tap areas on touch screens without moving anything (padding with
+  matching negative margin): the logo, "Full résumé", "More on GitHub", and the footer's
+  "Source" and "Take off".
+- A Playwright test checks the bar on the phone project: tapping Projects marks it current
+  and the section starts below the header.

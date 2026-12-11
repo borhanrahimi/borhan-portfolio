@@ -130,7 +130,8 @@ function MobileMenu({
     <motion.div
       ref={panel}
       id="mobile-menu"
-      className="fixed inset-x-0 top-[var(--nav-h)] bottom-0 z-40 flex flex-col overflow-y-auto bg-bg px-6 pt-6 pb-10 lg:hidden"
+      // Starts under the top row and covers the section bar (it lists the same sections).
+      className="fixed inset-x-0 top-[calc(4rem+1px)] bottom-0 z-50 flex flex-col overflow-y-auto bg-bg px-6 pt-6 pb-10 lg:hidden"
       initial={{ opacity: 0, y: -8 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, y: -8 }}
@@ -199,8 +200,9 @@ function MobileMenu({
 /**
  * Recruiter-first navigation (ADR 0014): the name with an availability dot, the
  * sections with a sliding underline, the theme switch, the résumé, and a solid
- * "Get in touch" button. On phones: the name, "Get in touch", and a menu button
- * that opens a full-screen menu.
+ * "Get in touch" button. Below large screens: the name, "Get in touch", a menu
+ * button that opens a full-screen menu, and a section bar under them that stays
+ * on screen, so every section is one tap away and the current one is marked.
  */
 export default function Nav() {
   const active = useActiveSection();
@@ -221,7 +223,7 @@ export default function Nav() {
           <SiteLink
             href="/"
             onClick={closeMenu}
-            className="flex items-center gap-2.5 text-[17px] font-semibold tracking-[-0.03em] whitespace-nowrap"
+            className="-my-2.5 flex items-center gap-2.5 py-2.5 text-[17px] font-semibold tracking-[-0.03em] whitespace-nowrap"
           >
             <span>
               Borhan<span className="text-muted">.</span>
@@ -313,6 +315,35 @@ export default function Nav() {
             </button>
           </div>
         </div>
+
+        {/* Section bar, below large screens: where you are, and one tap to anywhere. */}
+        <nav aria-label="Sections" className="lg:hidden" inert={menuOpen}>
+          <ol className="mx-auto flex h-11 max-w-7xl items-stretch justify-between gap-1 overflow-x-auto px-6 [scrollbar-width:none] md:px-12">
+            {SECTIONS.map((section) => {
+              const isActive = active === section.id;
+              return (
+                <li key={section.id} className="relative flex">
+                  <SiteLink
+                    href={section.href}
+                    aria-current={isActive ? "location" : undefined}
+                    className={`flex items-center px-1 text-[13px] tracking-tight whitespace-nowrap transition-colors duration-300 ${
+                      isActive ? "font-medium text-ink" : "text-muted"
+                    }`}
+                  >
+                    {section.label}
+                  </SiteLink>
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-active-bar"
+                      transition={{ type: "spring", stiffness: 380, damping: 34 }}
+                      className="absolute inset-x-1 bottom-0 h-0.5 bg-accent"
+                    />
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+        </nav>
       </header>
 
       <AnimatePresence>

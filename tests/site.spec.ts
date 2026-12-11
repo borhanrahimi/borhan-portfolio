@@ -75,3 +75,22 @@ test("robots.txt and sitemap.xml are served", async ({ request }) => {
   expect(sitemap.status()).toBe(200);
   expect(await sitemap.text()).toContain("<urlset");
 });
+
+test("phone section bar jumps to a section and marks it", async ({
+  page,
+  isMobile,
+}) => {
+  test.skip(!isMobile, "The section bar shows below large screens.");
+  await page.goto("/");
+  const bar = page.locator('header nav[aria-label="Sections"]').last();
+  await bar.getByRole("link", { name: "Projects", exact: true }).click();
+  await expect(bar.locator('[aria-current="location"]')).toHaveText("Projects");
+  // The section starts just under the sticky header, not hidden behind it.
+  await expect
+    .poll(() =>
+      page
+        .locator("#projects")
+        .evaluate((el) => el.getBoundingClientRect().top),
+    )
+    .toBeGreaterThanOrEqual(100);
+});
