@@ -61,3 +61,26 @@ Recruiters want the first; the story deserves room of its own.
 - The scroll flight path's stops are now Home, About, Experience, Projects, and Contact.
 - The About story text and language levels (Persian · Native, English · Fluent) were
   confirmed by Borhan on 2026-12-10.
+
+## Update (2026-12-11): the portrait on phones
+
+On phones the Home hero stacked: name, text, buttons, numbers, and only then the portrait,
+starting about 890 px down on a 390 × 844 screen and filling a screen of its own. A visitor
+saw a name with no face. The job title also broke inside "Full-Stack".
+
+- Below 1024 px a small portrait (3:4) now sits beside the name: 108 px wide on phones,
+  144 px from 640 px, 176 px from 768 px. Name, face, headline, and "Explore my work" now
+  fit the first screen on a 390 × 844 phone, and on a 360 × 740 one.
+- The large portrait shows only beside the text on large screens, as before. Desktop is
+  unchanged.
+- Each copy's `sizes` asks for a tiny image where it is hidden, so phones download a
+  2–5 KB portrait instead of the large one.
+- The title wraps only between its parts ("Software Engineer · Observability &
+  Full-Stack"), never inside a word, and on phones it is set slightly tighter to fit
+  one line.
+
+- The row of section links at the bottom of Home shows only on large screens; below that
+  the header's section bar does the same job ([ADR 0014](0014-recruiter-first-navigation.md)).
+
+Checked at 360, 390, 768, and 1366 px wide: no sideways scrolling, axe finds no
+violations, and the Playwright tests pass.

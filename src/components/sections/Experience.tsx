@@ -37,7 +37,7 @@ export default function Experience() {
               href={links.resume}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-ink"
+              className="-my-3.5 inline-flex items-center gap-1.5 py-3.5 text-ink underline decoration-line underline-offset-4 transition-colors hover:decoration-ink lg:my-0 lg:py-0"
             >
               <ResumeIcon className="h-3.5 w-3.5" />
               Full résumé ↗
