@@ -134,6 +134,7 @@ Proposed, waiting on Borhan's go-ahead (Phase 6b left them unchanged on purpose)
 - [x] SEO: title, description, canonical address, Open Graph and large X/Twitter image, schema.org `Person` data, `sitemap.xml`, and `robots.txt`
 - [x] Page speed (measured in Chrome, 2026-12-10): first paint 0.2 s on desktop; on a phone with a 4× slower CPU and slow 4G, largest paint 2.2 s; no layout shift
 - [x] Lighthouse on the dev server (2026-12-10): Accessibility 100, Best Practices 100, SEO 100, Performance 86 (lowered by dev-only code: Next's dev tools, unminified bundles)
+- [x] Lighthouse on the dev server again (2026-12-11): Performance 93, Accessibility 100, Best Practices 100, SEO 100. Fixed the one flag it raised: the theme toggle's spoken name now starts with its visible word ("Light mode, switch to dark"), so voice-control users can say what they see (WCAG 2.5.3)
 - [x] Custom 404 page that matches the site and leads back home ([ADR 0024](decisions/0024-launch-readiness.md))
 - [x] Privacy-friendly analytics: Vercel Web Analytics and Speed Insights, no cookies, loaded only on Vercel ([ADR 0024](decisions/0024-launch-readiness.md))
 - [ ] Switch on Analytics and Speed Insights in the Vercel dashboard (after connecting the repository)
