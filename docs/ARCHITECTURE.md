@@ -103,7 +103,7 @@ See [ADR 0002](decisions/0002-tailwind-with-design-tokens.md).
 | Type-check     | `tsc --noEmit`             | Every pull request (CI) |
 | Build          | `next build`               | Every pull request (CI) |
 | Smoke and unit tests | Playwright and axe (`npm test`, ADR 0026) | Every pull request (CI) |
-| Dependency updates | Dependabot (weekly npm, monthly Actions) | Automatically    |
+| Dependency updates | Dependabot (monthly, grouped) | Automatically    |
 | Preview deploy | Vercel                     | Every pull request    |
 | Performance and accessibility | Lighthouse  | Before each release   |
 | Real-visitor speed and visits | Vercel Speed Insights and Web Analytics | Continuously, once deployed |
