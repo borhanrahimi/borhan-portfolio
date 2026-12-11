@@ -2,28 +2,16 @@ import Image from "next/image";
 import Emphasis from "@/components/ui/Emphasis";
 import Reveal from "@/components/ui/Reveal";
 import { BadgeCard, BadgeTrigger } from "./CostcoBadge";
-import {
-  CodeIcon,
-  DatabaseIcon,
-  LayersIcon,
-  PulseIcon,
-  ResumeIcon,
-} from "@/components/ui/icons";
+import Skills from "./Skills";
+import { ResumeIcon } from "@/components/ui/icons";
 import { links } from "@/content/site";
 import { experience } from "@/content/work";
-
-/** The icon for each skill area (see `icon` in src/content/work.ts). */
-const SKILL_ICONS = {
-  observability: PulseIcon,
-  languages: CodeIcon,
-  stack: LayersIcon,
-  data: DatabaseIcon,
-};
+import { skillEvidence } from "@/lib/skillEvidence";
 
 /**
  * Section 02, one screen (ADR 0015): a short introduction, one card per role
  * (company logo, dates, the headline result, and supporting points), and my
- * skills by area. Same Swiss style as About.
+ * skills by area (ADR 0025). Same Swiss style as About.
  */
 export default function Experience() {
   const { roles, skills } = experience;
@@ -176,62 +164,31 @@ export default function Experience() {
                 as="li"
                 key={role.id}
                 delay={0.1 + i * 0.08}
-                className={`flex flex-col ${badge ? "relative z-10" : card}`}
+                className={`flex flex-col ${badge ? "relative z-10" : ""}`}
               >
-                {badge ? (
-                  <BadgeCard front={front} faceClassName={card} />
-                ) : (
-                  front
-                )}
+                {/* data-role lets the Skills block point at this card. */}
+                <div
+                  data-role={role.id}
+                  className={`flex flex-1 flex-col ${badge ? "" : card}`}
+                >
+                  {badge ? (
+                    <BadgeCard front={front} faceClassName={card} />
+                  ) : (
+                    front
+                  )}
+                </div>
               </Reveal>
             );
           })}
         </ol>
 
-        {/* My skills: a headed block of its own, so it reads as what I know, not as one role's tools. */}
+        {/* My skills, with where I used each one (ADR 0025). */}
         <Reveal delay={0.25}>
-          <div
-            role="group"
-            aria-labelledby="skills-title"
-            className="mt-[min(1.5rem,2.5vh)] grid gap-x-8 gap-y-4 border-t border-ink pt-4 lg:grid-cols-12"
-          >
-            <div className="lg:col-span-2">
-              <h3
-                id="skills-title"
-                className="text-xl font-semibold tracking-[-0.03em]"
-              >
-                Skills
-              </h3>
-              <p className="mt-1 text-xs leading-snug text-muted">
-                What I work with, by area.
-              </p>
-            </div>
-            <dl className="grid gap-x-6 gap-y-4 sm:grid-cols-2 lg:col-span-10 lg:grid-cols-4">
-              {skills.map((group) => {
-                const Icon = SKILL_ICONS[group.icon];
-                return (
-                  <div key={group.label}>
-                    <dt className="flex items-center gap-2 text-[13px] font-medium tracking-tight">
-                      <Icon className="h-4 w-4 shrink-0 text-muted" />
-                      {group.label}
-                    </dt>
-                    <dd className="mt-2">
-                      <ul className="flex flex-wrap gap-1.5">
-                        {group.items.map((item) => (
-                          <li
-                            key={item}
-                            className="border border-line bg-paper px-2 py-0.5 text-[13px] leading-5"
-                          >
-                            {item}
-                          </li>
-                        ))}
-                      </ul>
-                    </dd>
-                  </div>
-                );
-              })}
-            </dl>
-          </div>
+          <Skills
+            groups={skills}
+            evidence={skillEvidence()}
+            hint={experience.skillsHint}
+          />
         </Reveal>
       </div>
     </section>

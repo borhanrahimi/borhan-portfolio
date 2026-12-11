@@ -17,12 +17,12 @@ Goal: a clean, documented, CI-checked starting point.
 - [x] Add a CI workflow (lint, type-check, build) and a pull request template
 - [ ] Connect the repository to Vercel for preview deploys
 
-## Phase 1: Design direction ⏳
+## Phase 1: Design direction ✅
 
 Goal: decide how the site looks and is structured before building sections.
 
-- [ ] Define the audience and the main goal (for example: recruiters → contact or résumé)
-- [ ] Collect 2–3 reference sites and note what to borrow from each
+- [x] Audience and goal: recruiters and clients; the goal is that they reach out or open the résumé ([ADR 0013](decisions/0013-about-recruiter-first.md), [ADR 0014](decisions/0014-recruiter-first-navigation.md))
+- [x] ~~Collect 2–3 reference sites~~ No longer needed: the direction was set by Borhan's own mockups and feedback ([ADR 0011](decisions/0011-swiss-minimal-cultural-journey.md), [ADR 0023](decisions/0023-home-and-about-pages.md))
 - [x] Structure: one scrolling page, with navigation that jumps to each section ([ADR 0008](decisions/0008-single-page-with-section-navigation.md))
 - [x] One screen per section, with free smooth scrolling (no snapping) ([ADR 0010](decisions/0010-one-screen-sections.md))
 - [x] Swiss minimal redesign: white theme, Geist, minimal navigation ([ADR 0011](decisions/0011-swiss-minimal-cultural-journey.md))
@@ -31,7 +31,7 @@ Goal: decide how the site looks and is structured before building sections.
 
 ## Phase 2: About Me ✅
 
-Current version: V3 portrait-first ([ADR 0012](decisions/0012-about-v3-portrait-first.md)), recruiter-first ([ADR 0013](decisions/0013-about-recruiter-first.md)).
+Current version: V3 portrait-first ([ADR 0012](decisions/0012-about-v3-portrait-first.md)). The recruiter pitch, contact buttons, and proof numbers from [ADR 0013](decisions/0013-about-recruiter-first.md) moved to the Home hero in Phase 6b.
 
 - [x] Availability badge and focus above the name; name, tagline, and a pitch with the latest roles
 - [x] Contact buttons with icons right under the pitch: Email me (main), Résumé, GitHub, LinkedIn
@@ -43,6 +43,9 @@ Current version: V3 portrait-first ([ADR 0012](decisions/0012-about-v3-portrait-
 - [x] Clean up: removed the previous About (journey map, airplane, five-part story), its content, CSS, and map packages
 - [x] Panel labels and captions per country confirmed (`src/content/countries.ts`)
 - [x] Languages (Persian · English) next to the location in the top line
+- [x] Easter egg: opening all five countries fills a passport with stamps ([ADR 0017](decisions/0017-passport-easter-egg.md))
+- [x] Easter eggs: a plane flies between countries, and a hello waits in the browser console ([ADR 0018](decisions/0018-flight-and-console-easter-eggs.md))
+- [x] Easter egg: scrolling is a flight down the right edge that lands in San Antonio; click a stop to fly to a section, or drag the plane ([ADR 0019](decisions/0019-scroll-flight-path.md))
 - Ongoing: update the availability badge and proof row whenever the résumé changes
 
 <details>
@@ -68,8 +71,9 @@ Redesigned in the About style ([ADR 0015](decisions/0015-experience-company-card
 - [x] Easy to skim: key phrases in bold, the length of each role, and a Full résumé link
 - [x] Education under the introduction, with the UT San Antonio shield
 - [x] Skills as their own block: heading, an icon per area, and each skill as a chip (cards no longer repeat tool tags)
+- [x] Skills show where I used them: pointing at a skill names the roles and projects and outlines the matching role cards; full-width groups with counts ([ADR 0025](decisions/0025-skills-with-evidence.md))
 - [x] Fits one screen at 1440 × 900, 1366 × 768, and 1280 × 800; stacks on phones
-- [x] Easter egg: the Costco logo flips the card to my employee badge (Employee Since 2021), which prints a receipt of my path through the warehouse ([ADR 0022](decisions/0022-costco-badge-flip.md))
+- [x] Easter egg: the Costco logo flips the card to my employee badge (Employee Since 2021), which prints a receipt of my path through the warehouse ([ADR 0022](decisions/0022-costco-badge-flip.md)); warehouse name and number confirmed (2026-12-10)
 - Later: add a measurable result to the H-E-B card when there is one
 
 ## Phase 4: Projects 🚧
@@ -83,9 +87,6 @@ Built in the same style ([ADR 0016](decisions/0016-projects-showcase.md)); text 
 - [ ] Add more projects later (MyGrocery and the Student Course Planner are drafted in `later`)
 - [ ] Optional: a case-study page on this site for the strongest project
 - [x] Easter eggs in Projects: Linkwell's bookmark ribbon saves the site, File Organizer's icon sorts its own stack ([ADR 0021](decisions/0021-project-easter-eggs.md))
-- [x] Easter egg: opening all five countries in About fills a passport with stamps ([ADR 0017](decisions/0017-passport-easter-egg.md))
-- [x] Easter eggs: a plane flies between countries, and a hello waits in the browser console ([ADR 0018](decisions/0018-flight-and-console-easter-eggs.md))
-- [x] Easter egg: scrolling is a flight down the right edge that lands in San Antonio; click a stop to fly to a section, or drag the plane ([ADR 0019](decisions/0019-scroll-flight-path.md))
 
 ## Phase 5: Skills, Contact, and Footer ✅
 
@@ -99,47 +100,101 @@ Contact is the end of the flight ([ADR 0020](decisions/0020-contact-boarding-pas
 - [x] Footer inside the last screen, with "Take off" back to the top
 - [x] Easter eggs: copying the email stamps "Checked in", the barcode can be scanned, and the pass says "Landed" when the scroll plane arrives
 - [x] Fits one screen at 1280 × 800, 1366 × 768, and 1440 × 900; stacks on phones
-- [ ] TODO(borhan): make the hourly status lines your own
+- [x] Hourly status lines confirmed by Borhan (2026-12-10)
 
 ## Phase 6: Navigation and Footer ✅
 
 - [x] Recruiter-first navigation: availability dot, sliding underline, résumé, "Get in touch" button, full-screen phone menu ([ADR 0014](decisions/0014-recruiter-first-navigation.md))
 - [x] "Get in touch" goes to `#contact`
-- [x] Blank screens for Experience, Projects, and Contact while About is finished
 - [x] Footer
 
 ## Phase 6b: Home hero and About section ✅
 
 Redesign, part 1 ([ADR 0023](decisions/0023-home-and-about-pages.md)). Experience and Projects unchanged.
 
-- [x] Persian blue as the one accent, in light and dark mode
+- [x] One accent, in light and dark mode: Persian blue by default, then the color of the country selected in About
 - [x] Home hero: availability, title, name, pitch, buttons (Explore my work, Email me, Résumé, GitHub, LinkedIn), proof numbers, section navigation
 - [x] Current portrait on Home
 - [x] About as one screen under Home: the story, the selected country, education, languages, location, and interests, the portrait with its country card, the five countries, the passport
-- [ ] TODO(borhan): review the About story text and add language levels if wanted
+- [x] About story text confirmed, and language levels added: Persian · Native, English · Fluent (2026-12-10)
 - [x] Contact: availability badge and a welcoming message
 - [x] About in the navigation; every link lands on its section
 
-## Phase 7: Polish and Launch ⏳
+## Phase 6c: Experience and Projects in the new style ⏳
 
-- [ ] Motion pass, with `prefers-reduced-motion` respected
-- [ ] Accessibility audit (keyboard, screen reader, contrast); focus rings and text selection now use the ink color instead of the old orange
-- [ ] SEO: metadata, Open Graph image, sitemap
-- [ ] Lighthouse ≥ 95 on Performance, Accessibility, Best Practices, and SEO
-- [ ] Merge to `main`, deploy, and add the live link and a screenshot to the README
+Proposed, waiting on Borhan's go-ahead (Phase 6b left them unchanged on purpose).
+
+- [ ] Bring both sections to the Home and About look; the content and Easter eggs stay the same
+
+## Phase 7: Polish and Launch 🚧
+
+- [x] Motion pass: every animation, the smooth scrolling, the scroll flight, and the theme cross-fade respect `prefers-reduced-motion`
+- [x] Accessibility audit (2026-12-10): axe-core finds no violations in light, dark, and phone layouts, with each country selected, or with the passport open; the keyboard reaches all 45 controls in order, each with a visible focus ring
+- [ ] Screen reader pass by hand (VoiceOver), which automated checks cannot replace
+- [x] SEO: title, description, canonical address, Open Graph and large X/Twitter image, schema.org `Person` data, `sitemap.xml`, and `robots.txt`
+- [x] Page speed (measured in Chrome, 2026-12-10): first paint 0.2 s on desktop; on a phone with a 4× slower CPU and slow 4G, largest paint 2.2 s; no layout shift
+- [x] Lighthouse on the dev server (2026-12-10): Accessibility 100, Best Practices 100, SEO 100, Performance 86 (lowered by dev-only code: Next's dev tools, unminified bundles)
+- [x] Custom 404 page that matches the site and leads back home ([ADR 0024](decisions/0024-launch-readiness.md))
+- [x] Privacy-friendly analytics: Vercel Web Analytics and Speed Insights, no cookies, loaded only on Vercel ([ADR 0024](decisions/0024-launch-readiness.md))
+- [ ] Switch on Analytics and Speed Insights in the Vercel dashboard (after connecting the repository)
+- [x] Security headers: framing, MIME sniffing, referrer, opener, and permissions policies ([ADR 0024](decisions/0024-launch-readiness.md))
+- [x] Content `TODO(borhan)` items answered: none left in `src/`
+- [x] Fixed a hydration error on the departures board in Contact for visitors with reduced motion (the server and browser now render the same text)
+- [ ] Optional: regenerate the résumé PDF so its Author field reads "Borhan Rahimi" (it currently shows the HeadlessChrome tool that made it)
+- [ ] Run Lighthouse on the production build and aim for ≥ 95 in all four categories (best on the Vercel preview)
+- [x] README rewritten for recruiters and engineers, with screenshots in `docs/assets/` (2026-12-11)
+- [ ] Merge to `main`, deploy, and add the live link to the README
+
+## Phase 8: Projects that add themselves, and design work ⏳
+
+Planned 2026-12-10, waiting on Borhan's go-ahead (it changes the Projects section).
+Goal: new work shows up on the site without editing code, and UI/UX design work from
+Figma has a proper home next to the engineering projects.
+
+### 8a. Pull code projects from GitHub
+
+Chosen over one file per project (still written by hand) and a headless CMS (more than a
+one-person site needs), because the code already lives on GitHub.
+
+- [ ] At build time, fetch every public repository on github.com/borhanrahimi with the
+      `portfolio` topic (add the topic to show a project, remove it to hide it)
+- [ ] Map each repository to a project: description → summary, topics → stack, the
+      "Website" field → Live demo, the repository → Code, and a picture in the repo (for
+      example `docs/preview.png`) → screenshot
+- [ ] Hand-written details in `src/content/work.ts` (highlights, case study link, Easter
+      eggs) override GitHub's, so Linkwell and File Organizer keep their write-ups
+- [ ] Order: featured projects first, then by most recent push
+- [ ] Rebuild on Vercel every day (Cron and a deploy hook), so new repositories appear on
+      their own; if GitHub can't be reached, the build falls back to the last saved list
+- [ ] The Skills evidence (ADR 0025) picks up the new stacks automatically, for example
+      Express and MongoDB → MyGrocery
+- [ ] Tag MyGrocery and the Student Course Planner, then remove `projects.later`
+- [ ] ADR and tests for the mapping
+
+### 8b. Design projects and case-study pages
+
+- [ ] Two kinds of project: `engineering` (as today) and `design`
+- [ ] Design card: a large picture, my role, tools and methods (for example Figma, user
+      research, prototyping), and **View case study** instead of Code or Live demo
+- [ ] A case-study page per project at `/work/<slug>`, written in MDX: problem, research,
+      wireframes, final design, and outcome, with frames exported from Figma
+- [ ] Embed the clickable Figma prototype on the case-study page (the security headers
+      from ADR 0024 only stop other sites from framing this one, so embeds work)
+- [ ] The case-study pages in the sitemap, each with its own title, description, and share image
+- [ ] Engineering projects can use the same page template (for example a Linkwell case
+      study with architecture diagrams)
+- [ ] When design work is added, update the Home headline and the Projects intro
+      (for example "Software engineer who also designs"); wording is Borhan's to approve
+- [ ] TODO(borhan): the first Figma project to show
+
+### 8c. Figma thumbnails, automatically (optional, later)
+
+- [ ] At build time, fetch fresh pictures of chosen frames through the Figma API, with a
+      Figma access token stored in Vercel's environment settings (never in the code)
+- [ ] Worth it once there are several design projects; until then, export the frames by hand
 
 ---
 
 ## Future ideas
 
-- **Add projects without editing code.** Today a project is an entry in `projects` in
-  `src/content/work.ts`. Options to explore, from simplest to most automatic:
-  1. One file per project (JSON or MDX in `src/content/projects/`), read at build time.
-  2. Pull projects from GitHub at build time: every public repository with a `portfolio`
-     topic, using its description, homepage, topics (as the stack), and a screenshot path
-     from the README; the site rebuilds on a schedule or when a repository changes.
-  3. A headless CMS with a form, if non-developers should add projects.
-
 - Blog or notes section (MDX)
-- Analytics that respect privacy
-- Case studies with architecture diagrams

@@ -42,7 +42,10 @@ San Antonio. Contact is where that flight lands.
 
 - With reduced motion the board shows its text at once, the stamp appears without a
   bounce, and the scan completes immediately.
-- The hourly status lines are drafts (`TODO(borhan)` in `contact.status`).
+- The hourly status lines (`contact.status`) were confirmed by Borhan on 2026-12-10.
+- The departures-board line starts with its real text and flips only once in view
+  (2026-12-10). It used to start scrambled on the server, while browsers with reduced
+  motion showed the real text at once, which caused a hydration error.
 - Removed: the parked drafts (`CopyEmail.tsx`, `Footer.tsx`), `EmptyScreen.tsx`, and
   `SectionLabel.tsx` / `SectionHeader.tsx`, which nothing used any more.
 - Code: `src/components/sections/Contact.tsx`; text in `contact` in `src/content/work.ts`.

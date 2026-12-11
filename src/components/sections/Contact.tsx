@@ -367,15 +367,18 @@ function SplitFlap({ text, className }: { text: string; className: string }) {
   const inView = useInView(ref, { once: true, amount: 0.6 });
   const reduceMotion = useReducedMotion();
   const settled = text.length + 12;
-  const [frame, setFrame] = useState(0);
+  // Starts settled, so the server and the first client render show the same
+  // real text (reduced motion is only known in the browser); the flip runs
+  // once the line comes into view.
+  const [frame, setFrame] = useState(settled);
 
   useEffect(() => {
     if (!inView || reduceMotion) return;
     let current = 0;
     const timer = setInterval(() => {
-      current += 1;
       setFrame(current);
-      if (current >= settled) clearInterval(timer);
+      current += 1;
+      if (current > settled) clearInterval(timer);
     }, 40);
     return () => clearInterval(timer);
   }, [inView, reduceMotion, settled]);

@@ -59,5 +59,5 @@ Recruiters want the first; the story deserves room of its own.
 - Home, About, and Contact each fit one screen at 1280 × 800, 1366 × 768, and
   1440 × 900; tablets and phones stack and scroll.
 - The scroll flight path's stops are now Home, About, Experience, Projects, and Contact.
-- Drafts to review: the About story text and language levels
-  (`TODO(borhan)` in `src/content/about.ts` and `src/content/home.ts`).
+- The About story text and language levels (Persian · Native, English · Fluent) were
+  confirmed by Borhan on 2026-12-10.

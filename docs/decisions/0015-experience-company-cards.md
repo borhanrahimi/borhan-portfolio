@@ -1,6 +1,7 @@
 # ADR 0015: Experience as company cards with logos
 
 **Status:** Accepted · 2026-12-10
+**Extended by:** [ADR 0025](0025-skills-with-evidence.md) (the Skills block shows where each skill was used)
 **Builds on:** [ADR 0013](0013-about-recruiter-first.md) (recruiter-first) · [ADR 0010](0010-one-screen-sections.md) (one screen per section)
 
 ## Context

@@ -1,18 +1,51 @@
 import type { Metadata, Viewport } from "next";
+import { Analytics } from "@vercel/analytics/next";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Nav from "@/components/Nav";
+import { links } from "@/content/site";
+import { siteUrl } from "@/lib/siteUrl";
 import "./globals.css";
 
 const sans = Geist({ subsets: ["latin"], variable: "--font-geist" });
 const mono = Geist_Mono({ subsets: ["latin"], variable: "--font-geist-mono" });
 
 const description =
-  "Borhan Rahimi is a software engineer born in Kuwait, rooted in Iran, and based in San Antonio, Texas. Observability, cloud, and software projects.";
+  "Borhan Rahimi is a software engineer in San Antonio, Texas, focused on observability and full-stack web apps. Born in Kuwait, rooted in Iran. Open to full-time roles.";
 
-// On Vercel this is the production domain; locally it falls back to localhost.
-const siteUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
-  ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
-  : "http://localhost:3000";
+const shareImage = {
+  url: "/og-portrait.jpg",
+  width: 1200,
+  height: 630,
+  alt: "Portrait of Borhan Rahimi",
+};
+
+// Tells search engines who this page is about (schema.org Person).
+const person = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Borhan Rahimi",
+  jobTitle: "Software Engineer",
+  url: siteUrl,
+  image: `${siteUrl}/portrait.jpg`,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "San Antonio",
+    addressRegion: "TX",
+    addressCountry: "US",
+  },
+  alumniOf: {
+    "@type": "CollegeOrUniversity",
+    name: "The University of Texas at San Antonio",
+  },
+  knowsAbout: [
+    "Observability",
+    "Full-stack web development",
+    "Performance",
+    "Testing",
+  ],
+  sameAs: [links.github, links.linkedin],
+};
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -22,6 +55,7 @@ export const metadata: Metadata = {
     "Borhan Rahimi",
     "software engineer",
     "observability engineer",
+    "full-stack developer",
     "platform engineer",
     "synthetic monitoring",
     "Azure",
@@ -30,6 +64,7 @@ export const metadata: Metadata = {
   ],
   authors: [{ name: "Borhan Rahimi" }],
   creator: "Borhan Rahimi",
+  alternates: { canonical: "/" },
   icons: {
     icon: "/icon.svg",
   },
@@ -38,19 +73,16 @@ export const metadata: Metadata = {
     description:
       "Born in Kuwait. Rooted in Iran. Shaped by the world. A software engineer in San Antonio, Texas.",
     type: "profile",
-    images: [
-      {
-        url: "/og-portrait.jpg",
-        width: 1200,
-        height: 630,
-        alt: "Portrait of Borhan Rahimi",
-      },
-    ],
+    url: "/",
+    siteName: "Borhan Rahimi",
+    locale: "en_US",
+    images: [shareImage],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Borhan Rahimi | Software Engineer",
     description,
+    images: [shareImage],
   },
 };
 
@@ -60,6 +92,9 @@ export const viewport: Viewport = {
     { media: "(prefers-color-scheme: dark)", color: "#0c0c0d" },
   ],
 };
+
+/** True only when Vercel builds the site (VERCEL is set to "1" there). */
+const onVercel = process.env.VERCEL === "1";
 
 // Sets the saved (or system) theme before the first paint, so the page never
 // flashes the wrong colors. Kept tiny and inline on purpose.
@@ -78,6 +113,10 @@ export default function RootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(person) }}
+        />
       </head>
       <body className="bg-bg font-sans text-ink antialiased">
         <a
@@ -88,6 +127,14 @@ export default function RootLayout({
         </a>
         <Nav />
         <main id="content">{children}</main>
+        {/* Visits and real-world speed, no cookies (ADR 0024). Their scripts are
+            served only by Vercel, so local builds leave them out. */}
+        {onVercel && (
+          <>
+            <Analytics />
+            <SpeedInsights />
+          </>
+        )}
       </body>
     </html>
   );

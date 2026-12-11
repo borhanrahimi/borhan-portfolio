@@ -134,9 +134,28 @@ body {
   animation-timing-function: ease;
 }
 
+/* The Skills block points at the role cards that used a skill (ADR 0025). */
+[data-role] {
+  outline: 1px solid transparent;
+  outline-offset: 3px;
+  transition:
+    opacity 0.3s,
+    outline-color 0.3s;
+}
+[data-role][data-skill="hit"] {
+  outline-color: var(--accent);
+}
+[data-role][data-skill="miss"] {
+  opacity: 0.35;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  [data-role] {
+    transition: none;
   }
 
   .rise,

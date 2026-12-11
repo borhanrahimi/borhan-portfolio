@@ -36,8 +36,8 @@ doesn't say.
 
 ## Consequences
 
-- The warehouse name and number are as Borhan said them (`TODO(borhan)` to confirm in
-  `costcoBadge.receipt.warehouse`).
+- The warehouse name and number (`costcoBadge.receipt.warehouse`) were confirmed by
+  Borhan on 2026-12-10.
 - The Costco card sits above the Skills block (`z-10`), so the receipt can hang over it.
 
 - Code: `src/components/sections/CostcoBadge.tsx` (`BadgeCard`, `BadgeTrigger`), used from

@@ -7,7 +7,7 @@ export const aboutStory = {
   route: "Kuwait · Iran · UAE · China · USA",
   /** The title, on two lines; the second takes the selected country's color. */
   title: ["Shaped by", "five countries."],
-  // TODO(borhan): read this through and make it sound like you.
+  // Confirmed by Borhan (2026-12-10).
   intro:
     "I was born in Kuwait, grew up between Iran, the UAE, and China, and moved to the United States in 2020, where I earned my computer science degree. Starting over in new places, and new languages, taught me to adapt fast and to listen first. It still shapes how I build software.",
   portrait: {
@@ -22,10 +22,9 @@ export const aboutStory = {
       label: "Education",
       lines: ["B.S. Computer Science", "UT San Antonio · 2026"],
     },
-    // TODO(borhan): add how well you speak each, if you'd like (for example "native").
     languages: {
       label: "Languages",
-      lines: ["Persian", "English"],
+      lines: ["Persian · Native", "English · Fluent"],
     },
     based: { label: "Based in", lines: ["San Antonio, Texas"] },
     interests: {

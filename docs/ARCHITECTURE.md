@@ -21,7 +21,7 @@ almost nothing to break in production.
 
 All copy and data live in typed TypeScript objects, separate from the UI:
 `home.ts` (the Home hero), `about.ts` (the About page story), `countries.ts` (the five countries: names, colors,
-labels), `site.ts` (links and availability), and `work.ts` (Experience, Projects, and Contact text).
+labels), `site.ts` (links, availability, and the 404 page text), and `work.ts` (Experience, Projects, and Contact text).
 
 - Updating text means editing data, not JSX.
 - TypeScript catches missing fields, such as a project without a link.
@@ -47,7 +47,8 @@ components/
       CountrySelector.tsx    # the five countries as accessible tabs, with visited stamps and flights (ADR 0018)
       Passport.tsx           # Easter egg: the stamped passport dialog (ADR 0017)
   sections/
-    Experience.tsx           # section 02: role cards with company logos, education, skills (ADR 0015)
+    Experience.tsx           # section 02: role cards with company logos, education (ADR 0015)
+    Skills.tsx               # the Skills block: groups, and where I used each skill (ADR 0025)
     CostcoBadge.tsx          # Easter egg: the Costco card flips to my employee badge (ADR 0022)
     Projects.tsx             # section 03: project cards with pictures and links (ADR 0016); ribbon and sort Easter eggs (ADR 0021)
     Contact.tsx              # section 04: boarding pass, local time, links, footer (ADR 0020)
@@ -69,6 +70,9 @@ components/
   (illustrations) for the current theme, so every colored element follows the
   selection without extra code. Inside the country card the illustrations are
   pointed at white instead, to draw white line art on the country color.
+- **Skill evidence.** `src/lib/skillEvidence.ts` works out, from the role and project
+  content, where each skill was used; the Skills block shows it on hover and outlines the
+  matching role cards through their `data-role` attribute (ADR 0025).
 - **Easter eggs talk through window events.** `FlightPath` fires `flight:landed` and
   `flight:departed`; the boarding pass in Contact listens and shows "Landed".
 
@@ -76,7 +80,11 @@ components/
 
 The Next.js App Router handles routes, `layout.tsx` (fonts, metadata, theme),
 and global styles. There is one page, Home (`page.tsx`): the hero, About, Experience, Projects, then
-Contact, which ends with the footer (ADR 0023). Scrolling is free and smooth, with no snapping
+Contact, which ends with the footer (ADR 0023). `sitemap.ts` and `robots.ts` generate `/sitemap.xml` and `/robots.txt`;
+`layout.tsx` also holds the search metadata, the schema.org `Person` data, and Vercel
+Analytics and Speed Insights (rendered only in Vercel builds). `not-found.tsx` is the custom
+404 page, and `next.config.ts` adds security headers to every response ([ADR 0024](decisions/0024-launch-readiness.md)). The site's
+address comes from `src/lib/siteUrl.ts` (the Vercel production domain, or localhost). Scrolling is free and smooth, with no snapping
 ([ADR 0010](decisions/0010-one-screen-sections.md)).
 
 ### 4. Styling: design tokens
@@ -96,6 +104,7 @@ See [ADR 0002](decisions/0002-tailwind-with-design-tokens.md).
 | Build          | `next build`               | Every pull request (CI) |
 | Preview deploy | Vercel                     | Every pull request    |
 | Performance and accessibility | Lighthouse  | Before each release   |
+| Real-visitor speed and visits | Vercel Speed Insights and Web Analytics | Continuously, once deployed |
 
 ## Git workflow
 

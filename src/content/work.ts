@@ -1,7 +1,6 @@
 // Content for the Experience, Projects, and Contact sections (ADR 0003).
 // Sources: the résumé (public/Borhan_Rahimi_RESUME.pdf), the READMEs of the
 // repositories on github.com/borhanrahimi, and details Borhan confirmed.
-// Lines marked TODO(borhan) are open questions to answer before launch.
 //
 // Every section fills one screen (ADR 0010), so keep highlights to about three
 // short lines each.
@@ -76,7 +75,9 @@ export const experience: {
     logo: { src: string; width: number; height: number };
   };
   roles: Role[];
-  /** My skills by area. `icon` picks the area's icon in Experience.tsx. */
+  /** Shown beside the Skills title until a skill is pointed at (ADR 0025). */
+  skillsHint: string;
+  /** My skills by area. `icon` picks the area's icon in Skills.tsx. */
   skills: {
     label: string;
     icon: "observability" | "languages" | "stack" | "data";
@@ -127,6 +128,7 @@ export const experience: {
       stack: ["React", "TypeScript", "FastAPI", "PostgreSQL", "Docker"],
     },
   ],
+  skillsHint: "What I work with, by area. Point at one to see where I used it.",
   /** The toolkit, grouped as on the résumé. */
   skills: [
     {
@@ -295,7 +297,7 @@ export const costcoBadge = {
   receipt: {
     button: "Print receipt",
     store: "Costco Wholesale",
-    // TODO(borhan): confirm the warehouse name and number.
+    // Confirmed by Borhan (2026-12-10).
     warehouse: "Sonterra #693 · San Antonio, TX",
     member: "Borhan Rahimi · Employee since 2021",
     lines: [
@@ -343,7 +345,7 @@ export const contact = {
   },
   /**
    * What I'm probably doing at each hour in San Antonio, shown under the live clock.
-   * TODO(borhan): make these yours.
+   * Confirmed by Borhan (2026-12-10).
    */
   status: [
     {

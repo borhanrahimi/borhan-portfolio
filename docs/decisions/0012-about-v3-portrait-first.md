@@ -35,4 +35,4 @@ smaller color card. V3 was chosen: recruiters see a face and a name first.
 - ✅ Face, name, and role are visible in the first second.
 - ✅ Less to download: one font family (Geist) and no map data or map libraries.
 - ⚠️ Languages and "Open to full-time roles" are no longer shown in About.
-- ⚠️ The panel labels and captions per country are drafts, marked `TODO(borhan)`.
+- The panel labels and captions per country were later confirmed (`src/content/countries.ts`).

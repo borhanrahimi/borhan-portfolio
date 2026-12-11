@@ -25,3 +25,13 @@ export const contactLinks = [
 
 /** Shown as a green-dot badge in the hero, the navigation, About, and Contact. */
 export const availability = "Open to full-time roles";
+
+/** The 404 page, for a link that leads nowhere (ADR 0024). */
+export const notFound = {
+  code: "404",
+  label: "Page not found",
+  title: ["This page", "missed its flight."],
+  text: "The link may be old, or there may be a typo in the address. Everything on this site is one page away.",
+  home: { label: "Back to home", href: "/" },
+  work: { label: "See my work", href: "/#experience" },
+};
