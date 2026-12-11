@@ -80,11 +80,15 @@ Checked on 2026-12-10:
 - **Lighthouse** (development server, simulated phone): Accessibility 100, Best Practices
   100, SEO 100. Largest paint 2.0 s, no layout shift. The production score is next on the
   [roadmap](docs/ROADMAP.md).
-- **CI** on every pull request: ESLint, `tsc --noEmit`, and a production build.
+- **CI** on every pull request: ESLint, `tsc --noEmit`, a production build, and Playwright
+  tests on desktop and phone: every section loads, no accessibility violations, the 404
+  page, the security headers, and the skill matching
+  ([ADR 0026](docs/decisions/0026-automated-tests-and-updates.md)). Dependabot opens
+  update pull requests weekly.
 
 ## Run it locally
 
-Requirements: Node.js 20+ and npm.
+Requirements: Node.js 22+ and npm.
 
 ```bash
 git clone https://github.com/borhanrahimi/borhan-portfolio.git
@@ -99,6 +103,7 @@ npm run dev          # http://localhost:3000
 | `npm run lint`  | Run ESLint                                   |
 | `npm run build` | Make a production build                      |
 | `npm start`     | Serve the production build                   |
+| `npm test`      | Run the smoke and unit tests (build first; `npx playwright install chromium` once) |
 
 To change any text, edit the files in `src/content/`. Each one says which section it feeds.
 
