@@ -1,0 +1,19 @@
+# Weekly update pull requests, grouped so there's usually one at a time.
+# CI runs on each, so a green check means it's safe to merge (ADR 0026).
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      minor-and-patch:
+        update-types: [minor, patch]
+    open-pull-requests-limit: 5
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    groups:
+      actions:
+        patterns: ["*"]
