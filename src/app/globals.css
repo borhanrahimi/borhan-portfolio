@@ -1,111 +1,170 @@
 @import "tailwindcss";
 @import "./styles/themes.css";
 
-/* =========================
-   Tailwind v4 tokens mapped to theme variables
-   ========================= */
+/* Dark-mode variant driven by the data-theme attribute, not only the OS setting. */
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
+
+/* Map the design tokens into Tailwind, so components use utility classes
+   such as bg-paper or text-ocean (ADR 0002). */
 @theme inline {
-  --color-background: var(--bg);
-  --color-foreground: var(--text);
-  --font-sans: Arial, Helvetica, sans-serif;
+  --color-bg: var(--bg);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-stone: var(--stone);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-forest: var(--forest);
+  --color-ocean: var(--ocean);
+  /* The selected country's colors (ADR 0011): text-country, bg-country-art... */
+  --color-country: var(--country);
+  --color-country-art: var(--country-art);
+
+  --font-sans: var(--font-geist), system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+
+  --ease-editorial: cubic-bezier(0.2, 0.7, 0.1, 1);
 }
 
-/* =========================
-   Global behavior
-   ========================= */
+:root {
+  /* Height of the sticky navigation: one 4rem row plus its 1px rule, at every
+     size. Nav.tsx keeps this exact at runtime; this is the fallback before
+     JavaScript loads. */
+  --nav-h: calc(4rem + 1px);
+}
+
 html {
   scroll-behavior: smooth;
+  /* Anchor jumps start below the sticky navigation. */
+  scroll-padding-top: var(--nav-h);
 }
 
-/* Text selection */
+/* Keep headings clear of the sticky navigation when jumping to them. */
+[id] {
+  scroll-margin-top: calc(var(--nav-h) + 1rem);
+}
+
+/* ---------------------------------------------------------
+   Screens (ADR 0010): every part of the page fills exactly one
+   screen. Scrolling is free and smooth: no snapping between screens.
+   --------------------------------------------------------- */
+.screen {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100svh - var(--nav-h));
+  /* The screen starts right under the navigation (scroll-padding-top). */
+  scroll-margin-top: 0;
+}
+
+/* ---------------------------------------------------------
+   Country colors (ADR 0011). An element with .country-scope and
+   the variables from countryVars() (src/content/countries.ts)
+   gets two colors that suit the current theme:
+   --country      text-safe (4.5:1 or more on --bg)
+   --country-art  for illustrations and marks
+   --------------------------------------------------------- */
+.country-scope {
+  --country: var(--c-ink-light);
+  --country-art: var(--c-art);
+}
+
+[data-theme="dark"] .country-scope {
+  --country: var(--c-dark);
+  --country-art: var(--c-dark);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme]) .country-scope {
+    --country: var(--c-dark);
+    --country-art: var(--c-dark);
+  }
+}
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+}
+
 ::selection {
-  background: var(--text);
+  background: var(--ink);
   color: var(--bg);
 }
 
-/* Apply theme globally */
-body {
-  background: var(--bg);
-  color: var(--text);
-  font-family: Arial, Helvetica, sans-serif;
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
 }
 
-/* =========================
-   Smooth theme transitions
-   ========================= */
-body,
-header,
-section,
-footer,
-div,
-a,
-button,
-span {
+/* ---------------------------------------------------------
+   Motion. Every effect here is off for reduced motion.
+   --------------------------------------------------------- */
+
+/* Headline lines rise out of a mask, one after another. */
+@keyframes rise {
+  from {
+    transform: translateY(105%);
+  }
+}
+
+.rise {
+  display: block;
+  animation: rise 1.1s var(--ease-editorial) both;
+  animation-delay: calc(var(--i, 0) * 120ms + 100ms);
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+.fade-up {
+  animation: fade-up 0.9s var(--ease-editorial) both;
+  animation-delay: calc(var(--i, 0) * 100ms + 500ms);
+}
+
+/* Light and dark switch with a short cross-fade (see ThemeToggle). */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.45s;
+  animation-timing-function: ease;
+}
+
+/* The Skills block points at the role cards that used a skill (ADR 0025). */
+[data-role] {
+  outline: 1px solid transparent;
+  outline-offset: 3px;
   transition:
-    background-color 350ms ease,
-    color 350ms ease,
-    border-color 350ms ease,
-    box-shadow 350ms ease,
-    fill 350ms ease;
+    opacity 0.3s,
+    outline-color 0.3s;
+}
+[data-role][data-skill="hit"] {
+  outline-color: var(--accent);
+}
+[data-role][data-skill="miss"] {
+  opacity: 0.35;
 }
 
-/* =========================
-   THEME UTILITY CLASSES
-   ========================= */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 
-/* Backgrounds */
-.theme-bg {
-  background: var(--bg);
-}
+  [data-role] {
+    transition: none;
+  }
 
-.theme-surface {
-  background: var(--surface);
-}
+  .rise,
+  .fade-up {
+    animation: none;
+  }
 
-.theme-surface-2 {
-  background: var(--surface-2);
-}
-
-/* Text */
-.theme-text {
-  color: var(--text);
-}
-
-.theme-muted {
-  color: var(--muted);
-}
-
-/* Borders */
-.theme-border {
-  border-color: var(--border);
-}
-
-/* Cards */
-.theme-card {
-  background: var(--surface);
-  border-color: var(--border);
-  box-shadow: var(--shadow);
-}
-
-/* =========================
-   SKILL CHIPS (THEME-DRIVEN)
-   ========================= */
-.theme-chip {
-  background: var(--chip-bg);
-  color: var(--chip-text);
-  border-color: var(--chip-border);
-}
-
-/* =========================
-   HORIZONTAL SCROLL POLISH
-   ========================= */
-
-/* Hide scrollbar but keep scroll (clean UI style) */
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+  }
 }

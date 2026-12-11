@@ -1,21 +1,23 @@
-import Navbar from "./components/Navbar";
-import Hero from "./components/Hero";
-import About from "./components/About";
-import Work from "./components/Work";
-import Skills from "./components/Skills";
-import Contact from "./components/Contact";
-import Footer from "./components/Footer";
+import About from "@/components/about/About";
+import ConsoleHello from "@/components/ConsoleHello";
+import FlightPath from "@/components/FlightPath";
+import HashScroll from "@/components/home/HashScroll";
+import Hero from "@/components/home/Hero";
+import Contact from "@/components/sections/Contact";
+import Experience from "@/components/sections/Experience";
+import Projects from "@/components/sections/Projects";
 
 export default function Home() {
   return (
-    <main id="content" className="theme-bg theme-text">
-      <Navbar />
+    <>
+      <ConsoleHello />
+      <HashScroll />
+      <FlightPath />
       <Hero />
       <About />
-      <Work />
-      <Skills />
+      <Experience />
+      <Projects />
       <Contact />
-      <Footer />
-    </main>
+    </>
   );
 }
