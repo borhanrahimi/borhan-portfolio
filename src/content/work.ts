@@ -242,6 +242,30 @@ export const projects: {
         code: "https://github.com/borhanrahimi/file_organizer",
       },
     },
+    {
+      id: "netguard",
+      name: "NetGuard",
+      kind: "Network security · CLI & dashboard",
+      summary:
+        "What's on my network, what changed, and is anything exposed that shouldn't be?",
+      highlights: [
+        "Finds every device, **scans its ports**, and **alerts on changes** against a saved baseline.",
+        "Flags **risky services, ARP spoofing, and expiring certificates**, by desktop, webhook, or email.",
+        "**277 pytest tests** with a **90% coverage gate**, CI on Python 3.10–3.13, and a Docker image.",
+      ],
+      stack: ["Python", "FastAPI", "SQLite", "React", "TypeScript", "Docker"],
+      image: {
+        src: "/projects/netguard-dashboard.png",
+        width: 2560,
+        height: 1800,
+        alt: "NetGuard's dashboard: summary cards above the device list, with risky open ports highlighted",
+      },
+      links: {
+        code: "https://github.com/borhanrahimi/NetGuard",
+        caseStudy:
+          "https://github.com/borhanrahimi/NetGuard/blob/main/docs/CASE_STUDY.md",
+      },
+    },
   ],
   later: [
     {
@@ -323,6 +347,15 @@ export const projectEggs = {
   /** File Organizer's icon tidies its own stack. */
   organize: "Organize",
   organized: "Sorted by name",
+  /** NetGuard spots a new device on the network: the visitor. */
+  alert: {
+    warning: "Warning",
+    newDevice: "New device on the network: you",
+    trust: "Trust this device",
+    trustedLabel: "Trusted",
+    trusted: "Added to baseline. Welcome to the network.",
+    forget: "Forget this device",
+  },
 };
 
 // -------------------------------------------------------------- 04 Contact

@@ -84,6 +84,7 @@ Built in the same style ([ADR 0016](decisions/0016-projects-showcase.md)); text 
 - [x] File Organizer beside it: app icon, the app's demo recording, Download for macOS, and Code
 - [x] The stack of each project as chips, and "More on GitHub" at the top
 - [x] Fits one screen at 1280 × 800, 1366 × 768, 1440 × 900, and 1920 × 1080; stacks on phones
+- [x] NetGuard as a third card: dashboard screenshot, Code, and Case study; three across from 1280 px wide, Linkwell spans the row below that (2026-12-24)
 - [ ] Add more projects later (MyGrocery and the Student Course Planner are drafted in `later`)
 - [ ] Optional: a case-study page on this site for the strongest project
 - [x] Easter eggs in Projects: Linkwell's bookmark ribbon saves the site, File Organizer's icon sorts its own stack ([ADR 0021](decisions/0021-project-easter-eggs.md))

@@ -94,3 +94,18 @@ test("phone section bar jumps to a section and marks it", async ({
     )
     .toBeGreaterThanOrEqual(100);
 });
+
+test("NetGuard's new-device alert trusts the visitor and forgets them again", async ({
+  page,
+}) => {
+  await page.goto("/#projects");
+  const trust = page.getByRole("button", { name: "Trust this device" });
+  await trust.click();
+  const trusted = page.getByRole("button", { name: /Trusted/ });
+  await expect(trusted).toHaveAttribute("aria-pressed", "true");
+  await expect(
+    page.getByText("Added to baseline. Welcome to the network."),
+  ).toBeVisible();
+  await trusted.click();
+  await expect(trust).toHaveAttribute("aria-pressed", "false");
+});
