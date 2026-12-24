@@ -24,7 +24,11 @@ test("home page loads with every section and no errors", async ({ page }) => {
 });
 
 test("home page has no accessibility violations", async ({ page }) => {
+  // Check the finished page, not text mid fade-in: on a slow CI runner axe
+  // would otherwise measure half-transparent text as low contrast.
+  await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
+  await page.waitForLoadState("networkidle");
   const { violations } = await new AxeBuilder({ page }).analyze();
   expect(violations.map((v) => `${v.id}: ${v.help}`)).toEqual([]);
 });
