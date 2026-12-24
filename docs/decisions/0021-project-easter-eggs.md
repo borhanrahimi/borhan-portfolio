@@ -17,12 +17,17 @@ recruiter's way.
 - **File Organizer: it tidies its own stack.** Pressing the app icon shakes the stack chips
   out of line, then sorts them by name with a layout animation, and a green check appears
   on the icon. Pressing again puts them back.
-- With reduced motion, the shake and the reordering happen without animation.
+- **NetGuard: a new device on the network, you.** Added 2026-12-24 with the NetGuard card.
+  A NetGuard-style warning sits on the screenshot, "New device on the network: you", with a
+  pulsing amber dot and the dashboard's own **Trust this device** button. Pressing it turns
+  the alert green: "Added to baseline. Welcome to the network." Pressing again forgets the
+  device. It sits over the picture, so the card does not grow.
+- With reduced motion, the pulse is off, and the shake and the reordering happen without animation.
 - **Experience:** a career-trace dialog behind the "Distributed traces" skill was tried and
   removed. Experience got a lighter one instead: [ADR 0022](0022-costco-badge-flip.md).
 
 ## Consequences
 
-- `Projects.tsx` is now a client component (it holds the two small states).
-- Code: `SaveRibbon` and the organize state in `src/components/sections/Projects.tsx`;
+- `Projects.tsx` is now a client component (it holds the small states).
+- Code: `SaveRibbon`, `NewDeviceAlert`, and the organize state in `src/components/sections/Projects.tsx`;
   text in `projectEggs` in `src/content/work.ts`.
