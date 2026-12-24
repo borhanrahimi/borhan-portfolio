@@ -66,7 +66,11 @@ export const home = {
       href: "#experience",
       note: "Costco IT · H-E-B Digital",
     },
-    { label: "Projects", href: "#projects", note: "Linkwell · File Organizer" },
+    {
+      label: "Projects",
+      href: "#projects",
+      note: "Linkwell · File Organizer · NetGuard",
+    },
     { label: "Contact", href: "#contact", note: "Email, LinkedIn, GitHub" },
   ],
 };
